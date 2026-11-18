@@ -42,17 +42,17 @@ def load_watchlist(path: Path) -> list[dict]:
         raise FileNotFoundError(f"required external watchlist not found: {path}")
     with path.open(encoding="utf-8-sig", newline="") as handle:
         rows = list(csv.DictReader(handle))
-    required = {"date", "stock_id"}
-    if not rows or not required.issubset(rows[0]):
-        raise ValueError("watchlist CSV requires at least: date,stock_id")
+    if not rows or "date" not in rows[0] or not ({"stock_id", "symbol"} & set(rows[0])):
+        raise ValueError("watchlist CSV requires date and either symbol or stock_id")
     normalized = []
     for row in rows:
         session = str(row["date"]).replace("-", "")
         normalized.append(
             {
                 "date": session,
-                "stock_id": str(row["stock_id"]).strip(),
-                "stock_name": str(row.get("stock_name", "")).strip(),
+                "stock_id": str(row.get("symbol") or row.get("stock_id") or "").strip(),
+                "stock_name": str(row.get("name") or row.get("stock_name") or "").strip(),
+                "source_label": str(row.get("source_label", "EXTERNAL_10")).strip() or "EXTERNAL_10",
                 "source_bias": str(row.get("source_bias", "UNKNOWN")).strip().upper() or "UNKNOWN",
                 "short_eligibility": str(row.get("short_eligibility", "UNKNOWN")).strip().upper() or "UNKNOWN",
             }
@@ -61,6 +61,33 @@ def load_watchlist(path: Path) -> list[dict]:
     if len(duplicates) != len(set(duplicates)):
         raise ValueError("duplicate date,stock_id rows in watchlist")
     return normalized
+
+
+def validate_watchlist(rows: list[dict]) -> dict:
+    counts: dict[str, int] = defaultdict(int)
+    for row in rows:
+        counts[row["date"]] += 1
+    duplicate_keys = sorted(
+        key for key in {(row["date"], row["stock_id"]) for row in rows}
+        if sum(1 for row in rows if (row["date"], row["stock_id"]) == key) > 1
+    )
+    invalid_symbols = sorted({row["stock_id"] for row in rows if len(row["stock_id"]) != 4 or not row["stock_id"].isdigit()})
+    unexpected_dates = sorted(set(counts) - set(TRADING_DATES))
+    missing_dates = sorted(set(TRADING_DATES) - set(counts))
+    invalid_daily_counts = {day: counts.get(day, 0) for day in TRADING_DATES if counts.get(day, 0) != 10}
+    passed = not any((len(rows) != 80, duplicate_keys, invalid_symbols, unexpected_dates, missing_dates, invalid_daily_counts))
+    return {
+        "status": "PASS" if passed else "FAIL",
+        "row_count": len(rows),
+        "unique_date_symbol_count": len({(row["date"], row["stock_id"]) for row in rows}),
+        "date_count": len(counts),
+        "daily_counts": dict(sorted(counts.items())),
+        "duplicate_date_symbols": [list(key) for key in duplicate_keys],
+        "invalid_symbols": invalid_symbols,
+        "unexpected_dates": unexpected_dates,
+        "missing_dates": missing_dates,
+        "invalid_daily_counts": invalid_daily_counts,
+    }
 
 
 def _full_session_run(runs_dir: Path, session: str) -> Path | None:
@@ -103,6 +130,11 @@ def _quote_delay_ms(row: dict) -> float | None:
 def audit_and_decide(*, watchlist_path: Path, archive_root: Path, output_dir: Path) -> dict:
     rows = load_watchlist(watchlist_path)
     output_dir.mkdir(parents=True, exist_ok=True)
+    input_validation = validate_watchlist(rows)
+    validation_path = output_dir / "input_validation.json"
+    validation_path.write_text(json.dumps(input_validation, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    if input_validation["status"] != "PASS":
+        raise ValueError(f"watchlist validation failed: {input_validation}")
     by_date: dict[str, list[dict]] = defaultdict(list)
     for row in rows:
         by_date[row["date"]].append(row)
@@ -115,7 +147,20 @@ def audit_and_decide(*, watchlist_path: Path, archive_root: Path, output_dir: Pa
         run = _full_session_run(archive_root / "runs", session)
         if run is None:
             for item in by_date[session]:
-                coverage_rows.append({**item, "coverage": "MISSING_DATA", "reason": "NO_FULL_SESSION_RUN"})
+                coverage_rows.append({
+                    **item, "coverage": "MISSING_DATA", "reason": "NO_FULL_SESSION_RUN",
+                    "valid_tick_count_0900_1030": 0, "book_count_all_session": 0,
+                    "first_received_at": "", "last_received_at": "",
+                    "max_exchange_to_receive_delay_ms": "", "source_run_id": "",
+                })
+                for checkpoint_value in CHECKPOINTS:
+                    decision_rows.append({
+                        "date": session, "stock_name": item["stock_name"], "stock_id": item["stock_id"],
+                        "checkpoint": _checkpoint(session, checkpoint_value).isoformat(),
+                        "decision": "MISSING_DATA", "candidate_direction": "NONE",
+                        "executable": False, "short_eligibility": item["short_eligibility"],
+                        "quality_score": None, "features": {}, "reasons": ["NO_FULL_SESSION_RUN"],
+                    })
             continue
         manifest_path = run / "run_manifest.json"
         manifest = json.loads(manifest_path.read_text())
@@ -132,6 +177,18 @@ def audit_and_decide(*, watchlist_path: Path, archive_root: Path, output_dir: Pa
             stock_id = str(row.get("stock_id"))
             if stock_id in requested_ids:
                 books_by[stock_id].append(row)
+        missing_tick_ids = {stock_id for stock_id in requested_ids if not ticks_by.get(stock_id)}
+        missing_book_ids = {stock_id for stock_id in requested_ids if not books_by.get(stock_id)}
+        if missing_tick_ids:
+            for row in _read_jsonl_gz(run / "ticks.jsonl.gz"):
+                stock_id = str(row.get("stock_id"))
+                if stock_id in missing_tick_ids:
+                    ticks_by[stock_id].append(row)
+        if missing_book_ids:
+            for row in _read_jsonl_gz(run / "books.jsonl.gz"):
+                stock_id = str(row.get("stock_id"))
+                if stock_id in missing_book_ids:
+                    books_by[stock_id].append(row)
 
         for item in by_date[session]:
             stock_id = item["stock_id"]
@@ -232,6 +289,7 @@ def audit_and_decide(*, watchlist_path: Path, archive_root: Path, output_dir: Pa
     summary = {
         "module_id": MODULE_ID,
         "status": "COMPLETE" if len(rows) == 80 and set(by_date) == set(TRADING_DATES) else "PARTIAL_INPUT",
+        "input_validation": input_validation,
         "input_rows": len(rows),
         "expected_rows": 80,
         "complete_coverage_rows": complete,
@@ -258,7 +316,7 @@ def audit_and_decide(*, watchlist_path: Path, archive_root: Path, output_dir: Pa
     summary_path.write_text(json.dumps(summary, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     manifest = {
         **summary,
-        "artifacts": {path.name: _sha(path) for path in (coverage_path, decisions_path, trades_path, summary_path)},
+        "artifacts": {path.name: _sha(path) for path in (validation_path, coverage_path, decisions_path, trades_path, summary_path)},
         "watchlist_sha256": _sha(watchlist_path),
     }
     (output_dir / "run_manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

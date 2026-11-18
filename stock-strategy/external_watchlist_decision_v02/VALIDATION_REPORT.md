@@ -1,96 +1,84 @@
-# External Watchlist Decision V0.2 local validation — 2026-11-18
+# External Watchlist Decision V0.2 full-80 validation — 2026-11-18
 
-## Outcome
+## Status
 
-The independent offline bridge, checkpoint decision engine, archive inventory,
-execution-cost simulator, and fail-closed tests are implemented. No SPARK
-connection was opened, no subscription was added, and no broker/order module was
-imported or modified.
+`COMPLETE_WITH_DATA_LIMITATIONS`. The supplied 80 candidates were validated and replayed from existing gzip archives. No SPARK connection, subscription, broker adapter, order path, formal LONG strategy, or LaunchAgent was changed.
 
-The requested `CODEX_HANDOFF.md`, `decision_engine.py`, `research.py`, and
-`watchlist.csv` attachments were not present in either repository or elsewhere
-in the searchable local Downloads/user files. The repository `README.md` files
-and the existing collector/session-analysis implementation were inspected. The
-missing V0.2 rules and 80-row watchlist are treated as `BLOCKED_INPUT`; no names,
-rules, or results were invented.
+## Input validation
 
-## Runtime and archive inventory
+- 80 rows, 8 requested trading dates, exactly 10 candidates per date.
+- 80 unique `(date, symbol)` keys; no same-day duplicate.
+- Every symbol is a four-digit numeric identifier.
+- All 45 unique symbols were mapped to names using repository-local stock data.
+- The source label is `EXTERNAL_10`; it does not imply LONG or SHORT.
 
-- The formal trading service process runs from
-  `/Users/linyunyan/Downloads/-warrantscope-tracker/stock-strategy/yuanta_live_runtime_v01/runtime`.
-- The installed read-only quote LaunchAgent points to this checkout's
-  `stock-strategy/yuanta_intraday_shadow_v01.auto_runner`, weekday 08:50.
-- The new module reads existing gzip JSONL files only. It does not start SPARK.
-- Tick rows contain both exchange `quote_time` and archive `received_at`. All
-  checkpoint features use `received_at <= checkpoint`; `quote_time` is latency
-  audit only.
-- Requested dates with an existing collector-level full-session pass: 7/8.
-  2026-11-17 is excluded: the 08:50 run is `PARTIAL_SESSION` with
-  `stream_coverage_pass=false`; the second run is `STOPPED_CLEAN`, ends at 13:20,
-  and has no session analysis.
+## External-pool coverage
 
-See `runtime/archive_inventory.json` for run IDs, hashes, counts, event gaps, and
-zero-order evidence for each usable date.
+Coverage requires usable 09:05, 09:10 and 09:15 observations plus a valid tick and five-level book within 120 seconds of 10:30. Features use only `received_at <= checkpoint`; exchange `quote_time` is latency-audit only.
 
-## 80-row coverage and checkpoint results
+| Session | Complete | Missing | Coverage |
+| --- | ---: | ---: | ---: |
+| 2026-11-09 | 5 | 5 | 50% |
+| 2026-11-10 | 1 | 9 | 10% |
+| 2026-11-11 | 1 | 9 | 10% |
+| 2026-11-12 | 4 | 6 | 40% |
+| 2026-11-13 | 3 | 7 | 30% |
+| 2026-11-16 | 5 | 5 | 50% |
+| 2026-11-17 | 0 | 10 | 0% |
+| 2026-11-18 | 7 | 3 | 70% |
+| Total | 26 | 54 | 32.5% |
 
-Status: `NOT_CALCULATED — BLOCKED_INPUT`, not 0% and not a strategy failure.
+Missing reasons: 42 candidates were not present in the relevant archived quote streams, 2 had archived events but failed a checkpoint freshness/count gate, and all 10 candidates on 2026-11-17 are `MISSING_DATA` because no run passed the existing full-session gate. No daily bars or later quotes were substituted.
 
-Without the actual date/stock pairs it is impossible to determine whether each
-candidate was in that day's expanded subscription universe. The full input run
-therefore exits with code 2 and writes `runtime/20261118_local_validation/blocked_input.json`.
-Once the CSV is supplied, `coverage.csv` lists every candidate separately and
-requires usable 09:05/09:10/09:15 observations plus a tick and valid five-level
-book within 120 seconds of 10:30. Missing rows remain `MISSING_DATA` and are not
-sent to performance calculation.
+## Checkpoint decisions
 
-## 2026-11-18 事欣科 (4916) case study
+| Checkpoint | LONG | SHORT | WAIT | NO_TRADE | MISSING_DATA |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 09:05 | 1 | 0 | 2 | 23 | 54 |
+| 09:10 | 0 | 0 | 1 | 25 | 54 |
+| 09:15 | 0 | 0 | 1 | 25 | 54 |
 
-This single named case is a diagnostic only and is not substituted for the
-missing 80-row input. It has 4,350 valid ticks from 09:00–10:30 and 15,422 book
-updates in the archive; observed exchange-to-receive delay reached 5.749 seconds.
+The underlying candidate direction at 09:15 was LONG for 15 and SHORT for 11 of the 26 analysis-ready candidates. Final decisions differ because spread, choppiness, stop distance, directional score, and short eligibility are separate execution gates. Every short eligibility value is `UNKNOWN`, so no short can be treated as executable.
 
-- 09:05: candidate direction `SHORT`, final `NO_TRADE` because spread was
-  48.66 bps, above the frozen 45 bps gate.
-- 09:10: candidate direction had flipped to `LONG`; return relative to 0050 was
-  +3.55%, VWAP edge +1.63%, and 3-minute momentum +0.95%. Final result remained
-  `NO_TRADE` because spread was 46.84 bps and the long stop distance was 3.76%.
-- 09:15: candidate direction remained `LONG`; relative strength was +4.84%, VWAP
-  edge +1.99%, and momentum +0.93%. It remained `NO_TRADE` because spread was
-  46.40 bps and stop distance was 5.09%.
+## 2026-11-18 事欣科 (4916)
 
-Thus the direction layer detected the reversal by 09:10 without changing rules
-using the known close, while the execution-quality layer correctly refused to
-claim it as a tradable selection. The external short label was metadata only.
+- 09:05: candidate direction `SHORT`; `NO_TRADE` because spread was 48.66 bps.
+- 09:10: direction flipped to `LONG`; relative strength vs 0050 was +3.55%, VWAP edge +1.63%, and three-minute momentum +0.95%. It remained `NO_TRADE` because spread was 46.84 bps and the long stop distance was 3.76%.
+- 09:15: direction remained `LONG`; relative strength +4.84%, VWAP edge +1.99%, and momentum +0.93%. It remained `NO_TRADE` because spread was 46.40 bps and stop distance was 5.09%.
 
-## Performance and comparators
+This preserves the requested early reversal evidence without converting a strong move into a retrospective trade.
 
-No 09:15 candidate passed all gates in the one-name case, so simulated trade
-count is zero and net performance is `NOT_CALCULATED`, not zero P&L. The simulator
-is tested and charges observed spread, five bps slippage each side, two 0.1425%
-commissions, 0.15% sell tax, and two-second decision latency.
+## Research metrics
 
-External-10 vs Stage A Top30 vs hot-turnover comparison is not run because the
-external 80-row membership is missing and 2026-11-17 lacks a valid full session.
-Running the comparator now would create a selection-biased denominator.
+- Direction changes between adjacent checkpoints: 15 across 13 candidates.
+- 09:15 direction outcomes evaluable to 10:30: 26.
+- Wrong directions by the frozen signed-return definition: 10.
+- Wrong directions blocked from entry: 10/10 (100%). This is descriptive on a small covered subset, not evidence of a general 100% filter accuracy.
+- External-pool executable opportunities at 09:15: 0.
+- Analysis-ready rows rejected from entry: 26/26 (100%).
+- Selected simulated trades: 0; selected-unfilled rate and net return are `NA` because there was no selected-trade denominator.
 
-## Verification
+## Pool comparison
 
-- Six unit tests pass: received-time anti-lookahead, stale/missing fail-closed,
-  unknown short eligibility, spread rejection, cost calculation, and no invented
-  exit fill.
-- Case-study manifest reports `actual_orders=0`, `actual_fills=0`,
-  `broker_order_calls=0`, and `live_behavior_changed=false`.
-- All implementation and generated research evidence are contained under
-  `stock-strategy/external_watchlist_decision_v02/`.
-- Existing formal LONG, broker adapter, LIVE runtime, collector, and LaunchAgent
-  files were not edited by this task.
+| Pool | Input | Analysis-ready | Coverage | Simulated | Mean net return |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| External 10 | 80 | 26 | 32.5% | 0 | NA |
+| Stage A Top30 | 240 | 170 | 70.8% | 0 | NA |
+| Prior-session active turnover Top30 | 240 | 201 | 83.8% | 3 | -1.83% |
 
-## Next safe step
+The formal comparison status is `NOT_COMPARABLE_COVERAGE_MISMATCH`: no external day and no Stage A day had complete member coverage, while the active pool had three fully covered days. The active-pool trades (3702 on 11/09, 5340 on 11/13, 2412 on 11/16) are descriptive only; all three were negative after spread, five-bps slippage each side, two 0.1425% commissions, 0.15% sell tax, and two-second latency. They do not establish that the other pools are better.
 
-Place the actual attachment at a local path with columns `date,stock_id` plus
-optional `stock_name,source_bias,short_eligibility`, then run the command in
-`README.md`. To operate prospectively without a new SPARK connection, start
-`forward_shadow.py` before 09:05; it tail-reads the existing archive and preserves
-one hashed decision record at each checkpoint. Short eligibility must come from a dated
-official/broker-backed source; unknown remains non-executable.
+## Verification and safety
+
+- Eight unit tests pass, including anti-lookahead, missing/stale fail-closed, unknown short eligibility, spread rejection, execution costs, incomplete gzip tail reading, and exact 80-row watchlist validation.
+- `actual_orders=0`, `actual_fills=0`, `broker_order_calls=0`.
+- The formal `-warrantscope-tracker` checkout was not edited.
+- All new changes and results remain under `external_watchlist_decision_v02`.
+- No deployment or push was performed.
+
+## Improvements
+
+1. Feed the external ten names into the existing read-only archive subscription before 09:00. The current 32.5% coverage is the main blocker.
+2. Add dated official and broker-backed short eligibility. `UNKNOWN` must remain non-executable.
+3. Collect more full sessions before changing thresholds. The covered sample is too small and the current gates produced no external 09:15 trades.
+4. Re-run pool comparison only on dates where all three pools have matched member coverage, or compare a common intersection universe with the limitation stated.

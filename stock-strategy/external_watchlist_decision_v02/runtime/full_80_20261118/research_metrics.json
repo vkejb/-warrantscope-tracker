@@ -1,0 +1,22 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "analysis_ready_0915_count": 26,
+  "broker_order_calls": 0,
+  "candidates_with_direction_flip": 13,
+  "direction_flip_count": 15,
+  "direction_outcome_evaluable_count": 26,
+  "executable_opportunity_count": 0,
+  "mean_net_return": null,
+  "missing_data_0915_count": 54,
+  "no_entry_count": 26,
+  "no_entry_rate": 1.0,
+  "positive_net_rate": null,
+  "selected_opportunity_count": 0,
+  "selected_simulated_count": 0,
+  "selected_unfilled_count": 0,
+  "selected_unfilled_rate": null,
+  "wrong_direction_count": 10,
+  "wrong_direction_intercepted_count": 10,
+  "wrong_direction_interception_rate": 1.0
+}

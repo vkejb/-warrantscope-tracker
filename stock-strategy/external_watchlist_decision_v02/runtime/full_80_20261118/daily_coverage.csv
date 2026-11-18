@@ -1,0 +1,9 @@
+candidate_count,complete_count,coverage_rate,date,full_session_available,missing_count
+10,5,0.5,20261109,True,5
+10,1,0.1,20261110,True,9
+10,1,0.1,20261111,True,9
+10,4,0.4,20261112,True,6
+10,3,0.3,20261113,True,7
+10,5,0.5,20261116,True,5
+10,0,0.0,20261117,False,10
+10,7,0.7,20261118,True,3

@@ -1,0 +1,4 @@
+checkpoint,decision_LONG,decision_MISSING_DATA,decision_NO_TRADE,decision_SHORT,decision_WAIT,direction_long,direction_none,direction_short,row_count
+09:05:00,1,54,23,0,2,6,54,20,80
+09:10:00,0,54,25,0,1,13,54,13,80
+09:15:00,0,54,25,0,1,15,54,11,80

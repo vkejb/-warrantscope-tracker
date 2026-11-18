@@ -1,0 +1,4 @@
+analysis_ready_count,analysis_ready_rate,calendar_day_count,comparison_status,executable_count,full_session_day_count,fully_covered_day_count,input_count,mean_net_return,pool,positive_net_rate,selected_count,simulated_count
+26,0.325,8,NOT_COMPARABLE_COVERAGE_MISMATCH,0,7,0,80,,EXTERNAL_10,,0,0
+170,0.7083333333333334,8,NOT_COMPARABLE_COVERAGE_MISMATCH,0,7,0,240,,STAGE_A_TOP30,,0,0
+201,0.8375,8,NOT_COMPARABLE_COVERAGE_MISMATCH,3,7,3,240,-0.018272333095687394,ACTIVE_TURNOVER_TOP30,0.0,3,3

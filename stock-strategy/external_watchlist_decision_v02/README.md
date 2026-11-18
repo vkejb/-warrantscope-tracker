@@ -26,6 +26,10 @@ date,stock_id,stock_name,source_bias,short_eligibility
 20261109,1234,範例,SHORT,UNKNOWN
 ```
 
+The supplied full-80 input uses the equivalent compact schema
+`date,symbol,name,source_label`; both schemas are accepted. `source_label` is
+provenance only and never forces trade direction.
+
 The requested attachment was not present in either repository or the local
 Downloads tree during integration. `watchlist_template.csv` is schema-only; its
 example row is not research data and must not be used as an 80-row substitute.
@@ -39,6 +43,18 @@ python3 -m external_watchlist_decision_v02.research \
   --watchlist /absolute/path/to/watchlist.csv \
   --archive-root yuanta_intraday_shadow_v01/runtime \
   --output-dir external_watchlist_decision_v02/runtime/YYYYMMDDTHHMMSS
+```
+
+After the base run, produce the matched pool comparison and final summaries:
+
+```bash
+python3 -m external_watchlist_decision_v02.extended_analysis \
+  --watchlist external_watchlist_decision_v02/watchlist.csv \
+  --archive-root yuanta_intraday_shadow_v01/runtime \
+  --base-output external_watchlist_decision_v02/runtime/full_80_20261118
+
+python3 -m external_watchlist_decision_v02.summarize_results \
+  --output external_watchlist_decision_v02/runtime/full_80_20261118
 ```
 
 Archive inventory for the eight requested sessions:

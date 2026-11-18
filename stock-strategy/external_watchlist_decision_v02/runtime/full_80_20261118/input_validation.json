@@ -1,0 +1,21 @@
+{
+  "daily_counts": {
+    "20261109": 10,
+    "20261110": 10,
+    "20261111": 10,
+    "20261112": 10,
+    "20261113": 10,
+    "20261116": 10,
+    "20261117": 10,
+    "20261118": 10
+  },
+  "date_count": 8,
+  "duplicate_date_symbols": [],
+  "invalid_daily_counts": {},
+  "invalid_symbols": [],
+  "missing_dates": [],
+  "row_count": 80,
+  "status": "PASS",
+  "unexpected_dates": [],
+  "unique_date_symbol_count": 80
+}

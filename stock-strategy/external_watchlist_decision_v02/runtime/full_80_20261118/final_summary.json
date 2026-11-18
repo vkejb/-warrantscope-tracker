@@ -1,0 +1,286 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "broker_order_calls": 0,
+  "case_20261118_4916": [
+    {
+      "candidate_direction": "SHORT",
+      "checkpoint": "09:05:00",
+      "date": "20261118",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "last_price": 103.0,
+      "long_stop_pct": 0.0048543689320388345,
+      "momentum_3m": 0.0,
+      "noise_ratio": 0.5,
+      "opening_range_position": 0.25,
+      "priority_selected": false,
+      "quality_score": 0.6095651671797939,
+      "reasons": "SPREAD_TOO_WIDE",
+      "relative_strength": 0.0029238003375935406,
+      "short_eligibility": "UNKNOWN",
+      "short_stop_pct": 0.014563106796116505,
+      "spread_bps": 48.661800486618006,
+      "stock_id": "4916",
+      "stock_name": "事欣科",
+      "vwap_edge": -0.005816298838940637
+    },
+    {
+      "candidate_direction": "LONG",
+      "checkpoint": "09:10:00",
+      "date": "20261118",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "last_price": 106.5,
+      "long_stop_pct": 0.03755868544600939,
+      "momentum_3m": 0.009478672985782088,
+      "noise_ratio": 0.7058823529411764,
+      "opening_range_position": 0.8888888888888888,
+      "priority_selected": false,
+      "quality_score": 0.16667051129951993,
+      "reasons": "SPREAD_TOO_WIDE|STOP_DISTANCE_TOO_LARGE",
+      "relative_strength": 0.03553271441202477,
+      "short_eligibility": "UNKNOWN",
+      "short_stop_pct": 0.004694835680751174,
+      "spread_bps": 46.8384074941452,
+      "stock_id": "4916",
+      "stock_name": "事欣科",
+      "vwap_edge": 0.016279432451086873
+    },
+    {
+      "candidate_direction": "LONG",
+      "checkpoint": "09:15:00",
+      "date": "20261118",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "last_price": 108.0,
+      "long_stop_pct": 0.05092592592592592,
+      "momentum_3m": 0.009345794392523255,
+      "noise_ratio": 0.6666666666666667,
+      "opening_range_position": 0.8461538461538461,
+      "priority_selected": false,
+      "quality_score": -0.527078380262191,
+      "reasons": "SPREAD_TOO_WIDE|STOP_DISTANCE_TOO_LARGE",
+      "relative_strength": 0.04838839321597954,
+      "short_eligibility": "UNKNOWN",
+      "short_stop_pct": 0.009259259259259259,
+      "spread_bps": 46.403712296983755,
+      "stock_id": "4916",
+      "stock_name": "事欣科",
+      "vwap_edge": 0.01991095373823981
+    }
+  ],
+  "checkpoint_summary": [
+    {
+      "checkpoint": "09:05:00",
+      "decision_LONG": 1,
+      "decision_MISSING_DATA": 54,
+      "decision_NO_TRADE": 23,
+      "decision_SHORT": 0,
+      "decision_WAIT": 2,
+      "direction_long": 6,
+      "direction_none": 54,
+      "direction_short": 20,
+      "row_count": 80
+    },
+    {
+      "checkpoint": "09:10:00",
+      "decision_LONG": 0,
+      "decision_MISSING_DATA": 54,
+      "decision_NO_TRADE": 25,
+      "decision_SHORT": 0,
+      "decision_WAIT": 1,
+      "direction_long": 13,
+      "direction_none": 54,
+      "direction_short": 13,
+      "row_count": 80
+    },
+    {
+      "checkpoint": "09:15:00",
+      "decision_LONG": 0,
+      "decision_MISSING_DATA": 54,
+      "decision_NO_TRADE": 25,
+      "decision_SHORT": 0,
+      "decision_WAIT": 1,
+      "direction_long": 15,
+      "direction_none": 54,
+      "direction_short": 11,
+      "row_count": 80
+    }
+  ],
+  "coverage": {
+    "complete_count": 26,
+    "coverage_rate": 0.325,
+    "daily": [
+      {
+        "candidate_count": 10,
+        "complete_count": 5,
+        "coverage_rate": 0.5,
+        "date": "20261109",
+        "full_session_available": true,
+        "missing_count": 5
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 1,
+        "coverage_rate": 0.1,
+        "date": "20261110",
+        "full_session_available": true,
+        "missing_count": 9
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 1,
+        "coverage_rate": 0.1,
+        "date": "20261111",
+        "full_session_available": true,
+        "missing_count": 9
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 4,
+        "coverage_rate": 0.4,
+        "date": "20261112",
+        "full_session_available": true,
+        "missing_count": 6
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 3,
+        "coverage_rate": 0.3,
+        "date": "20261113",
+        "full_session_available": true,
+        "missing_count": 7
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 5,
+        "coverage_rate": 0.5,
+        "date": "20261116",
+        "full_session_available": true,
+        "missing_count": 5
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 0,
+        "coverage_rate": 0.0,
+        "date": "20261117",
+        "full_session_available": false,
+        "missing_count": 10
+      },
+      {
+        "candidate_count": 10,
+        "complete_count": 7,
+        "coverage_rate": 0.7,
+        "date": "20261118",
+        "full_session_available": true,
+        "missing_count": 3
+      }
+    ],
+    "missing_reason_counts": {
+      "CHECKPOINT_DATA_GATE_FAILED": 2,
+      "NO_ARCHIVED_QUOTES_FOR_SYMBOL": 42,
+      "NO_FULL_SESSION_RUN": 10
+    },
+    "total_count": 80
+  },
+  "definitions": {
+    "active_pool": "top 30 prior-session turnover ranks stored in the run watchlist before the session",
+    "direction_flip": "candidate_direction changes LONG<->SHORT between adjacent 09:05/09:10/09:15 observations",
+    "no_entry_rate": "analysis-ready 09:15 rows not executable divided by analysis-ready 09:15 rows",
+    "wrong_direction": "09:15 candidate direction has negative signed return to last valid trade received within 120 seconds before 10:30",
+    "wrong_direction_intercepted": "wrong_direction and executable_0915 is false"
+  },
+  "input_validation": {
+    "daily_counts": {
+      "20261109": 10,
+      "20261110": 10,
+      "20261111": 10,
+      "20261112": 10,
+      "20261113": 10,
+      "20261116": 10,
+      "20261117": 10,
+      "20261118": 10
+    },
+    "date_count": 8,
+    "duplicate_date_symbols": [],
+    "invalid_daily_counts": {},
+    "invalid_symbols": [],
+    "missing_dates": [],
+    "row_count": 80,
+    "status": "PASS",
+    "unexpected_dates": [],
+    "unique_date_symbol_count": 80
+  },
+  "pool_comparison": [
+    {
+      "analysis_ready_count": 26,
+      "analysis_ready_rate": 0.325,
+      "calendar_day_count": 8,
+      "comparison_status": "NOT_COMPARABLE_COVERAGE_MISMATCH",
+      "executable_count": 0,
+      "full_session_day_count": 7,
+      "fully_covered_day_count": 0,
+      "input_count": 80,
+      "mean_net_return": "",
+      "pool": "EXTERNAL_10",
+      "positive_net_rate": "",
+      "selected_count": 0,
+      "simulated_count": 0
+    },
+    {
+      "analysis_ready_count": 170,
+      "analysis_ready_rate": 0.7083333333333334,
+      "calendar_day_count": 8,
+      "comparison_status": "NOT_COMPARABLE_COVERAGE_MISMATCH",
+      "executable_count": 0,
+      "full_session_day_count": 7,
+      "fully_covered_day_count": 0,
+      "input_count": 240,
+      "mean_net_return": "",
+      "pool": "STAGE_A_TOP30",
+      "positive_net_rate": "",
+      "selected_count": 0,
+      "simulated_count": 0
+    },
+    {
+      "analysis_ready_count": 201,
+      "analysis_ready_rate": 0.8375,
+      "calendar_day_count": 8,
+      "comparison_status": "NOT_COMPARABLE_COVERAGE_MISMATCH",
+      "executable_count": 3,
+      "full_session_day_count": 7,
+      "fully_covered_day_count": 3,
+      "input_count": 240,
+      "mean_net_return": -0.018272333095687394,
+      "pool": "ACTIVE_TURNOVER_TOP30",
+      "positive_net_rate": 0.0,
+      "selected_count": 3,
+      "simulated_count": 3
+    }
+  ],
+  "pool_comparison_conclusion": "NOT_COMPARABLE_COVERAGE_MISMATCH",
+  "research_metrics": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "analysis_ready_0915_count": 26,
+    "broker_order_calls": 0,
+    "candidates_with_direction_flip": 13,
+    "direction_flip_count": 15,
+    "direction_outcome_evaluable_count": 26,
+    "executable_opportunity_count": 0,
+    "mean_net_return": null,
+    "missing_data_0915_count": 54,
+    "no_entry_count": 26,
+    "no_entry_rate": 1.0,
+    "positive_net_rate": null,
+    "selected_opportunity_count": 0,
+    "selected_simulated_count": 0,
+    "selected_unfilled_count": 0,
+    "selected_unfilled_rate": null,
+    "wrong_direction_count": 10,
+    "wrong_direction_intercepted_count": 10,
+    "wrong_direction_interception_rate": 1.0
+  },
+  "status": "COMPLETE_WITH_DATA_LIMITATIONS"
+}
