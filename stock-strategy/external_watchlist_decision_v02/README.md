@@ -102,3 +102,21 @@ was unavailable; they were not adjusted to the known 2026-11-18 close.
 ```bash
 python3 -m unittest discover -s external_watchlist_decision_v02/tests -v
 ```
+
+## Rejection diagnostics
+
+The frozen V0.2 baseline can be diagnosed without changing its decisions:
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=stock-strategy \
+python3 -m external_watchlist_decision_v02.rejection_analysis \
+  --base-output stock-strategy/external_watchlist_decision_v02/runtime/full_80_20261118 \
+  --watchlist stock-strategy/external_watchlist_decision_v02/watchlist.csv \
+  --archive-root stock-strategy/yuanta_intraday_shadow_v01/runtime \
+  --output stock-strategy/external_watchlist_decision_v02/runtime/rejection_diagnostics_20261118
+```
+
+This read-only replay writes threshold diagnostics, sequential rejected-signal
+MFE/MAE and first-barrier evidence, a direction-only observation control, and
+an offline SPARK subscription-capacity audit. It never connects to SPARK or
+releases an order. See `REJECTION_ANALYSIS_REPORT.md`.

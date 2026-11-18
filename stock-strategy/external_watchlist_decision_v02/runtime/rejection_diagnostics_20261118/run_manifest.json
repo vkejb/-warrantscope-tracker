@@ -1,0 +1,60 @@
+{
+  "artifacts": {
+    "baseline_freeze.json": "a607843280dcc4000bb8e4fbf562d805900e19bc57c46d25b2a3a4a24416df1f",
+    "case_20261118_4916_detailed.csv": "03585076f59748f70a91eda08cf350d9d8758986df0519229db1ec1bc1365d6c",
+    "checkpoint_gate_intercepts.csv": "255af041372b0146070c53962bedf8d43be88f6c6da3abe5671321ca1afa24e1",
+    "checkpoint_opportunity_summary.csv": "ed8b967e5fd75c6c43ef010c8c5238609857ddb06c55164a2c9a8286a1549baf",
+    "direction_only_observations.csv": "f19d1e77f0fa959fa6580633569768c6cef4a9f5fad25bf1986f9981723d22f5",
+    "direction_only_summary.json": "357ec51bb4e28702cb862fcdb3bed570be099fc2bec2e694c1377fb370b1fe84",
+    "gate_intercepts.csv": "17696cf3534fbc2de5f316885ac99874ff44535ed2d9da2dc73da75c4d983c11",
+    "gate_overlaps.csv": "15b9cb28305cbd72b117b6ac89b2416613c2f8813cc6af2360bf1e3b3fd5fdfc",
+    "market_data_audit.csv": "b0e27e9c2172b6055b338e5e21671832496d4fc9fe064eacd6c7fc9d6c96b0f4",
+    "opportunity_analysis.csv": "4a69d81e2ee2efb536e6250967dc05abe11688aabbdd81b60f2a02aa18e27688",
+    "opportunity_summary.json": "b12c087e80e37cad04bdfe5da27223e513a0dc35d69c9d5bf4e9b72a2c0724dc",
+    "subscription_capacity_audit.json": "9a8232280de5b0fa596a2a1d65b54dac60d8572caa97920e520fb3a88b404de6",
+    "summary.json": "0c4e4ea2b9d879a89807eb4ab85c8aa6294a86595274f831361fbdd997906d3d",
+    "threshold_diagnostics.csv": "89c54187dbbb92f668709915e569f67f809950323f4aab2b79635bec9aeec772"
+  },
+  "baseline": {
+    "baseline_modified": false,
+    "cost_model": {
+      "commission_rate_each_side": 0.001425,
+      "day_trade_sell_tax_rate": 0.0015,
+      "decision_latency_seconds": 2.0,
+      "slippage_bps_each_side": 5.0
+    },
+    "cost_model_sha256": "8211184ad50b921bc9c943fa2ea5d90efbc7ef71ddd8858778369694c45cc6ae",
+    "decision_config": {
+      "max_last_book_age_seconds": 45.0,
+      "max_last_tick_age_seconds": 45.0,
+      "max_noise_ratio": 0.72,
+      "max_opening_position_short": 0.42,
+      "max_range_pct": 0.07,
+      "max_spread_bps": 45.0,
+      "max_stop_pct": 0.018,
+      "min_benchmark_ticks": 8,
+      "min_direction_score": 2.5,
+      "min_momentum": 0.001,
+      "min_opening_position_long": 0.58,
+      "min_relative_strength": 0.0015,
+      "min_stock_ticks": 8,
+      "min_vwap_edge": 0.001
+    },
+    "decision_config_sha256": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+    "research_fixed_barriers": {
+      "stop_loss_net": -0.01,
+      "take_profit_net": 0.01
+    },
+    "source_decision_engine_sha256": "16edca27610c58336511e0dbd80877ae9666d18af2f23c5cc01b287c60606ca3"
+  },
+  "safety": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "formal_long_files_modified": 0,
+    "subscriptions_changed": 0
+  },
+  "source_base_output": "stock-strategy/external_watchlist_decision_v02/runtime/full_80_20261118",
+  "source_decisions_sha256": "61f7f0f00d1aa226f10f6a285b904e87b2ac39df6c2ba7120565eb028de47899",
+  "status": "COMPLETE_DESCRIPTIVE_SMALL_SAMPLE"
+}

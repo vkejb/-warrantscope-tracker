@@ -1,0 +1,20 @@
+{
+  "analysis_unit": "73 baseline NO_TRADE checkpoint signals among 26 complete candidates",
+  "direction_correct_to_1030_count": 43,
+  "direction_correct_to_1030_rate": 0.6417910447761194,
+  "fixed_stop_first_count": 57,
+  "fixed_stop_first_rate": 0.8507462686567164,
+  "fixed_target_first_count": 10,
+  "fixed_target_first_rate": 0.14925373134328357,
+  "market_executable_count": 67,
+  "mean_final_net_return": -0.0009301833049706986,
+  "mean_mae_net_return": -0.0387230014637455,
+  "mean_mfe_net_return": 0.028512616774979974,
+  "neither_fixed_barrier_count": 0,
+  "no_trade_signal_count": 73,
+  "positive_net_window_count": 59,
+  "positive_net_window_rate": 0.8805970149253731,
+  "sum_avoided_loss_at_1030": 1.0555325270803189,
+  "sum_max_observed_missed_net_opportunity": 1.959074627297366,
+  "warning": "checkpoint signals from the same stock/day overlap and are not independent trades; maxima are descriptive, not achievable perfect exits"
+}

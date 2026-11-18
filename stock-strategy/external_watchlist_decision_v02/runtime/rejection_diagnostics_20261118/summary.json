@@ -1,0 +1,102 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "baseline_executable_checkpoint_count": 1,
+  "baseline_no_trade_checkpoint_count": 73,
+  "baseline_rejected_checkpoint_count": 77,
+  "baseline_wait_checkpoint_count": 4,
+  "broker_connections_opened": 0,
+  "checkpoint_diagnostic_count": 78,
+  "complete_candidate_count": 26,
+  "data_audit_all_pass": true,
+  "gate_intercepts": [
+    {
+      "affected_no_trade_count": 11,
+      "affected_no_trade_rate": 0.1506849315068493,
+      "affected_rejected_checkpoint_count": 11,
+      "affected_rejected_checkpoint_rate": 0.14285714285714285,
+      "gate": "SPREAD_TOO_WIDE",
+      "sole_violation_count": 0,
+      "sole_violation_rate": 0.0,
+      "threshold": 45.0,
+      "would_pass_if_only_this_gate_removed": 0
+    },
+    {
+      "affected_no_trade_count": 5,
+      "affected_no_trade_rate": 0.0684931506849315,
+      "affected_rejected_checkpoint_count": 5,
+      "affected_rejected_checkpoint_rate": 0.06493506493506493,
+      "gate": "OPENING_RANGE_TOO_LARGE",
+      "sole_violation_count": 0,
+      "sole_violation_rate": 0.0,
+      "threshold": 0.07,
+      "would_pass_if_only_this_gate_removed": 0
+    },
+    {
+      "affected_no_trade_count": 34,
+      "affected_no_trade_rate": 0.4657534246575342,
+      "affected_rejected_checkpoint_count": 34,
+      "affected_rejected_checkpoint_rate": 0.44155844155844154,
+      "gate": "EXCESSIVE_CHOP",
+      "sole_violation_count": 1,
+      "sole_violation_rate": 0.012987012987012988,
+      "threshold": 0.72,
+      "would_pass_if_only_this_gate_removed": 1
+    },
+    {
+      "affected_no_trade_count": 65,
+      "affected_no_trade_rate": 0.8904109589041096,
+      "affected_rejected_checkpoint_count": 65,
+      "affected_rejected_checkpoint_rate": 0.8441558441558441,
+      "gate": "STOP_DISTANCE_TOO_LARGE",
+      "sole_violation_count": 6,
+      "sole_violation_rate": 0.07792207792207792,
+      "threshold": 0.018,
+      "would_pass_if_only_this_gate_removed": 6
+    },
+    {
+      "affected_no_trade_count": 6,
+      "affected_no_trade_rate": 0.0821917808219178,
+      "affected_rejected_checkpoint_count": 10,
+      "affected_rejected_checkpoint_rate": 0.12987012987012986,
+      "gate": "DIRECTION_SCORE_BELOW_GATE",
+      "sole_violation_count": 4,
+      "sole_violation_rate": 0.05194805194805195,
+      "threshold": 2.5,
+      "would_pass_if_only_this_gate_removed": 4
+    },
+    {
+      "affected_no_trade_count": 44,
+      "affected_no_trade_rate": 0.6027397260273972,
+      "affected_rejected_checkpoint_count": 44,
+      "affected_rejected_checkpoint_rate": 0.5714285714285714,
+      "gate": "SHORT_ELIGIBILITY_NOT_ELIGIBLE",
+      "sole_violation_count": 0,
+      "sole_violation_rate": 0.0,
+      "threshold": "ELIGIBLE",
+      "would_pass_if_only_this_gate_removed": 0
+    }
+  ],
+  "opportunity": {
+    "analysis_unit": "73 baseline NO_TRADE checkpoint signals among 26 complete candidates",
+    "direction_correct_to_1030_count": 43,
+    "direction_correct_to_1030_rate": 0.6417910447761194,
+    "fixed_stop_first_count": 57,
+    "fixed_stop_first_rate": 0.8507462686567164,
+    "fixed_target_first_count": 10,
+    "fixed_target_first_rate": 0.14925373134328357,
+    "market_executable_count": 67,
+    "mean_final_net_return": -0.0009301833049706986,
+    "mean_mae_net_return": -0.0387230014637455,
+    "mean_mfe_net_return": 0.028512616774979974,
+    "neither_fixed_barrier_count": 0,
+    "no_trade_signal_count": 73,
+    "positive_net_window_count": 59,
+    "positive_net_window_rate": 0.8805970149253731,
+    "sum_avoided_loss_at_1030": 1.0555325270803189,
+    "sum_max_observed_missed_net_opportunity": 1.959074627297366,
+    "warning": "checkpoint signals from the same stock/day overlap and are not independent trades; maxima are descriptive, not achievable perfect exits"
+  },
+  "status": "COMPLETE_DESCRIPTIVE_SMALL_SAMPLE",
+  "subscriptions_changed": 0
+}

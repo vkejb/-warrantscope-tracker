@@ -1,0 +1,4 @@
+checkpoint,no_trade_count,market_executable_count,not_market_executable_count,direction_correct_to_1030_count,positive_net_window_count,fixed_take_profit_first_count,fixed_stop_loss_first_count,mean_final_net_return,mean_mfe_net_return,mean_mae_net_return
+09:05:00,23,21,2,16,19,3,18,0.01014441295591972,0.03845506447964613,-0.036668106088263104
+09:10:00,25,23,2,14,22,1,22,-0.0008722726667922664,0.02907688647727476,-0.0374763611636864
+09:15:00,25,23,2,13,18,6,17,-0.011099681833527312,0.01887046003799006,-0.041845850584897176

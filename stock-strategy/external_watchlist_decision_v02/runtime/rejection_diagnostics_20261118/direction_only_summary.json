@@ -1,0 +1,10 @@
+{
+  "direction_correct_to_1030_count": 45,
+  "fixed_stop_first_count": 58,
+  "fixed_target_first_count": 11,
+  "interpretation": "observation only; no trade qualification and no parameter selection",
+  "market_executable_count": 72,
+  "observation_count": 78,
+  "positive_net_window_count": 61,
+  "trade_release_count": 0
+}

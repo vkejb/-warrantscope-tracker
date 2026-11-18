@@ -1,0 +1,32 @@
+{
+  "baseline_modified": false,
+  "cost_model": {
+    "commission_rate_each_side": 0.001425,
+    "day_trade_sell_tax_rate": 0.0015,
+    "decision_latency_seconds": 2.0,
+    "slippage_bps_each_side": 5.0
+  },
+  "cost_model_sha256": "8211184ad50b921bc9c943fa2ea5d90efbc7ef71ddd8858778369694c45cc6ae",
+  "decision_config": {
+    "max_last_book_age_seconds": 45.0,
+    "max_last_tick_age_seconds": 45.0,
+    "max_noise_ratio": 0.72,
+    "max_opening_position_short": 0.42,
+    "max_range_pct": 0.07,
+    "max_spread_bps": 45.0,
+    "max_stop_pct": 0.018,
+    "min_benchmark_ticks": 8,
+    "min_direction_score": 2.5,
+    "min_momentum": 0.001,
+    "min_opening_position_long": 0.58,
+    "min_relative_strength": 0.0015,
+    "min_stock_ticks": 8,
+    "min_vwap_edge": 0.001
+  },
+  "decision_config_sha256": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+  "research_fixed_barriers": {
+    "stop_loss_net": -0.01,
+    "take_profit_net": 0.01
+  },
+  "source_decision_engine_sha256": "16edca27610c58336511e0dbd80877ae9666d18af2f23c5cc01b287c60606ca3"
+}
