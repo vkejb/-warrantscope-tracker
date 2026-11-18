@@ -1,0 +1,56 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "artifacts": {
+    "coverage.csv": "2593a5501f21c08c45ec00c1146922cce8d16b1b40425e10306f0b8c09127f4b",
+    "decisions.jsonl": "2729756dd43c0162169264eabb289accede86bd29b9be07d503948628b2a0716",
+    "simulated_trades.csv": "a2f1e045ee81557649182202d32bc71370181cc5a5a07e45b4f1b0de3582abae",
+    "summary.json": "eb14a6e0701842970d81d6fb63b397d26502e81e31c04e8e3abb4028b0a3f829"
+  },
+  "broker_order_calls": 0,
+  "checkpoint_rule": "received_at <= checkpoint; quote_time is audit-only",
+  "checkpoints": [
+    "09:05:00",
+    "09:10:00",
+    "09:15:00"
+  ],
+  "comparator_status": "NOT_RUN_REQUIRES_COMPLETE_80_ROW_EXTERNAL_INPUT",
+  "complete_coverage_rows": 1,
+  "config": {
+    "max_last_book_age_seconds": 45.0,
+    "max_last_tick_age_seconds": 45.0,
+    "max_noise_ratio": 0.72,
+    "max_opening_position_short": 0.42,
+    "max_range_pct": 0.07,
+    "max_spread_bps": 45.0,
+    "max_stop_pct": 0.018,
+    "min_benchmark_ticks": 8,
+    "min_direction_score": 2.5,
+    "min_momentum": 0.001,
+    "min_opening_position_long": 0.58,
+    "min_relative_strength": 0.0015,
+    "min_stock_ticks": 8,
+    "min_vwap_edge": 0.001
+  },
+  "coverage_rate": 1.0,
+  "expected_rows": 80,
+  "input_rows": 1,
+  "live_behavior_changed": false,
+  "module_id": "EXTERNAL_WATCHLIST_DECISION_V0_2_LOCAL_BRIDGE",
+  "performance_status": "NOT_CALCULATED_NO_EXECUTABLE_0915_SELECTIONS",
+  "run_sources": {
+    "20261118": {
+      "manifest_sha256": "adf5e93854884516532cd609605f2ca3a17a4c92981d3ed9091d2bd62f2c41fb",
+      "run_id": "20261118T005013.075437Z_7640abb2"
+    }
+  },
+  "selected": {
+    "20261118_09:05:00": [],
+    "20261118_09:10:00": [],
+    "20261118_09:15:00": []
+  },
+  "simulated_mean_net_return": null,
+  "simulated_trade_count": 0,
+  "status": "PARTIAL_INPUT",
+  "watchlist_sha256": "e21ecb96a6eb0ba0db01b04712fdc8173318dc495696f260c57677f01354cd8a"
+}

@@ -1,0 +1,27 @@
+{
+  "module_id": "EXTERNAL_WATCHLIST_DECISION_V0_2_LOCAL_BRIDGE",
+  "status": "BLOCKED_INPUT",
+  "reason": "External V0.2 watchlist attachment is unavailable: external_watchlist_decision_v02/attachments/watchlist.csv",
+  "expected_schema": [
+    "date",
+    "stock_id",
+    "stock_name",
+    "source_bias",
+    "short_eligibility"
+  ],
+  "expected_dates": [
+    "20261109",
+    "20261110",
+    "20261111",
+    "20261112",
+    "20261113",
+    "20261116",
+    "20261117",
+    "20261118"
+  ],
+  "expected_rows": 80,
+  "actual_orders": 0,
+  "actual_fills": 0,
+  "broker_order_calls": 0,
+  "live_behavior_changed": false
+}
