@@ -1,0 +1,30 @@
+{
+  "actual_replay_plan_status": "PLAN_READY",
+  "approved_for_production": false,
+  "failure_scenarios_fail_closed": true,
+  "formal_live_uat_complete": false,
+  "incremental_symbols": [
+    "3661",
+    "3491",
+    "2404"
+  ],
+  "production_gate_errors": [
+    "ACCOUNT_TOTAL_USAGE_UNVERIFIED"
+  ],
+  "production_gate_status": "NOT_READY",
+  "safety": {
+    "collector_restart_allowed": false,
+    "collector_restarts": 0,
+    "deployment_allowed": false,
+    "deployments": 0,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "orders": 0,
+    "spark_logins": 0,
+    "spark_subscription_calls": 0
+  },
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "OFFLINE_UAT_PASS_PRODUCTION_NOT_AUTHORIZED",
+  "success_scenario_ready": true
+}

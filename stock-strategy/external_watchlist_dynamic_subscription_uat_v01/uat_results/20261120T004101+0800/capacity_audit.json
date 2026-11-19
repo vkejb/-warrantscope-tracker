@@ -1,0 +1,114 @@
+{
+  "account_usage_boundary": "742 is only the verifiable lower bound for this collector connection. Production remains blocked until account-wide usage across every connection is broker-verified.",
+  "actual_increment": {
+    "account_total_limit": 3000,
+    "account_used_units_before": 742,
+    "connection_cross_function_limit": 2000,
+    "current_connection_units": 742,
+    "existing_symbols": 371,
+    "function_count_per_symbol": 2,
+    "function_ids": {
+      "book": "D20A3C0A",
+      "tick": "D20A280A"
+    },
+    "incremental_calls": {
+      "book": 1,
+      "tick": 1
+    },
+    "incremental_symbols": 3,
+    "incremental_units": 6,
+    "issues": [],
+    "projected_account_units": 748,
+    "projected_connection_units": 748,
+    "same_function_single_call_limit": 200,
+    "status": "PASS"
+  },
+  "actual_missing_symbols": [
+    "3661",
+    "3491",
+    "2404"
+  ],
+  "baseline_function_units": 742,
+  "baseline_source_run": "20261118T005013.075437Z_7640abb2",
+  "baseline_symbols": 371,
+  "function_ids": {
+    "book": "D20A3C0A",
+    "tick": "D20A280A"
+  },
+  "ladder": {
+    "3": {
+      "account_total_limit": 3000,
+      "account_used_units_before": 742,
+      "connection_cross_function_limit": 2000,
+      "current_connection_units": 742,
+      "existing_symbols": 371,
+      "function_count_per_symbol": 2,
+      "function_ids": {
+        "book": "D20A3C0A",
+        "tick": "D20A280A"
+      },
+      "incremental_calls": {
+        "book": 1,
+        "tick": 1
+      },
+      "incremental_symbols": 3,
+      "incremental_units": 6,
+      "issues": [],
+      "projected_account_units": 748,
+      "projected_connection_units": 748,
+      "same_function_single_call_limit": 200,
+      "status": "PASS"
+    },
+    "5": {
+      "account_total_limit": 3000,
+      "account_used_units_before": 742,
+      "connection_cross_function_limit": 2000,
+      "current_connection_units": 742,
+      "existing_symbols": 371,
+      "function_count_per_symbol": 2,
+      "function_ids": {
+        "book": "D20A3C0A",
+        "tick": "D20A280A"
+      },
+      "incremental_calls": {
+        "book": 1,
+        "tick": 1
+      },
+      "incremental_symbols": 5,
+      "incremental_units": 10,
+      "issues": [],
+      "projected_account_units": 752,
+      "projected_connection_units": 752,
+      "same_function_single_call_limit": 200,
+      "status": "PASS"
+    },
+    "8": {
+      "account_total_limit": 3000,
+      "account_used_units_before": 742,
+      "connection_cross_function_limit": 2000,
+      "current_connection_units": 742,
+      "existing_symbols": 371,
+      "function_count_per_symbol": 2,
+      "function_ids": {
+        "book": "D20A3C0A",
+        "tick": "D20A280A"
+      },
+      "incremental_calls": {
+        "book": 1,
+        "tick": 1
+      },
+      "incremental_symbols": 8,
+      "incremental_units": 16,
+      "issues": [],
+      "projected_account_units": 758,
+      "projected_connection_units": 758,
+      "same_function_single_call_limit": 200,
+      "status": "PASS"
+    }
+  },
+  "official_limits_provided_by_user": {
+    "account_total": 3000,
+    "connection_cross_function": 2000,
+    "same_function_single_call": 200
+  }
+}

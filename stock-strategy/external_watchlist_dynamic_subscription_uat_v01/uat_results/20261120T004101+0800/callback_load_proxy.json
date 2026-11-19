@@ -1,0 +1,43 @@
+{
+  "baseline_run": "20261118T005013.075437Z_7640abb2",
+  "ladder": [
+    {
+      "additional_symbols": 3,
+      "digest": "a5c889099d61bfdde29e8dd579e4991a14952b45ca608979285a0ccc1c7a6215",
+      "elapsed_seconds": 0.015199791640043259,
+      "events": 6000,
+      "mode": "OFFLINE_SERIALIZATION_PROXY_NOT_SPARK_CALLBACK_LATENCY",
+      "per_event_p95_ms": 0.0025,
+      "per_event_p99_ms": 0.002583,
+      "production_acceptance_proven": false,
+      "throughput_events_per_second": 394742.25318939466
+    },
+    {
+      "additional_symbols": 5,
+      "digest": "c32b55190c914c438549aa2b09f8de9b8f8cf346e1fe26289fd8f1013ca9d4a4",
+      "elapsed_seconds": 0.024930041283369064,
+      "events": 10000,
+      "mode": "OFFLINE_SERIALIZATION_PROXY_NOT_SPARK_CALLBACK_LATENCY",
+      "per_event_p95_ms": 0.002458,
+      "per_event_p99_ms": 0.0025,
+      "production_acceptance_proven": false,
+      "throughput_events_per_second": 401122.4805580664
+    },
+    {
+      "additional_symbols": 8,
+      "digest": "becd4908c279dd892573f0266bbfdf8105878ba10623cb1f5c8ae0bbbad52d51",
+      "elapsed_seconds": 0.04017266444861889,
+      "events": 16000,
+      "mode": "OFFLINE_SERIALIZATION_PROXY_NOT_SPARK_CALLBACK_LATENCY",
+      "per_event_p95_ms": 0.002458,
+      "per_event_p99_ms": 0.0025,
+      "production_acceptance_proven": false,
+      "throughput_events_per_second": 398280.7767322506
+    }
+  ],
+  "limitations": [
+    "No SPARK account or callback was used.",
+    "This measures local JSON serialization and digest work only, not vendor/network/gzip latency.",
+    "Formal p95/p99, callback errors and archive gaps require approved same-connection UAT."
+  ]
+}

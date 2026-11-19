@@ -1,0 +1,26 @@
+{
+  "artifacts": {
+    "UAT_REPORT.md": "12b360cb0c724b7227448f1ee45be7cca94f34a2542fd099cc63a43e6053f8e7",
+    "callback_load_proxy.json": "54b3ba67bb6b6f96744d8feebe0de1e47f1dcedb80a4f4d20577589e1ec8f80a",
+    "capacity_audit.json": "bff95adc78cabc44a91006ac011d3775d6fa742dedc3fca3873ff25be4fd6e7c",
+    "formal_change_diff.json": "9561626006bbc8a3a477698a1da15b86154de2aa03cc9c783de1cf6553d786c1",
+    "incremental_plan_replay.json": "150259b3cd13632b869398dc5048f2325d131b042d3ca380037e6c256442f1e7",
+    "production_gate.json": "5533ff0915617f8f5e3e37632af285df971c75b639145da475cdda989b6333e3",
+    "scenario_results.json": "8a792f47c22488649a9a9ef0ce19796560335d2f6785345015e44152eebf4125",
+    "uat_summary.json": "6ad2a0956465f8ac0e945a75f4cd2daaf79ecd31f2fad1b77efe5acbfb3f7aca"
+  },
+  "safety": {
+    "collector_restart_allowed": false,
+    "collector_restarts": 0,
+    "deployment_allowed": false,
+    "deployments": 0,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "orders": 0,
+    "spark_logins": 0,
+    "spark_subscription_calls": 0
+  },
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "OFFLINE_UAT_PASS_PRODUCTION_NOT_AUTHORIZED"
+}
