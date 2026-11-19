@@ -1,0 +1,232 @@
+{
+  "already_subscribed": [
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "4977",
+      "stock_name": "眾達-KY"
+    },
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "2465",
+      "stock_name": "麗臺"
+    },
+    {
+      "date": "20261118",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "2221",
+      "stock_name": "大甲"
+    },
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "2355",
+      "stock_name": "敬鵬"
+    },
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "3715",
+      "stock_name": "定穎投控"
+    },
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "4916",
+      "stock_name": "事欣科"
+    },
+    {
+      "date": "20261118",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "8227",
+      "stock_name": "巨有科技"
+    }
+  ],
+  "capacity": {
+    "account_total_limit": 3000,
+    "account_used_units_before": 742,
+    "connection_cross_function_limit": 2000,
+    "current_connection_units": 742,
+    "existing_symbols": 371,
+    "function_count_per_symbol": 2,
+    "function_ids": {
+      "book": "D20A3C0A",
+      "tick": "D20A280A"
+    },
+    "incremental_calls": {
+      "book": 1,
+      "tick": 1
+    },
+    "incremental_symbols": 3,
+    "incremental_units": 6,
+    "issues": [],
+    "projected_account_units": 748,
+    "projected_connection_units": 748,
+    "same_function_single_call_limit": 200,
+    "status": "PASS"
+  },
+  "collector_run_id": "20261118T005013.075437Z_7640abb2",
+  "errors": [],
+  "existing_subscription_symbols": 371,
+  "incremental": [
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "3661",
+      "stock_name": "世芯-KY"
+    },
+    {
+      "date": "20261118",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "3491",
+      "stock_name": "昇達科"
+    },
+    {
+      "date": "20261118",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "REPLAY_STARTUP_VALIDATION",
+      "source_received_at": "2026-11-18T08:50:00+08:00",
+      "stock_id": "2404",
+      "stock_name": "漢唐"
+    }
+  ],
+  "incremental_batches": {
+    "book": [
+      {
+        "function_id": "D20A3C0A",
+        "market": "TWSE",
+        "stock_id": "3661",
+        "stock_name": "世芯-KY"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TPEX",
+        "stock_id": "3491",
+        "stock_name": "昇達科"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TWSE",
+        "stock_id": "2404",
+        "stock_name": "漢唐"
+      }
+    ],
+    "tick": [
+      {
+        "function_id": "D20A280A",
+        "market": "TWSE",
+        "stock_id": "3661",
+        "stock_name": "世芯-KY"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TPEX",
+        "stock_id": "3491",
+        "stock_name": "昇達科"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TWSE",
+        "stock_id": "2404",
+        "stock_name": "漢唐"
+      }
+    ]
+  },
+  "market_validation": {
+    "status": "PASS",
+    "symbols": [
+      {
+        "market": "TWSE",
+        "stock_id": "3661"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "3491"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "4977"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2465"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "2221"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2355"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "3715"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2404"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "4916"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "8227"
+      }
+    ]
+  },
+  "mode": "OFFLINE_REPLAY_UAT",
+  "planned_at": "2026-11-18T08:54:00+08:00",
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "PLAN_READY",
+  "watchlist_validation": {
+    "errors": [],
+    "row_count": 10,
+    "session": "20261118",
+    "source_received_max": "2026-11-18T08:50:00+08:00",
+    "source_received_min": "2026-11-18T08:50:00+08:00",
+    "status": "PASS",
+    "unique_symbol_count": 10
+  }
+}

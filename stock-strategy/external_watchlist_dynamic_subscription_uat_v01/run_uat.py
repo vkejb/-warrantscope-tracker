@@ -10,6 +10,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .controller import IncrementalSubscriptionController
+from .daily_import import no_source_result
+from .impact_assessment import assess
 from .mock_port import MockExistingCollectorPort
 from .planner import build_incremental_plan, calculate_capacity
 from .spec import FUNCTIONS, SAFETY_CONTRACT, SPEC_ID
@@ -109,6 +111,17 @@ def run(args: argparse.Namespace) -> Path:
     gap_failure = IncrementalSubscriptionController(gap_port).execute(actual_plan)
     callback_port = MockExistingCollectorPort(callback_failure={("tick", "2404")})
     callback_failure = IncrementalSubscriptionController(callback_port).execute(actual_plan)
+    timeout_response_port = MockExistingCollectorPort(timeout_response={("tick", "2404")})
+    timeout_response = IncrementalSubscriptionController(timeout_response_port).execute(actual_plan)
+    timeout_quote_port = MockExistingCollectorPort(timeout_quote={("book", "3491")})
+    timeout_quote = IncrementalSubscriptionController(timeout_quote_port).execute(actual_plan)
+    timeout_archive_port = MockExistingCollectorPort(timeout_archive={("tick", "3661")})
+    timeout_archive = IncrementalSubscriptionController(timeout_archive_port).execute(actual_plan)
+    duplicate_port = MockExistingCollectorPort()
+    duplicate_first = IncrementalSubscriptionController(duplicate_port).execute(actual_plan)
+    duplicate_requests_before = len(duplicate_port.requests)
+    duplicate_second = IncrementalSubscriptionController(duplicate_port).execute(actual_plan)
+    duplicate_requests_after = len(duplicate_port.requests)
     scenarios = {
         "mode": "OFFLINE_MOCK_UAT",
         "success": success,
@@ -117,12 +130,32 @@ def run(args: argparse.Namespace) -> Path:
         "archive_confirmation_failure": archive_failure,
         "stream_gap_failure": gap_failure,
         "callback_error_failure": callback_failure,
+        "response_timeout": timeout_response,
+        "quote_timeout": timeout_quote,
+        "archive_timeout": timeout_archive,
+        "duplicate_request": {
+            "first_status": duplicate_first["status"],
+            "second_status": duplicate_second["status"],
+            "requests_before_second_call": duplicate_requests_before,
+            "requests_after_second_call": duplicate_requests_after,
+            "second_call_deduplicated": duplicate_requests_before == duplicate_requests_after,
+            "second_evidence": duplicate_second["evidence"],
+        },
+        "no_source_post": no_source_result(
+            "20261120", datetime.fromisoformat("2026-11-20T08:50:00+08:00"),
+        ),
         "all_failure_scenarios_fail_closed": all(
             value["status"] == "NOT_READY"
-            for value in (response_failure, quote_failure, archive_failure, gap_failure, callback_failure)
+            for value in (
+                response_failure, quote_failure, archive_failure, gap_failure,
+                callback_failure, timeout_response, timeout_quote, timeout_archive,
+            )
         ),
         "all_failure_scenarios_rolled_back_increment_only": all(
-            port.rollbacks for port in (response_port, quote_port, archive_port, gap_port, callback_port)
+            port.rollbacks for port in (
+                response_port, quote_port, archive_port, gap_port, callback_port,
+                timeout_response_port, timeout_quote_port, timeout_archive_port,
+            )
         ),
     }
     baseline_symbols = actual_plan["existing_subscription_symbols"]
@@ -157,6 +190,7 @@ def run(args: argparse.Namespace) -> Path:
             "Formal p95/p99, callback errors and archive gaps require approved same-connection UAT.",
         ],
     }
+    impact = assess(args.collector_run_dir)
     protected = [
         args.repo_root / "stock-strategy/yuanta_intraday_shadow_v01/collector_main.py",
         args.repo_root / "stock-strategy/external_watchlist_decision_v02/decision_engine.py",
@@ -183,6 +217,8 @@ def run(args: argparse.Namespace) -> Path:
         "incremental_symbols": [row["stock_id"] for row in actual_plan["incremental"]],
         "success_scenario_ready": success["status"] == "READY",
         "failure_scenarios_fail_closed": scenarios["all_failure_scenarios_fail_closed"],
+        "duplicate_request_deduplicated": scenarios["duplicate_request"]["second_call_deduplicated"],
+        "no_source_post_falls_back_to_yesterday": scenarios["no_source_post"]["previous_day_fallback_used"],
         "formal_live_uat_complete": False,
         "approved_for_production": False,
         "safety": {
@@ -197,6 +233,7 @@ def run(args: argparse.Namespace) -> Path:
         "capacity_audit.json": capacity,
         "scenario_results.json": scenarios,
         "callback_load_proxy.json": callback_load,
+        "impact_assessment.json": impact,
         "formal_change_diff.json": formal_diff,
         "uat_summary.json": summary,
     }
@@ -215,7 +252,13 @@ def run(args: argparse.Namespace) -> Path:
         "", "## UAT結果", "",
         "- 成功回應、行情到達、封存確認三項全部成立才READY：mock成功情境通過。",
         "- 回應失敗、行情未到、封存未確認：全部NOT_READY並只回滾增量清單。",
+        "- 部分成功、回應逾時、行情逾時、封存逾時、callback error、資料缺口超標：全部fail closed。",
+        "- 相同增量要求第二次送入時由READY registry去重，vendor request數不增加。",
+        "- 當日名單未提供時輸出NO_SOURCE_POST，previous_day_fallback_used=false。",
         "- callback負載僅完成離線序列化代理；未使用SPARK，不能代替正式p95/p99與gzip測試。",
+        f"- 均勻估計新增3／5／8檔的callback量約增加{impact['projections'][0]['estimated_callback_increase_percent']:.2f}%／"
+        f"{impact['projections'][1]['estimated_callback_increase_percent']:.2f}%／"
+        f"{impact['projections'][2]['estimated_callback_increase_percent']:.2f}%；高活躍股可能顯著偏離。",
         "", "## 正式變更", "",
         "- 本輪正式collector、正式LONG、broker adapter、Baseline、WAIT實際變更數：0。",
         "- 未登入SPARK、未新增訂閱、未重啟、未下單、未部署。",

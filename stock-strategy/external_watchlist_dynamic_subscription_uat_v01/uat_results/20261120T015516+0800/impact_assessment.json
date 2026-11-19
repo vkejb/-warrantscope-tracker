@@ -1,0 +1,36 @@
+{
+  "baseline_compressed_bytes": 153850649,
+  "baseline_quote_events": 3616523,
+  "baseline_symbols": 371,
+  "mode": "UNIFORM_PER_SYMBOL_ESTIMATE_NOT_LIVE_UAT",
+  "projections": [
+    {
+      "additional_symbols": 3,
+      "estimated_additional_compressed_bytes": 1244075,
+      "estimated_additional_events": 29244,
+      "estimated_callback_increase_percent": 0.8086253369272237,
+      "function_units_added": 6
+    },
+    {
+      "additional_symbols": 5,
+      "estimated_additional_compressed_bytes": 2073459,
+      "estimated_additional_events": 48740,
+      "estimated_callback_increase_percent": 1.3477088948787064,
+      "function_units_added": 10
+    },
+    {
+      "additional_symbols": 8,
+      "estimated_additional_compressed_bytes": 3317534,
+      "estimated_additional_events": 77984,
+      "estimated_callback_increase_percent": 2.15633423180593,
+      "function_units_added": 16
+    }
+  ],
+  "shared_path_risks": [
+    "Callbacks share the collector callback thread.",
+    "All gzip writes share AppendOnlyRun._lock and flush every 100 events.",
+    "High-activity external symbols can exceed the uniform estimate.",
+    "Formal LONG delay impact requires approved same-session measurement."
+  ],
+  "source_run_id": "20261118T005013.075437Z_7640abb2"
+}

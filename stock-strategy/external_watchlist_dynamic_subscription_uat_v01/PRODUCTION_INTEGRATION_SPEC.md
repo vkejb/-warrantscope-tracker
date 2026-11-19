@@ -12,6 +12,9 @@
 4. 每個FunctionID分開保存request、OnResponse、第一筆有效行情與gzip flush證據。
 5. 任一失敗只呼叫對應增量的`UnSubscribeStockTick`／`UnSubscribeFiveTickA`；不得重啟、
    重登或解除原有訂閱。
+6. runtime registry只在回應、行情、落盤與健康檢查全部通過後標記READY；重複要求以
+   READY registry去重。只有request或ack而證據未完成時不得去重。
+7. 當日來源不存在時封存`NO_SOURCE_POST`，禁止搜尋前一日名單。
 
 ## 必須先通過
 

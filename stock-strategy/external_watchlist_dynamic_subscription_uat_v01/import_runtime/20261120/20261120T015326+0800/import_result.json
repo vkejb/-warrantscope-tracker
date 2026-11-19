@@ -1,0 +1,22 @@
+{
+  "checked_at": "2026-11-20T01:53:26.278637+08:00",
+  "errors": [
+    "TODAY_WATCHLIST_NOT_PROVIDED"
+  ],
+  "incremental_subscription_attempted": false,
+  "previous_day_fallback_used": false,
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "orders": 0,
+    "spark_logins": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261120",
+  "source_path": null,
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "NO_SOURCE_POST"
+}

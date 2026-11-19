@@ -22,6 +22,23 @@
 `cli.py`只產生離線計畫；`run_uat.py`只使用mock port。未來正式接軌必須由collector持有的
 既有session注入受限控制port，禁止這個套件自行登入。
 
+## 每日一鍵匯入
+
+Finder雙擊`run_daily_import.command`，拖入當天CSV後按Enter即可。這個入口只驗證及產生
+增量計畫，不會連SPARK。名單尚未發布時直接按Enter，系統封存`NO_SOURCE_POST`，且固定
+`previous_day_fallback_used=false`；不搜尋或沿用昨日檔案。
+
+命令列等價操作：
+
+```bash
+cd stock-strategy
+PYTHONPATH=. python3 -m external_watchlist_dynamic_subscription_uat_v01.daily_import \
+  --watchlist /absolute/path/watchlist_YYYYMMDD.csv
+```
+
+輸出位於`external_watchlist_dynamic_subscription_uat_v01/import_runtime/YYYYMMDD/`。在正式帳號
+總用量與collector控制port尚未獲准前，輸出只代表plan，不會執行訂閱。
+
 ## 離線UAT
 
 ```bash

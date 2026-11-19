@@ -8,6 +8,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from external_watchlist_dynamic_subscription_uat_v01.controller import IncrementalSubscriptionController
+from external_watchlist_dynamic_subscription_uat_v01.daily_import import run_import
+from external_watchlist_dynamic_subscription_uat_v01.impact_assessment import assess
 from external_watchlist_dynamic_subscription_uat_v01.mock_port import MockExistingCollectorPort
 from external_watchlist_dynamic_subscription_uat_v01.planner import (
     build_incremental_plan,
@@ -73,6 +75,36 @@ class DynamicSubscriptionTests(unittest.TestCase):
         result = IncrementalSubscriptionController(port).execute(self._plan())
         self.assertEqual(result["status"], "NOT_READY")
         self.assertEqual([row[0] for row in port.rollbacks], ["book", "tick"])
+        self.assertEqual(port.active, set())
+        self.assertEqual(port.ready, set())
+        self.assertIn("SUBSCRIPTION_RESPONSE_FAILED_tick_3491", result["failures"])
+
+    def test_duplicate_request_is_idempotent(self):
+        port = MockExistingCollectorPort()
+        first = IncrementalSubscriptionController(port).execute(self._plan())
+        request_count = len(port.requests)
+        second = IncrementalSubscriptionController(port).execute(self._plan())
+        self.assertEqual(first["status"], "READY")
+        self.assertEqual(second["status"], "READY")
+        self.assertEqual(len(port.requests), request_count)
+        self.assertEqual(len(second["evidence"]), 6)
+        self.assertTrue(all(row["already_subscribed"] for row in second["evidence"]))
+
+    def test_timeouts_fail_closed_and_rollback(self):
+        cases = (
+            {"timeout_response": {("tick", "2404")}},
+            {"timeout_quote": {("book", "3491")}},
+            {"timeout_archive": {("tick", "3661")}},
+        )
+        for kwargs in cases:
+            with self.subTest(kwargs=kwargs):
+                port = MockExistingCollectorPort(**kwargs)
+                result = IncrementalSubscriptionController(port).execute(self._plan())
+                self.assertEqual(result["status"], "NOT_READY")
+                self.assertTrue(any(reason.startswith("TIMEOUT_") for reason in result["failures"]))
+                self.assertEqual([row[0] for row in port.rollbacks], ["book", "tick"])
+                self.assertEqual(port.active, set())
+                self.assertEqual(port.ready, set())
 
     def test_archive_failure_rolls_back_increment(self):
         port = MockExistingCollectorPort(fail_archive={("book", "3661")})
@@ -169,6 +201,63 @@ class DynamicSubscriptionTests(unittest.TestCase):
             )
         self.assertEqual(result["status"], "NOT_READY")
         self.assertIn("PLAN_CREATED_AFTER_0858", result["errors"])
+
+    def test_no_source_post_never_uses_yesterday(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "watchlist_20261119.csv").write_text("yesterday must not be read\n", encoding="utf-8")
+            output, result = run_import(
+                session="20261120", watchlist=None, archive_root=root / "archive",
+                repo_root=root, output_root=root / "output",
+                checked_at=datetime(2026, 11, 20, 8, 50, tzinfo=ZoneInfo("Asia/Taipei")),
+            )
+            saved = json.loads((output / "import_result.json").read_text(encoding="utf-8"))
+        self.assertEqual(result["status"], "NO_SOURCE_POST")
+        self.assertFalse(saved["previous_day_fallback_used"])
+        self.assertFalse(saved["incremental_subscription_attempted"])
+
+    def test_one_command_import_snapshots_source_and_builds_plan(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            watchlist, fixture_run = self._planner_fixture(root)
+            archive = root / "archive/runs"
+            archive.mkdir(parents=True)
+            run_dir = archive / "20261118T005000.000000Z_fixture"
+            fixture_run.rename(run_dir)
+            output, result = run_import(
+                session="20261118", watchlist=watchlist, archive_root=root / "archive",
+                repo_root=root, output_root=root / "output",
+                checked_at=datetime(2026, 11, 18, 8, 54, tzinfo=ZoneInfo("Asia/Taipei")),
+                account_used_units=14, allow_replay=True,
+            )
+            saved = json.loads((output / "import_result.json").read_text(encoding="utf-8"))
+            source_exists = (output / "watchlist_source.csv").is_file()
+        self.assertEqual(result["status"], "PLAN_READY")
+        self.assertTrue(source_exists)
+        self.assertFalse(saved["previous_day_fallback_used"])
+        self.assertEqual(len(saved["plan"]["incremental"]), 3)
+
+    def test_impact_assessment_counts_events_and_bytes(self):
+        with tempfile.TemporaryDirectory() as folder:
+            run_dir = Path(folder)
+            (run_dir / "run_manifest.json").write_text(json.dumps({
+                "subscription_count": 100,
+                "event_counts": {
+                    "ticks": 100, "books": 200, "expanded_ticks": 300,
+                    "expanded_books": 400, "market_context_ticks": 50,
+                    "market_context_books": 50,
+                },
+            }), encoding="utf-8")
+            for name in (
+                "ticks.jsonl.gz", "books.jsonl.gz", "expanded_ticks.jsonl.gz",
+                "expanded_books.jsonl.gz", "market_context_ticks.jsonl.gz",
+                "market_context_books.jsonl.gz",
+            ):
+                (run_dir / name).write_bytes(b"x" * 10)
+            result = assess(run_dir, ladder=(5,))
+        self.assertEqual(result["baseline_quote_events"], 1100)
+        self.assertEqual(result["baseline_compressed_bytes"], 60)
+        self.assertEqual(result["projections"][0]["estimated_additional_events"], 55)
 
 
 if __name__ == "__main__":
