@@ -1,0 +1,45 @@
+{
+  "append_only_policy": "run directory created with exist_ok=False; artifacts written once",
+  "artifact_sha256": {
+    "approval_and_uat_plan.json": "0e50e97d05f0138bd02835f15782b84703663f05b7dc12804d718e7e113a23d8",
+    "baseline_trades.csv": "427604a53751992521d9130d5483d80000b6315f0b3f7229c67c7d46bac5f133",
+    "checkpoint_090500.json": "9a7f28dbbfce3cc022b84b8b4e0e35f21a94a2aee0e7738a04fa16f3a85da413",
+    "checkpoint_091000.json": "62f838b26b7b229a53aead9e8785d42f8f2aafde89cf03282312dfe4f075fef5",
+    "checkpoint_091500.json": "eabddc989dfefa134ac91554194bb1ba3247287c09f1d6067f3a6b5d472501cc",
+    "checkpoint_decisions.csv": "feeaace6d6e37be662492a57f2fa0008e1830660045d7b119be6c13dda22c88a",
+    "comparator_coverage.csv": "afb4d0aa57c004a5f61f4cbfec8dbf1ee6e7b27f85ba7caade976c2efff3dcb2",
+    "coverage.csv": "003ffe1e2aa2492c9087e3932dd0aaedd4c92ac7691fbf5a4f54990463c392f9",
+    "daily_report.json": "8d1fa1b78adc435552708579508a709446a81b26109604586190f9a7a41fa4a6",
+    "daily_report.md": "cc35c3e5d7ee9ce880fd3b549cd0fee257b95f5145c285ef2d5c6eae67874fe4",
+    "input_validation.json": "8c2b1ae192ec934dfd5853837ecb7782d1ab82f68de940dd363a9caae549047c",
+    "model_comparison.csv": "0bc0c3a20ecc8a81b16ea247d2990abfe8512f6883b77dd0936af6cbb5d2e156",
+    "quality_checks.json": "189111dd8560052cc76ca09e438e2a17f36c04cc79c1810518fee934a4ec6c19",
+    "subscription_coverage.json": "0f77e7f5af1c2cb1125417b1f1707be4269eb5748f1c19727d8afa93623f15d5",
+    "wait_results.csv": "11e8cabc1f37fe10d291b901acf427fdcc0bfb256bd66b32181318d83aec815c",
+    "watchlist_input.csv": "c77c386606a7be363d8a692829a23ff16e4dc1c3117ec9e1fc6b1db2721e2177"
+  },
+  "created_at": "2026-11-19T09:12:50.556300+08:00",
+  "git_head": "dcf0ab030e992d9fc20d91215393f46861c1aefd",
+  "input_sha256": "c77c386606a7be363d8a692829a23ff16e4dc1c3117ec9e1fc6b1db2721e2177",
+  "mode": "REPLAY_VALIDATION_NOT_FORWARD",
+  "model_hashes": {
+    "baseline_v0_2": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+    "cost_model": "8211184ad50b921bc9c943fa2ea5d90efbc7ef71ddd8858778369694c45cc6ae",
+    "wait_for_entry_v0_1": "4624d7544279a9514b7843b277027d10a5e23a07a6bb26948ca05fe0ae1d06eb"
+  },
+  "module_version": "FORWARD_SHADOW_V0_1_FROZEN_20261119",
+  "safety": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "formal_long_files_modified": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "source_code_sha256": {
+    "baseline_decision_engine.py": "16edca27610c58336511e0dbd80877ae9666d18af2f23c5cc01b287c60606ca3",
+    "forward_runner.py": "fe2e7bbe6d9280decb1b7b50fc504678794673486b0e1d5283b7f39ee42d62a2",
+    "wait_analysis.py": "6ee8619ab762110600c0049530101f14f8d702771742e47893a3a0b1c76ac76f"
+  },
+  "source_run_id": "20261118T005013.075437Z_7640abb2"
+}
