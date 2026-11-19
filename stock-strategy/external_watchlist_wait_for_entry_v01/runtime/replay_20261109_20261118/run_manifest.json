@@ -1,0 +1,23 @@
+{
+  "artifacts": {
+    "candidate_results.csv": "5408c8158e744183baf60794a1361a46413119e6b2e3180ac8e2a85e772f2bc4",
+    "coverage.csv": "74c9f0f7544478c8070f6511b256d539ddeab069eb965c5a196b5867cbf2f552",
+    "model_comparison.csv": "4b64e8765598c8dcbd14e68e612df8a7b8ae2fbda2ca1fafe75d30ec00ed8dbb",
+    "signal_results.csv": "90b31e3f7c0b1715f30fdfd670d12d62baa20cd543012e55886ef246ec235b3f",
+    "specification.json": "74075c955a5f033fcfb296a2d28e5a0916b7ed899648e88d0228d75ab45b431d",
+    "summary.json": "307723b675500d9addc8c76ee7237327bde9d3c26ba2c9ef4a1d45f4e4c80c24"
+  },
+  "safety": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "formal_long_files_modified": 0,
+    "subscriptions_changed": 0
+  },
+  "source_baseline_output": "stock-strategy/external_watchlist_decision_v02/runtime/full_80_20261118",
+  "source_hashes": {
+    "decision_engine.py": "16edca27610c58336511e0dbd80877ae9666d18af2f23c5cc01b287c60606ca3",
+    "decisions.jsonl": "61f7f0f00d1aa226f10f6a285b904e87b2ac39df6c2ba7120565eb028de47899"
+  },
+  "status": "COMPLETE_EXPLORATORY_SMALL_SAMPLE"
+}

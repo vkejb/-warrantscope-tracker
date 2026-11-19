@@ -1,0 +1,95 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "baseline_decision_config_sha256": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+  "broker_connections_opened": 0,
+  "candidate_count": 25,
+  "candidate_level_metrics": {
+    "cumulative_compounded_return": -0.01158209019238321,
+    "max_drawdown": -0.01158209019238321,
+    "mean_mae": -0.011209384834875304,
+    "mean_mfe": -0.0024941284460777494,
+    "mean_net_return": -0.005799634836228508,
+    "profit_factor": 0.0,
+    "valid_trade_count": 2,
+    "win_count": 0,
+    "win_rate": 0.0
+  },
+  "consistency": {
+    "baseline_max_stop_distance": 0.018,
+    "definitions_consistent": true,
+    "fixed_path_barriers": [
+      -0.01,
+      0.01
+    ],
+    "meaning_baseline_stop_distance": "maximum structural distance for entry qualification",
+    "meaning_fixed_path_barriers": "standardized cost-after outcome diagnostics, not the baseline structural stop",
+    "wait_for_entry_exit": "first actual executable book reaching structural stop or 1.5R target; otherwise fresh 10:30 book",
+    "warning": "1.8% and fixed +/-1% answer different questions and must not be compared as the same stop rule"
+  },
+  "directional_signal_count": 67,
+  "frozen_config": {
+    "entry_book_window_seconds": 120,
+    "evaluation_interval_seconds": 30,
+    "exit_freshness_seconds": 120,
+    "fixed_path_stop_loss_net": -0.01,
+    "fixed_path_take_profit_net": 0.01,
+    "invalidation_pct": 0.006,
+    "last_entry_time": "10:15:00",
+    "max_book_age_seconds": 45.0,
+    "max_noise_ratio": 0.72,
+    "max_spread_bps": 45.0,
+    "max_stop_pct": 0.018,
+    "max_tick_age_seconds": 45.0,
+    "min_direction_score": 2.5,
+    "min_momentum_60s": 0.001,
+    "min_recent_tick_count": 8,
+    "min_relative_strength": 0.0015,
+    "minimum_remaining_space_pct": 0.01,
+    "noise_window_seconds": 300,
+    "recent_window_seconds": 180,
+    "reclaim_pct": 0.001,
+    "reward_r_multiple": 1.5,
+    "support_touch_band_pct": 0.0025,
+    "version": "WAIT_FOR_ENTRY_V0_1_FROZEN_20261119"
+  },
+  "frozen_config_sha256": "4624d7544279a9514b7843b277027d10a5e23a07a6bb26948ca05fe0ae1d06eb",
+  "gate_evaluation_counts": {
+    "CONFIRMATION_NOT_OBSERVED": 818,
+    "EXCESSIVE_CHOP": 458,
+    "INSUFFICIENT_REMAINING_SPACE": 1171,
+    "RELATIVE_STRENGTH_NOT_RECONFIRMED": 163,
+    "SPREAD_TOO_WIDE": 166,
+    "STOP_DISTANCE_TOO_LARGE": 784,
+    "TOUCH_NOT_OBSERVED": 796
+  },
+  "gate_signal_counts": {
+    "CONFIRMATION_NOT_OBSERVED": 65,
+    "EXCESSIVE_CHOP": 53,
+    "INSUFFICIENT_REMAINING_SPACE": 58,
+    "RELATIVE_STRENGTH_NOT_RECONFIRMED": 19,
+    "SPREAD_TOO_WIDE": 33,
+    "STOP_DISTANCE_TOO_LARGE": 42,
+    "TOUCH_NOT_OBSERVED": 55
+  },
+  "signal_level_metrics": {
+    "cumulative_compounded_return": -0.021324203412660725,
+    "max_drawdown": -0.021324203412660725,
+    "mean_mae": -0.010758346363810158,
+    "mean_mfe": -0.00394667117754399,
+    "mean_net_return": -0.007151846364712294,
+    "profit_factor": 0.0,
+    "valid_trade_count": 3,
+    "win_count": 0,
+    "win_rate": 0.0
+  },
+  "signal_result_count": 67,
+  "status": "COMPLETE_EXPLORATORY_SMALL_SAMPLE",
+  "subscriptions_changed": 0,
+  "terminal_status_counts": {
+    "BLOCKED_SHORT_ELIGIBILITY": 5,
+    "ENTRY_TRIGGERED": 3,
+    "NO_ENTRY": 2,
+    "SIGNAL_INVALIDATED": 57
+  }
+}

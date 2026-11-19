@@ -1,0 +1,40 @@
+{
+  "config": {
+    "entry_book_window_seconds": 120,
+    "evaluation_interval_seconds": 30,
+    "exit_freshness_seconds": 120,
+    "fixed_path_stop_loss_net": -0.01,
+    "fixed_path_take_profit_net": 0.01,
+    "invalidation_pct": 0.006,
+    "last_entry_time": "10:15:00",
+    "max_book_age_seconds": 45.0,
+    "max_noise_ratio": 0.72,
+    "max_spread_bps": 45.0,
+    "max_stop_pct": 0.018,
+    "max_tick_age_seconds": 45.0,
+    "min_direction_score": 2.5,
+    "min_momentum_60s": 0.001,
+    "min_recent_tick_count": 8,
+    "min_relative_strength": 0.0015,
+    "minimum_remaining_space_pct": 0.01,
+    "noise_window_seconds": 300,
+    "recent_window_seconds": 180,
+    "reclaim_pct": 0.001,
+    "reward_r_multiple": 1.5,
+    "support_touch_band_pct": 0.0025,
+    "version": "WAIT_FOR_ENTRY_V0_1_FROZEN_20261119"
+  },
+  "consistency": {
+    "baseline_max_stop_distance": 0.018,
+    "definitions_consistent": true,
+    "fixed_path_barriers": [
+      -0.01,
+      0.01
+    ],
+    "meaning_baseline_stop_distance": "maximum structural distance for entry qualification",
+    "meaning_fixed_path_barriers": "standardized cost-after outcome diagnostics, not the baseline structural stop",
+    "wait_for_entry_exit": "first actual executable book reaching structural stop or 1.5R target; otherwise fresh 10:30 book",
+    "warning": "1.8% and fixed +/-1% answer different questions and must not be compared as the same stop rule"
+  },
+  "hash": "4624d7544279a9514b7843b277027d10a5e23a07a6bb26948ca05fe0ae1d06eb"
+}

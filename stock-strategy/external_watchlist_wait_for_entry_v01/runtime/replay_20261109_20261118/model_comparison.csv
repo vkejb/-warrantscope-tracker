@@ -1,0 +1,5 @@
+model,candidate_pool_count,selected_candidate_count,signal_count,valid_trade_count,win_rate,mean_net_return,profit_factor,max_drawdown,mean_mfe,mean_mae,interpretation,win_count,cumulative_compounded_return
+BASELINE_V0_2,26,0,78,0,,,,,,,09:15 baseline released no trades,,
+WAIT_FOR_ENTRY_SIGNAL_LEVEL,25,2,67,3,0.0,-0.007151846364712294,0.0,-0.021324203412660725,-0.00394667117754399,-0.010758346363810158,overlapping checkpoints; not portfolio performance,0,-0.021324203412660725
+WAIT_FOR_ENTRY_CANDIDATE_LEVEL,25,2,67,2,0.0,-0.005799634836228508,0.0,-0.01158209019238321,-0.0024941284460777494,-0.011209384834875304,at most one earliest fill per stock/day,0,-0.01158209019238321
+DIRECTION_OBSERVATION,26,26,78,0,,,,,,,observation only; never releases trades,,
