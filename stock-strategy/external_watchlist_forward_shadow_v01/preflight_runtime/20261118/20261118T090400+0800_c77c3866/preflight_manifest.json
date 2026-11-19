@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "preflight_report.json": "8d0ceefe2a4b5d406142148d7170ad3e4668039176853cd41e54fc0483107a31",
+    "preflight_report.md": "125fbf4c709df7e866b12c1f125192aa93a36777b18b6ae2156719002e5c4089"
+  },
+  "input_sha256": "c77c386606a7be363d8a692829a23ff16e4dc1c3117ec9e1fc6b1db2721e2177",
+  "phase": "market-data",
+  "safety": {
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "status": "NOT_READY",
+  "watchlist_error": null
+}

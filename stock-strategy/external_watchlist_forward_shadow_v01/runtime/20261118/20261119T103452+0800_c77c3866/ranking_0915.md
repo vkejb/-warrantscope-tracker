@@ -1,0 +1,22 @@
+# 09:15人工觀察排名
+
+- 範圍：`INCOMPLETE_7_OF_10`
+- 警告：行情未完整覆蓋10檔；不可宣稱完成全池評比
+- 優先觀察：3檔
+
+## 1. 2355 敬鵬
+
+- 方向：`LONG`；進場狀態：`WAIT_FOR_ENTRY`；實際門檻通過：`False`
+- 方向依據：RS0050=1.3357% | VWAP_EDGE=1.4189% | MOM3M=1.0363% | OPEN_POS=0.870 | DIR_SCORE=4.0
+- 風險／拒絕：EXCESSIVE_CHOP | STOP_DISTANCE_TOO_LARGE；放空資格：`UNKNOWN`
+## 2. 4977 眾達-KY
+
+- 方向：`LONG`；進場狀態：`WAIT_FOR_ENTRY`；實際門檻通過：`False`
+- 方向依據：RS0050=2.3296% | VWAP_EDGE=0.4000% | MOM3M=1.3369% | OPEN_POS=0.600 | DIR_SCORE=4.0
+- 風險／拒絕：SPREAD_TOO_WIDE | EXCESSIVE_CHOP | STOP_DISTANCE_TOO_LARGE；放空資格：`UNKNOWN`
+
+## 3. 2221 大甲
+
+- 方向：`LONG`；進場狀態：`WAIT_FOR_ENTRY`；實際門檻通過：`False`
+- 方向依據：RS0050=0.9927% | VWAP_EDGE=1.0618% | MOM3M=0.0000% | OPEN_POS=0.800 | DIR_SCORE=3.0
+- 風險／拒絕：EXCESSIVE_CHOP | STOP_DISTANCE_TOO_LARGE；放空資格：`UNKNOWN`

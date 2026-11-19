@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import csv
 import gzip
+import hashlib
 import json
 import tempfile
 import unittest
@@ -12,6 +13,8 @@ from external_watchlist_forward_shadow_v01.runner import (
     _create_output,
     _filtered_events,
     _wait_signals,
+    audit_trading_day,
+    build_0915_ranking,
     evaluate_snapshot,
     load_and_validate_watchlist,
 )
@@ -79,11 +82,11 @@ class ForwardShadowTests(unittest.TestCase):
         self.assertEqual(signals[0]["checkpoint"], "2026-11-20T09:15:00+08:00")
 
     def test_module_has_no_broker_or_spark_connection_code(self):
-        source = Path(__file__).parents[1] / "runner.py"
-        text = source.read_text()
-        self.assertNotIn("broker_adapter", text)
-        self.assertNotIn("SubscribeStockTick", text)
-        self.assertNotIn("_connect_and_login", text)
+        for name in ("runner.py", "preflight.py"):
+            text = (Path(__file__).parents[1] / name).read_text()
+            self.assertNotIn("broker_adapter", text)
+            self.assertNotIn("SubscribeStockTick", text)
+            self.assertNotIn("_connect_and_login", text)
 
     def test_gzip_reader_filters_before_json_and_keeps_received_rows(self):
         with tempfile.TemporaryDirectory() as temp:
@@ -93,6 +96,47 @@ class ForwardShadowTests(unittest.TestCase):
                 handle.write(json.dumps({"stock_id": "2317", "received_at": "2026-11-20T01:05:00Z"}) + "\n")
             rows = _filtered_events(path, {"2330"})
             self.assertEqual([row["stock_id"] for row in rows], ["2330"])
+
+    def test_trading_day_requires_matching_calendar_hash(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            calendar = root / "trading_calendar.csv"
+            calendar.write_text("date\n2026-11-20\n")
+            (root / "trading_calendar.metadata.json").write_text(json.dumps({
+                "calendar_sha256": hashlib.sha256(calendar.read_bytes()).hexdigest(),
+                "generated_at_utc": "2026-11-19T00:00:00Z",
+            }))
+            self.assertEqual(audit_trading_day(calendar, "20261120")["status"], "PASS")
+            calendar.write_text("date\n2026-11-21\n")
+            result = audit_trading_day(calendar, "20261120")
+            self.assertEqual(result["status"], "FAIL")
+            self.assertIn("TRADING_CALENDAR_HASH_MISMATCH", result["issues"])
+
+    def test_ranking_distinguishes_direction_from_trade_gate(self):
+        base_features = {
+            "relative_strength": .01, "vwap_edge": .01, "momentum_3m": .01,
+            "opening_range_position": .9, "benchmark_return": .001,
+        }
+        snapshot = {
+            "checkpoint": "09:15:00", "checkpoint_at": "2026-11-20T09:15:00+08:00", "source_run_id": "RUN",
+            "decisions": [
+                {"stock_id": "2330", "stock_name": "甲", "candidate_direction": "LONG", "decision": "NO_TRADE", "executable": False,
+                 "short_eligibility": "UNKNOWN", "quality_score": 1.0, "features": base_features, "reasons": ["STOP_DISTANCE_TOO_LARGE"]},
+                {"stock_id": "2317", "stock_name": "乙", "candidate_direction": "SHORT", "decision": "SHORT", "executable": True,
+                 "short_eligibility": "ELIGIBLE", "quality_score": 2.0, "features": {**base_features, "relative_strength": -.01, "vwap_edge": -.01, "momentum_3m": -.01, "opening_range_position": .1, "benchmark_return": -.001}, "reasons": []},
+            ] + [
+                {"stock_id": str(3000 + i), "stock_name": "", "candidate_direction": "NONE", "decision": "MISSING_DATA", "executable": False,
+                 "short_eligibility": "UNKNOWN", "quality_score": None, "features": {}, "reasons": ["NO_DATA"]}
+                for i in range(8)
+            ],
+        }
+        ranking = build_0915_ranking(snapshot)
+        by_symbol = {row["stock_id"]: row for row in ranking["rows"]}
+        self.assertEqual(by_symbol["2330"]["entry_status"], "WAIT_FOR_ENTRY")
+        self.assertFalse(by_symbol["2330"]["actual_trade_gate_pass"])
+        self.assertEqual(by_symbol["2317"]["entry_status"], "IMMEDIATE_QUALIFIED")
+        self.assertEqual(ranking["ranking_scope"], "INCOMPLETE_2_OF_10")
+        self.assertEqual(ranking["priority_symbols"], ["2317", "2330"])
 
 
 if __name__ == "__main__":

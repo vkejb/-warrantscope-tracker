@@ -1,0 +1,9 @@
+{
+  "complete_forward_day_count": 0,
+  "duplicate_eligible_sessions": [],
+  "included_sessions": [],
+  "independent_trade_count": 0,
+  "minimum_complete_days": 20,
+  "status": "COLLECTING_UNTIL_20_COMPLETE_DAYS",
+  "warning": "Small samples remain descriptive; do not claim stable advantage."
+}

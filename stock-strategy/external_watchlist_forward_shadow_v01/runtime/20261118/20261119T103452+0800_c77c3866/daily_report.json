@@ -1,0 +1,143 @@
+{
+  "counts": {
+    "baseline_valid_trades": 0,
+    "complete_window": 7,
+    "missing_decisions": 9,
+    "wait_signals": 7,
+    "wait_valid_trades": 0,
+    "watchlist": 10
+  },
+  "direction_change_total": 5,
+  "mode": "REPLAY_VALIDATION_NOT_FORWARD",
+  "model_hashes": {
+    "baseline_v0_2": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+    "cost_model": "8211184ad50b921bc9c943fa2ea5d90efbc7ef71ddd8858778369694c45cc6ae",
+    "wait_for_entry_v0_1": "4624d7544279a9514b7843b277027d10a5e23a07a6bb26948ca05fe0ae1d06eb"
+  },
+  "models": [
+    {
+      "candidate_count": 10,
+      "cumulative_compounded_return": null,
+      "max_drawdown": null,
+      "mean_mae": null,
+      "mean_mfe": null,
+      "mean_net_return": null,
+      "model": "BASELINE_V0_2",
+      "note": "MFE/MAE calculated causally from executable books without changing frozen exits or costs",
+      "profit_factor": null,
+      "signal_count": 0,
+      "valid_trade_count": 0,
+      "win_count": 0,
+      "win_rate": null
+    },
+    {
+      "candidate_count": 7,
+      "cumulative_compounded_return": null,
+      "max_drawdown": null,
+      "mean_mae": null,
+      "mean_mfe": null,
+      "mean_net_return": null,
+      "model": "WAIT_FOR_ENTRY_V0_1",
+      "note": "one candidate-level signal per stock/day; observation begins 09:15",
+      "profit_factor": null,
+      "signal_count": 7,
+      "valid_trade_count": 0,
+      "win_count": 0,
+      "win_rate": null
+    },
+    {
+      "candidate_count": 10,
+      "cumulative_compounded_return": null,
+      "max_drawdown": null,
+      "mean_mae": null,
+      "mean_mfe": null,
+      "mean_net_return": null,
+      "model": "DIRECTION_OBSERVATION",
+      "note": "observation only; no trade release",
+      "profit_factor": null,
+      "signal_count": 21,
+      "valid_trade_count": 0,
+      "win_count": 0,
+      "win_rate": null
+    }
+  ],
+  "quality": {
+    "causal_received_at_cutoff": true,
+    "checkpoint_lags_seconds": "NOT_APPLICABLE_REPLAY",
+    "collector_callback_error_count": 0,
+    "comparator_status": "NOT_COMPARABLE_PER_SYMBOL_COMMON_RECEIVED_WINDOW_NOT_AUDITED",
+    "complete_window_candidate_count": 7,
+    "daily_watchlist_complete": true,
+    "duplicate_checkpoint_decisions": 0,
+    "forward_sample_eligibility": "NOT_ELIGIBLE",
+    "forward_sample_failure_reasons": [
+      "REPLAY_IS_NOT_FORWARD_SAMPLE",
+      "FULL_SESSION_COVERAGE_NOT_10_OF_10",
+      "CHECKPOINT_MISSING_DATA_PRESENT"
+    ],
+    "missing_data_decision_count": 9,
+    "unknown_short_eligibility_count": 14,
+    "wait_candidate_signals": 7,
+    "wait_duplicate_candidate_trades": 0
+  },
+  "ranking_0915": {
+    "priority_count": 3,
+    "priority_symbols": [
+      "2355",
+      "4977",
+      "2221"
+    ],
+    "ranking_scope": "INCOMPLETE_7_OF_10",
+    "warning": "行情未完整覆蓋10檔；不可宣稱完成全池評比"
+  },
+  "safety": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "formal_long_files_modified": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "source_run_id": "20261118T005013.075437Z_7640abb2",
+  "status": "COMPLETE_REPLAY_STARTUP_VALIDATION",
+  "subscription_coverage": {
+    "account_total_capacity": "UNVERIFIED_REQUIRES_BROKER_ACCOUNT_EVIDENCE",
+    "external_missing_count": 3,
+    "external_present_count": 7,
+    "formal_subscription_changed": false,
+    "missing": [
+      {
+        "market": "TWSE",
+        "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+        "stock_id": "2404",
+        "stock_name": "漢唐"
+      },
+      {
+        "market": "TPEX",
+        "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+        "stock_id": "3491",
+        "stock_name": "昇達科"
+      },
+      {
+        "market": "TWSE",
+        "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+        "stock_id": "3661",
+        "stock_name": "世芯-KY"
+      }
+    ],
+    "per_call_vendor_limit_verified_from_code": 200,
+    "projected_additional_symbols": 3,
+    "source_run_id": "20261118T005013.075437Z_7640abb2",
+    "verifiable_subscribed_symbol_count": 371
+  },
+  "trading_day_audit": {
+    "calendar_path": "shadow_daily_runner/runtime/trading_calendar.csv",
+    "calendar_sha256": "035c4b15d6f8296dd2e7f3629ef9e6ededbc7e99c6b1c829a381911c28de37aa",
+    "is_trading_day": true,
+    "issues": [],
+    "metadata_generated_at_utc": "2026-11-18T08:00:07Z",
+    "metadata_path": "shadow_daily_runner/runtime/trading_calendar.metadata.json",
+    "session": "20261118",
+    "status": "PASS"
+  }
+}

@@ -15,6 +15,33 @@ date,symbol,name,source_label,source_received_at,short_eligibility
 `source_received_at` 必須含時區。放空資格沒有當日可靠證據時填 `UNKNOWN`，不會
 被視為可放空。
 
+## 每日手動流程
+
+08:50～08:55先檢查交易日、名單與collector seal：
+
+```bash
+PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.preflight \
+  --date 20261120 --phase input \
+  --watchlist /absolute/path/watchlist_20261120.csv \
+  --archive-root yuanta_intraday_shadow_v01/runtime \
+  --output-root external_watchlist_forward_shadow_v01/preflight_runtime \
+  --repo-root ..
+```
+
+09:01～09:03再檢查逐筆、五檔及0050是否新鮮：
+
+```bash
+PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.preflight \
+  --date 20261120 --phase market-data \
+  --watchlist /absolute/path/watchlist_20261120.csv \
+  --archive-root yuanta_intraday_shadow_v01/runtime \
+  --output-root external_watchlist_forward_shadow_v01/preflight_runtime \
+  --repo-root ..
+```
+
+交易日或名單驗證失敗、名單遲到時不得啟動runner。若只是既有訂閱／行情缺漏，
+可啟動純Shadow留下`MISSING_DATA`證據，但該日固定不具完整前瞻樣本資格；不可事後補值。
+
 ## 前瞻啟動
 
 必須在 09:05 前執行；程式會等待三個 checkpoint 與 10:30，然後封存報告：
@@ -33,6 +60,18 @@ PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.runner \
 覆寫。若當日既有 collector 沒有封存某檔，輸出 `MISSING_DATA`，不計勝負。
 每個checkpoint預設延後5秒讀取已flush的gzip，但決策仍只接受
 `received_at <= checkpoint` 的事件，並保存實際執行延遲。
+
+09:15立即產生`ranking_0915.json/csv/md`和`priority_0915.csv`。排名最多3檔，
+分開標示方向候選、立即合格、WAIT與拒絕交易；不足10檔時顯示不完整排名。
+
+10:30後產生完整日報及`forward_sample_eligibility`。跨日累積命令如下；重播、
+不完整日及同日重複的合格run都不會計入20日樣本：
+
+```bash
+PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.accumulate \
+  --runtime-root external_watchlist_forward_shadow_v01/runtime \
+  --output-root external_watchlist_forward_shadow_v01/cumulative_runtime
+```
 
 `--allow-replay` 僅供離線啟動驗證，輸出明確標記
 `REPLAY_VALIDATION_NOT_FORWARD`，不可混入20日前瞻樣本。

@@ -1,0 +1,181 @@
+{
+  "checked_at": "2026-11-18T09:04:00+08:00",
+  "collector": {
+    "benchmark": {
+      "status": "HAS_FRESH_MARKET_DATA",
+      "tick_age_seconds": 0.006,
+      "tick_count": 2067
+    },
+    "callback_error_count": 0,
+    "checked_at": "2026-11-18T09:04:00+08:00",
+    "issues": [
+      "EXTERNAL_SYMBOLS_NOT_SUBSCRIBED",
+      "EXTERNAL_POOL_MARKET_DATA_INCOMPLETE"
+    ],
+    "phase": "market-data",
+    "required_files_missing": [],
+    "source_run_id": "20261118T005013.075437Z_7640abb2",
+    "status": "FAIL",
+    "subscription_inventory": {
+      "account_total_capacity": "UNVERIFIED_REQUIRES_BROKER_ACCOUNT_EVIDENCE",
+      "external_missing_count": 3,
+      "external_present_count": 7,
+      "formal_subscription_changed": false,
+      "missing": [
+        {
+          "market": "TWSE",
+          "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+          "stock_id": "2404",
+          "stock_name": "漢唐"
+        },
+        {
+          "market": "TPEX",
+          "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+          "stock_id": "3491",
+          "stock_name": "昇達科"
+        },
+        {
+          "market": "TWSE",
+          "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+          "stock_id": "3661",
+          "stock_name": "世芯-KY"
+        }
+      ],
+      "per_call_vendor_limit_verified_from_code": 200,
+      "projected_additional_symbols": 3,
+      "source_run_id": "20261118T005013.075437Z_7640abb2",
+      "verifiable_subscribed_symbol_count": 371
+    },
+    "symbols": [
+      {
+        "book_age_seconds": null,
+        "book_count": 0,
+        "status": "NOT_SUBSCRIBED",
+        "stock_id": "3661",
+        "stock_name": "世芯-KY",
+        "tick_age_seconds": null,
+        "tick_count": 0
+      },
+      {
+        "book_age_seconds": null,
+        "book_count": 0,
+        "status": "NOT_SUBSCRIBED",
+        "stock_id": "3491",
+        "stock_name": "昇達科",
+        "tick_age_seconds": null,
+        "tick_count": 0
+      },
+      {
+        "book_age_seconds": 0.569,
+        "book_count": 830,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "4977",
+        "stock_name": "眾達-KY",
+        "tick_age_seconds": 112.057,
+        "tick_count": 544
+      },
+      {
+        "book_age_seconds": 0.081,
+        "book_count": 1264,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "2465",
+        "stock_name": "麗臺",
+        "tick_age_seconds": 0.083,
+        "tick_count": 722
+      },
+      {
+        "book_age_seconds": 0.564,
+        "book_count": 1112,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "2221",
+        "stock_name": "大甲",
+        "tick_age_seconds": 6.065,
+        "tick_count": 580
+      },
+      {
+        "book_age_seconds": 0.618,
+        "book_count": 1094,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "2355",
+        "stock_name": "敬鵬",
+        "tick_age_seconds": 0.716,
+        "tick_count": 834
+      },
+      {
+        "book_age_seconds": 0.581,
+        "book_count": 657,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "3715",
+        "stock_name": "定穎投控",
+        "tick_age_seconds": 0.678,
+        "tick_count": 339
+      },
+      {
+        "book_age_seconds": null,
+        "book_count": 0,
+        "status": "NOT_SUBSCRIBED",
+        "stock_id": "2404",
+        "stock_name": "漢唐",
+        "tick_age_seconds": null,
+        "tick_count": 0
+      },
+      {
+        "book_age_seconds": 0.567,
+        "book_count": 564,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "4916",
+        "stock_name": "事欣科",
+        "tick_age_seconds": 3.859,
+        "tick_count": 290
+      },
+      {
+        "book_age_seconds": 0.419,
+        "book_count": 659,
+        "status": "HAS_FRESH_MARKET_DATA",
+        "stock_id": "8227",
+        "stock_name": "巨有科技",
+        "tick_age_seconds": 0.42,
+        "tick_count": 406
+      }
+    ]
+  },
+  "failure_reasons": [
+    "EXTERNAL_SYMBOLS_NOT_SUBSCRIBED",
+    "EXTERNAL_POOL_MARKET_DATA_INCOMPLETE"
+  ],
+  "import_audit": {
+    "issues": [],
+    "latest_source_received_at": "2026-11-18T08:50:00+08:00",
+    "status": "PASS",
+    "watchlist_file_modified_at": "2026-11-19T08:52:47.332573+08:00"
+  },
+  "mode": "REPLAY_VALIDATION",
+  "phase": "market-data",
+  "safety": {
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "status": "NOT_READY",
+  "trading_day": {
+    "calendar_path": "shadow_daily_runner/runtime/trading_calendar.csv",
+    "calendar_sha256": "035c4b15d6f8296dd2e7f3629ef9e6ededbc7e99c6b1c829a381911c28de37aa",
+    "is_trading_day": true,
+    "issues": [],
+    "metadata_generated_at_utc": "2026-11-18T08:00:07Z",
+    "metadata_path": "shadow_daily_runner/runtime/trading_calendar.metadata.json",
+    "session": "20261118",
+    "status": "PASS"
+  },
+  "watchlist_validation": {
+    "errors": [],
+    "row_count": 10,
+    "session": "20261118",
+    "source_received_max": "2026-11-18T08:50:00+08:00",
+    "source_received_min": "2026-11-18T08:50:00+08:00",
+    "status": "PASS",
+    "unique_symbol_count": 10
+  }
+}

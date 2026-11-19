@@ -1,0 +1,51 @@
+{
+  "append_only_policy": "run directory created with exist_ok=False; artifacts written once",
+  "artifact_sha256": {
+    "approval_and_uat_plan.json": "0e50e97d05f0138bd02835f15782b84703663f05b7dc12804d718e7e113a23d8",
+    "baseline_trades.csv": "427604a53751992521d9130d5483d80000b6315f0b3f7229c67c7d46bac5f133",
+    "checkpoint_090500.json": "a8205b339338abe80dccaa8e80f55ce077da43f304c4238194cae81936ca2fa9",
+    "checkpoint_091000.json": "be77a772e00adb0130913ebff405e96fd99b30feb9bd68fb0a6dbd410a60be0a",
+    "checkpoint_091500.json": "eb06140f2947a06e3d1a1dcf4cb85b15a7c70017ee372b4bc0ff54739b97a934",
+    "checkpoint_decisions.csv": "feeaace6d6e37be662492a57f2fa0008e1830660045d7b119be6c13dda22c88a",
+    "comparator_coverage.csv": "afb4d0aa57c004a5f61f4cbfec8dbf1ee6e7b27f85ba7caade976c2efff3dcb2",
+    "coverage.csv": "003ffe1e2aa2492c9087e3932dd0aaedd4c92ac7691fbf5a4f54990463c392f9",
+    "daily_report.json": "4b483d22f1b16ad1507c2df2f1258dd58a0af7e1e600315325447defddfe6dc5",
+    "daily_report.md": "7c374ecbc516bca6715272c8ebc43488b76ce84c7a6e7c7b08c4cfaff91543d9",
+    "direction_changes.csv": "9b1ca1ea9cbe1171add56f400e206b9cb8e5eb1fbae7555ef81c7601f136e624",
+    "input_validation.json": "8c2b1ae192ec934dfd5853837ecb7782d1ab82f68de940dd363a9caae549047c",
+    "model_comparison.csv": "557ece935f63a0798dc627031c985c90e9488f7cc7682725264c47431e665e73",
+    "priority_0915.csv": "6caf1aa05410e1667e2d0cdcbdb96c441aa3a4622d0b08aaca5aeb5677194ba3",
+    "quality_checks.json": "388aac3b223778f37271d49de848fa824829d14a13bffabae41a835ba21430d1",
+    "ranking_0915.csv": "b924a9e675f5d198d41d4941bf75c510017ce2603fc2a581bb347a451d71fad5",
+    "ranking_0915.json": "3a9b4cb51aa22e5665b2ab28742f3176fd0493e766f079cfc6121fb19ed13940",
+    "ranking_0915.md": "7501db1064586c5d2509b18cb17f6646d970f88ec683944197914bfce7ede929",
+    "subscription_coverage.json": "0f77e7f5af1c2cb1125417b1f1707be4269eb5748f1c19727d8afa93623f15d5",
+    "trading_day_audit.json": "ad2c3a667a2a16d4aa8ea24e4bb41c6dbedba7ac44f6f6ac2c38109631aa521a",
+    "wait_results.csv": "11e8cabc1f37fe10d291b901acf427fdcc0bfb256bd66b32181318d83aec815c",
+    "watchlist_input.csv": "c77c386606a7be363d8a692829a23ff16e4dc1c3117ec9e1fc6b1db2721e2177"
+  },
+  "created_at": "2026-11-19T10:35:33.716979+08:00",
+  "git_head": "908327aec954f505054a1e483c07e79009da084c",
+  "input_sha256": "c77c386606a7be363d8a692829a23ff16e4dc1c3117ec9e1fc6b1db2721e2177",
+  "mode": "REPLAY_VALIDATION_NOT_FORWARD",
+  "model_hashes": {
+    "baseline_v0_2": "651cad5579c51b59691be54d4fa89c8ce0d2f311871f7de3825949ce8beb6044",
+    "cost_model": "8211184ad50b921bc9c943fa2ea5d90efbc7ef71ddd8858778369694c45cc6ae",
+    "wait_for_entry_v0_1": "4624d7544279a9514b7843b277027d10a5e23a07a6bb26948ca05fe0ae1d06eb"
+  },
+  "module_version": "FORWARD_SHADOW_V0_1_FROZEN_20261119",
+  "safety": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "formal_long_files_modified": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261118",
+  "source_code_sha256": {
+    "baseline_decision_engine.py": "16edca27610c58336511e0dbd80877ae9666d18af2f23c5cc01b287c60606ca3",
+    "forward_runner.py": "617044e9c6eee8ab1f9a6bb33d01a310274cca1ffb30a75bfb132c99225e25b2",
+    "wait_analysis.py": "6ee8619ab762110600c0049530101f14f8d702771742e47893a3a0b1c76ac76f"
+  },
+  "source_run_id": "20261118T005013.075437Z_7640abb2"
+}

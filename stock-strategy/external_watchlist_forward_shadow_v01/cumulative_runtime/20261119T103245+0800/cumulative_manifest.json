@@ -1,0 +1,14 @@
+{
+  "artifacts": {
+    "cumulative_summary.json": "f13726158778fa8e41c725795a55e18cb5ef35bf3f8b87c45c497ff9b48d3b57",
+    "daily_index.csv": "0c513557f1576b0493683f8938ccb04ec2caabc2dc978fa5ce3f73ad796d7869",
+    "trades.csv": "c9e5ddec9d51822c608af12d94f7564acb72c3021d574922bd8db4aee928c8e0"
+  },
+  "runtime_root": "external_watchlist_forward_shadow_v01/runtime",
+  "safety": {
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "summary_hash": "6f2e2ef5ff582d79d2f377d1eb27e54dba4e31949d09bb7a870ae7efc93e0fdf"
+}

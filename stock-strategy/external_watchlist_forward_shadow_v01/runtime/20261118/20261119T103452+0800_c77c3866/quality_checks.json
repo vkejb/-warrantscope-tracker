@@ -1,0 +1,19 @@
+{
+  "causal_received_at_cutoff": true,
+  "checkpoint_lags_seconds": "NOT_APPLICABLE_REPLAY",
+  "collector_callback_error_count": 0,
+  "comparator_status": "NOT_COMPARABLE_PER_SYMBOL_COMMON_RECEIVED_WINDOW_NOT_AUDITED",
+  "complete_window_candidate_count": 7,
+  "daily_watchlist_complete": true,
+  "duplicate_checkpoint_decisions": 0,
+  "forward_sample_eligibility": "NOT_ELIGIBLE",
+  "forward_sample_failure_reasons": [
+    "REPLAY_IS_NOT_FORWARD_SAMPLE",
+    "FULL_SESSION_COVERAGE_NOT_10_OF_10",
+    "CHECKPOINT_MISSING_DATA_PRESENT"
+  ],
+  "missing_data_decision_count": 9,
+  "unknown_short_eligibility_count": 14,
+  "wait_candidate_signals": 7,
+  "wait_duplicate_candidate_trades": 0
+}
