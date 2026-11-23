@@ -1,0 +1,23 @@
+{
+  "checked_at": "2026-11-23T08:02:10.282663+08:00",
+  "errors": [
+    "CURRENT_SESSION_COLLECTOR_RUN_NOT_FOUND"
+  ],
+  "incremental_subscription_attempted": false,
+  "previous_day_fallback_used": false,
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "orders": 0,
+    "spark_logins": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261123",
+  "source_path": "/Users/linyunyan/Downloads/WarrantScope_tracker_web_v1_2026-09-01_COMPLETE/stock-strategy/external_watchlist_dynamic_subscription_uat_v01/input/watchlist_20261123.csv",
+  "source_sha256": "a8c0e9b380c70f1df1b3ac977038483865350dea89eb27af70e8346b6b4babfb",
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "NOT_READY"
+}

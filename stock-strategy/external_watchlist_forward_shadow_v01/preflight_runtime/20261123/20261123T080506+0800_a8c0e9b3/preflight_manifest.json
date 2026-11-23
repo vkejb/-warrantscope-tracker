@@ -1,0 +1,17 @@
+{
+  "artifacts": {
+    "preflight_report.json": "61be8b65c2942a62e642a0e37c62d01d08412e92a81d4f82b70c812aece2a32a",
+    "preflight_report.md": "2870e71b41f0968ebdf5a10f11a1b3db29ed2ffbabc9433c7221cbfe38aed37b"
+  },
+  "input_sha256": "a8c0e9b380c70f1df1b3ac977038483865350dea89eb27af70e8346b6b4babfb",
+  "phase": "input",
+  "safety": {
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261123",
+  "status": "NOT_READY",
+  "watchlist_error": null
+}

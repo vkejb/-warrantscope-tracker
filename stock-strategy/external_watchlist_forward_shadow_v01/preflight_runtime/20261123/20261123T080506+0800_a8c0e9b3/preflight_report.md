@@ -1,0 +1,22 @@
+# Forward Shadow盤前檢查 20261123
+
+- 狀態：`NOT_READY`
+- 階段：`input`
+- 交易日：`PASS`
+- 名單：`PASS`
+- 匯入：`PASS`
+- Collector：`FAIL`
+- 失敗原因：COLLECTOR_RUN_NOT_FOUND
+
+## 逐檔行情
+
+- 8299 群聯：`NO_COLLECTOR_RUN`
+- 2468 華經：`NO_COLLECTOR_RUN`
+- 2603 長榮：`NO_COLLECTOR_RUN`
+- 3260 威剛：`NO_COLLECTOR_RUN`
+- 6148 驊宏資：`NO_COLLECTOR_RUN`
+- 7765 中華資安：`NO_COLLECTOR_RUN`
+- 5289 宜鼎：`NO_COLLECTOR_RUN`
+- 2451 創見：`NO_COLLECTOR_RUN`
+- 4904 遠傳：`NO_COLLECTOR_RUN`
+- 9933 中鼎：`NO_COLLECTOR_RUN`

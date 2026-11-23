@@ -1,0 +1,18 @@
+{
+  "artifacts": {
+    "import_result.json": "7075060eef27d5c1351b2ba4907ffb52a4438427cdc571b4cea6725dfdb9f783",
+    "watchlist_source.csv": "a8c0e9b380c70f1df1b3ac977038483865350dea89eb27af70e8346b6b4babfb"
+  },
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "orders": 0,
+    "spark_logins": 0,
+    "subscriptions_changed": 0
+  },
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "NOT_READY"
+}

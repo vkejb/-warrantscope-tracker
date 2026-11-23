@@ -1,0 +1,100 @@
+{
+  "checked_at": "2026-11-23T08:05:06.230843+08:00",
+  "collector": {
+    "issues": [
+      "COLLECTOR_RUN_NOT_FOUND"
+    ],
+    "source_run_id": null,
+    "status": "FAIL",
+    "symbols": [
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "8299",
+        "stock_name": "群聯"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "2468",
+        "stock_name": "華經"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "2603",
+        "stock_name": "長榮"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "3260",
+        "stock_name": "威剛"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "6148",
+        "stock_name": "驊宏資"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "7765",
+        "stock_name": "中華資安"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "5289",
+        "stock_name": "宜鼎"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "2451",
+        "stock_name": "創見"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "4904",
+        "stock_name": "遠傳"
+      },
+      {
+        "status": "NO_COLLECTOR_RUN",
+        "stock_id": "9933",
+        "stock_name": "中鼎"
+      }
+    ]
+  },
+  "failure_reasons": [
+    "COLLECTOR_RUN_NOT_FOUND"
+  ],
+  "import_audit": {
+    "issues": [],
+    "latest_source_received_at": "2026-11-23T08:01:09+08:00",
+    "status": "PASS",
+    "watchlist_file_modified_at": "2026-11-23T08:01:58.523138+08:00"
+  },
+  "mode": "FORWARD_PREFLIGHT",
+  "phase": "input",
+  "safety": {
+    "actual_orders": 0,
+    "broker_connections_opened": 0,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261123",
+  "status": "NOT_READY",
+  "trading_day": {
+    "calendar_path": "shadow_daily_runner/runtime/trading_calendar.csv",
+    "calendar_sha256": "035c4b15d6f8296dd2e7f3629ef9e6ededbc7e99c6b1c829a381911c28de37aa",
+    "is_trading_day": true,
+    "issues": [],
+    "metadata_generated_at_utc": "2026-11-20T08:00:08Z",
+    "metadata_path": "shadow_daily_runner/runtime/trading_calendar.metadata.json",
+    "session": "20261123",
+    "status": "PASS"
+  },
+  "watchlist_validation": {
+    "errors": [],
+    "row_count": 10,
+    "session": "20261123",
+    "source_received_max": "2026-11-23T08:01:09+08:00",
+    "source_received_min": "2026-11-23T08:01:09+08:00",
+    "status": "PASS",
+    "unique_symbol_count": 10
+  }
+}

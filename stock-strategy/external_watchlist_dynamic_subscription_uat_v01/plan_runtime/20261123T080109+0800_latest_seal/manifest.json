@@ -1,0 +1,15 @@
+{
+  "artifacts": {
+    "incremental_plan.json": "14add944083e29e54f62d6a50faed21aa057bedd1afc0abeed4808f874b6238d"
+  },
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "status": "NOT_READY"
+}

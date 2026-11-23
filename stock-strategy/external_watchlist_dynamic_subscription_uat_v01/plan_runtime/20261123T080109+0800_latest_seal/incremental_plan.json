@@ -1,0 +1,272 @@
+{
+  "already_subscribed": [
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "2468",
+      "stock_name": "華經"
+    },
+    {
+      "date": "20261123",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "6148",
+      "stock_name": "驊宏資"
+    },
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "4904",
+      "stock_name": "遠傳"
+    },
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "9933",
+      "stock_name": "中鼎"
+    }
+  ],
+  "capacity": {
+    "account_total_limit": 3000,
+    "account_used_units_before": null,
+    "connection_cross_function_limit": 2000,
+    "current_connection_units": 790,
+    "existing_symbols": 395,
+    "function_count_per_symbol": 2,
+    "function_ids": {
+      "book": "D20A3C0A",
+      "tick": "D20A280A"
+    },
+    "incremental_calls": {
+      "book": 1,
+      "tick": 1
+    },
+    "incremental_symbols": 6,
+    "incremental_units": 12,
+    "issues": [
+      "ACCOUNT_TOTAL_USAGE_UNVERIFIED"
+    ],
+    "projected_account_units": null,
+    "projected_connection_units": 802,
+    "same_function_single_call_limit": 200,
+    "status": "FAIL"
+  },
+  "collector_run_id": "20261120T005013.951594Z_40f30ea3",
+  "errors": [
+    "ACCOUNT_TOTAL_USAGE_UNVERIFIED"
+  ],
+  "existing_subscription_symbols": 395,
+  "incremental": [
+    {
+      "date": "20261123",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "8299",
+      "stock_name": "群聯"
+    },
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "2603",
+      "stock_name": "長榮"
+    },
+    {
+      "date": "20261123",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "3260",
+      "stock_name": "威剛"
+    },
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "7765",
+      "stock_name": "中華資安"
+    },
+    {
+      "date": "20261123",
+      "market": "TPEX",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "5289",
+      "stock_name": "宜鼎"
+    },
+    {
+      "date": "20261123",
+      "market": "TWSE",
+      "short_eligibility": "UNKNOWN",
+      "source_label": "USER_PROVIDED_CHAT",
+      "source_received_at": "2026-11-23T08:01:09+08:00",
+      "stock_id": "2451",
+      "stock_name": "創見"
+    }
+  ],
+  "incremental_batches": {
+    "book": [
+      {
+        "function_id": "D20A3C0A",
+        "market": "TPEX",
+        "stock_id": "8299",
+        "stock_name": "群聯"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TWSE",
+        "stock_id": "2603",
+        "stock_name": "長榮"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TPEX",
+        "stock_id": "3260",
+        "stock_name": "威剛"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TWSE",
+        "stock_id": "7765",
+        "stock_name": "中華資安"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TPEX",
+        "stock_id": "5289",
+        "stock_name": "宜鼎"
+      },
+      {
+        "function_id": "D20A3C0A",
+        "market": "TWSE",
+        "stock_id": "2451",
+        "stock_name": "創見"
+      }
+    ],
+    "tick": [
+      {
+        "function_id": "D20A280A",
+        "market": "TPEX",
+        "stock_id": "8299",
+        "stock_name": "群聯"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TWSE",
+        "stock_id": "2603",
+        "stock_name": "長榮"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TPEX",
+        "stock_id": "3260",
+        "stock_name": "威剛"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TWSE",
+        "stock_id": "7765",
+        "stock_name": "中華資安"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TPEX",
+        "stock_id": "5289",
+        "stock_name": "宜鼎"
+      },
+      {
+        "function_id": "D20A280A",
+        "market": "TWSE",
+        "stock_id": "2451",
+        "stock_name": "創見"
+      }
+    ]
+  },
+  "market_validation": {
+    "status": "PASS",
+    "symbols": [
+      {
+        "market": "TPEX",
+        "stock_id": "8299"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2468"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2603"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "3260"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "6148"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "7765"
+      },
+      {
+        "market": "TPEX",
+        "stock_id": "5289"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "2451"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "4904"
+      },
+      {
+        "market": "TWSE",
+        "stock_id": "9933"
+      }
+    ]
+  },
+  "mode": "OFFLINE_REPLAY_UAT",
+  "planned_at": "2026-11-23T08:01:09+08:00",
+  "safety": {
+    "collector_restart_allowed": false,
+    "deployment_allowed": false,
+    "formal_long_change_allowed": false,
+    "new_spark_login_allowed": false,
+    "order_api_allowed": false,
+    "spark_connections_opened": 0,
+    "subscriptions_changed": 0
+  },
+  "session": "20261123",
+  "spec_id": "EXTERNAL_WATCHLIST_DYNAMIC_SUBSCRIPTION_UAT_V0_1",
+  "status": "NOT_READY",
+  "watchlist_validation": {
+    "errors": [],
+    "row_count": 10,
+    "session": "20261123",
+    "source_received_max": "2026-11-23T08:01:09+08:00",
+    "source_received_min": "2026-11-23T08:01:09+08:00",
+    "status": "PASS",
+    "unique_symbol_count": 10
+  }
+}
