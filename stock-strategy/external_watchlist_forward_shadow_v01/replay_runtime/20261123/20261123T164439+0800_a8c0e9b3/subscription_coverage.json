@@ -1,0 +1,48 @@
+{
+  "account_total_capacity": "UNVERIFIED_REQUIRES_BROKER_ACCOUNT_EVIDENCE",
+  "external_missing_count": 6,
+  "external_present_count": 4,
+  "formal_subscription_changed": false,
+  "missing": [
+    {
+      "market": "TWSE",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "2451",
+      "stock_name": "創見"
+    },
+    {
+      "market": "TWSE",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "2603",
+      "stock_name": "長榮"
+    },
+    {
+      "market": "TPEX",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "3260",
+      "stock_name": "威剛"
+    },
+    {
+      "market": "TPEX",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "5289",
+      "stock_name": "宜鼎"
+    },
+    {
+      "market": "TWSE",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "7765",
+      "stock_name": "中華資安"
+    },
+    {
+      "market": "TPEX",
+      "reason": "NOT_IN_EXISTING_WATCHLIST_SEAL",
+      "stock_id": "8299",
+      "stock_name": "群聯"
+    }
+  ],
+  "per_call_vendor_limit_verified_from_code": 200,
+  "projected_additional_symbols": 6,
+  "source_run_id": "20261123T005010.737857Z_cb9ada46",
+  "verifiable_subscribed_symbol_count": 413
+}

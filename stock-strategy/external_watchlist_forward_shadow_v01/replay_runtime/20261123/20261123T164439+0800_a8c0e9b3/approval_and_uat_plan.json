@@ -1,0 +1,18 @@
+{
+  "isolated_uat_acceptance": [
+    "same existing collector connection only",
+    "callback errors remain zero",
+    "no new archive gaps over 120 seconds",
+    "checkpoint p95/p99 receive lag does not regress against sealed baseline",
+    "formal LONG inputs and hashes unchanged"
+  ],
+  "requires_explicit_approval": [
+    "modify formal collector universe construction",
+    "activate any additional formal subscriptions",
+    "perform broker-account capacity UAT",
+    "modify or install LaunchAgent",
+    "deploy or push",
+    "add authoritative short-eligibility feed"
+  ],
+  "rollback": "Remove only approved external-universe input, restore prior sealed universe, fail research closed; do not alter LONG or broker paths."
+}

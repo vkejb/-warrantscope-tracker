@@ -1,0 +1,252 @@
+{
+  "actual_fills": 0,
+  "actual_orders": 0,
+  "broker_order_calls": 0,
+  "checkpoint": "09:05:00",
+  "checkpoint_at": "2026-11-23T09:05:00+08:00",
+  "decisions": [
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "8299",
+      "stock_name": "群聯"
+    },
+    {
+      "candidate_direction": "SHORT",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "features": {
+        "benchmark_return": 0.014810426540284416,
+        "book_count": 5430,
+        "last_ask": 70.4,
+        "last_bid": 70.3,
+        "last_price": 70.3,
+        "long_stop_pct": 0.0014224751066855522,
+        "momentum_3m": -0.039617486338797914,
+        "noise_ratio": 0.3076923076923105,
+        "opening_range_position": 0.02272727272727148,
+        "range_pct": 0.060522696011004004,
+        "relative_strength": -0.047822806182650335,
+        "short_stop_pct": 0.06116642958748218,
+        "spread_bps": 14.214641080313935,
+        "stock_return": -0.03301237964236592,
+        "tick_count": 5452,
+        "vwap": 72.45057830572095,
+        "vwap_edge": -0.029683383570054067
+      },
+      "priority_selected": false,
+      "quality_score": -0.021708197670519347,
+      "reasons": [
+        "STOP_DISTANCE_TOO_LARGE"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "2468",
+      "stock_name": "華經"
+    },
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "2603",
+      "stock_name": "長榮"
+    },
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "3260",
+      "stock_name": "威剛"
+    },
+    {
+      "candidate_direction": "SHORT",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "features": {
+        "benchmark_return": 0.014810426540284416,
+        "book_count": 2380,
+        "last_ask": 52.6,
+        "last_bid": 52.3,
+        "last_price": 52.5,
+        "long_stop_pct": 0.0057142857142856605,
+        "momentum_3m": -0.02957486136783738,
+        "noise_ratio": 0.0,
+        "opening_range_position": 0.1578947368421039,
+        "range_pct": 0.036328871892925406,
+        "relative_strength": -0.010986334762081773,
+        "short_stop_pct": 0.030476190476190504,
+        "spread_bps": 57.197330791230556,
+        "stock_return": 0.003824091778202643,
+        "tick_count": 1960,
+        "vwap": 53.1980316973416,
+        "vwap_edge": -0.013121382033698059
+      },
+      "priority_selected": false,
+      "quality_score": 1.0358265115176262,
+      "reasons": [
+        "SPREAD_TOO_WIDE",
+        "STOP_DISTANCE_TOO_LARGE"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "6148",
+      "stock_name": "驊宏資"
+    },
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "7765",
+      "stock_name": "中華資安"
+    },
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "5289",
+      "stock_name": "宜鼎"
+    },
+    {
+      "candidate_direction": "NONE",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "MISSING_DATA",
+      "executable": false,
+      "features": {},
+      "priority_selected": false,
+      "quality_score": null,
+      "reasons": [
+        "STOCK_TICKS_LT_8",
+        "NO_VALID_FIVE_LEVEL_BOOK"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "2451",
+      "stock_name": "創見"
+    },
+    {
+      "candidate_direction": "LONG",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "features": {
+        "benchmark_return": 0.014810426540284416,
+        "book_count": 302,
+        "last_ask": 104.5,
+        "last_bid": 104.0,
+        "last_price": 104.5,
+        "long_stop_pct": 0.009569377990430622,
+        "momentum_3m": 0.009661835748792313,
+        "noise_ratio": 0.5,
+        "opening_range_position": 0.6666666666666666,
+        "range_pct": 0.014492753623188406,
+        "relative_strength": -0.0051485907914921025,
+        "short_stop_pct": 0.004784688995215311,
+        "spread_bps": 47.961630695443645,
+        "stock_return": 0.009661835748792313,
+        "tick_count": 56,
+        "vwap": 103.88352745424292,
+        "vwap_edge": 0.005934266585514436
+      },
+      "priority_selected": false,
+      "quality_score": 1.9025538739662178,
+      "reasons": [
+        "SPREAD_TOO_WIDE"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "4904",
+      "stock_name": "遠傳"
+    },
+    {
+      "candidate_direction": "LONG",
+      "checkpoint": "2026-11-23T09:05:00+08:00",
+      "date": "20261123",
+      "decision": "NO_TRADE",
+      "executable": false,
+      "features": {
+        "benchmark_return": 0.014810426540284416,
+        "book_count": 584,
+        "last_ask": 52.1,
+        "last_bid": 51.9,
+        "last_price": 52.1,
+        "long_stop_pct": 0.045105566218810005,
+        "momentum_3m": 0.013618677042801508,
+        "noise_ratio": 0.0,
+        "opening_range_position": 0.921568627450982,
+        "range_pct": 0.05125628140703512,
+        "relative_strength": 0.032425754364238335,
+        "short_stop_pct": 0.003838771593090129,
+        "spread_bps": 38.46153846153901,
+        "stock_return": 0.04723618090452275,
+        "tick_count": 347,
+        "vwap": 50.70902439024386,
+        "vwap_edge": 0.02743053384446026
+      },
+      "priority_selected": false,
+      "quality_score": 1.639434355365244,
+      "reasons": [
+        "STOP_DISTANCE_TOO_LARGE"
+      ],
+      "short_eligibility": "UNKNOWN",
+      "stock_id": "9933",
+      "stock_name": "中鼎"
+    }
+  ],
+  "evaluated_at": "2026-11-23T16:44:57.234235+08:00",
+  "evaluation_lag_seconds": 27597.234235,
+  "selected": [],
+  "source_run_id": "20261123T005010.737857Z_cb9ada46"
+}

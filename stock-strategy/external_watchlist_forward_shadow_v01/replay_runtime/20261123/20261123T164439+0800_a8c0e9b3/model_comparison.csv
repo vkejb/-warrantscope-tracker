@@ -1,0 +1,4 @@
+model,candidate_count,signal_count,valid_trade_count,win_count,win_rate,mean_net_return,profit_factor,max_drawdown,mean_mfe,mean_mae,cumulative_compounded_return,note
+BASELINE_V0_2,10,0,0,0,,,,,,,,MFE/MAE calculated causally from executable books without changing frozen exits or costs
+WAIT_FOR_ENTRY_V0_1,4,4,0,0,,,,,,,,one candidate-level signal per stock/day; observation begins 09:15
+DIRECTION_OBSERVATION,10,12,0,0,,,,,,,,observation only; no trade release

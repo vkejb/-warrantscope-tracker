@@ -81,3 +81,28 @@ PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.accumulate \
 正式 collector 的候選聯集、任何新增訂閱、broker 帳戶容量 UAT、LaunchAgent、
 部署、push 與正式放空資格來源，均需另行明確批准。細節隨每日輸出寫入
 `approval_and_uat_plan.json`。
+
+## 獨立自動啟動管理器（尚未安裝排程）
+
+`auto_manager` 必須在交易日09:00前由人工或未來另行核准的排程啟動。它只讀取
+精確檔名 `watchlist_YYYYMMDD.csv`，可等待到08:55，但不會搜尋或沿用昨日名單；
+截止沒有當日來源時封存`NO_SOURCE_POST`。09:00後等待既有collector的當日封存與0050即時資料可讀，最晚
+09:04取得一次且僅一次的啟動權，再呼叫原有runner。候選行情不全仍會啟動並留下
+`MISSING_DATA`，但不得計入完整前瞻樣本。
+
+```bash
+cd /Users/linyunyan/Downloads/WarrantScope_tracker_web_v1_2026-09-01_COMPLETE/stock-strategy
+PYTHONPATH=. python3 -m external_watchlist_forward_shadow_v01.auto_manager \
+  --date 20261124 \
+  --watchlist-root external_watchlist_dynamic_subscription_uat_v01/input \
+  --archive-root yuanta_intraday_shadow_v01/runtime \
+  --forward-runtime external_watchlist_forward_shadow_v01/runtime \
+  --manager-runtime external_watchlist_forward_shadow_v01/manager_runtime \
+  --cumulative-runtime external_watchlist_forward_shadow_v01/cumulative_runtime \
+  --repo-root ..
+```
+
+同日 `activation_claim.json` 以原子方式建立；即使runner失敗也保留，避免重跑後
+挑選較佳結果。每次呼叫另存不可覆寫的 `attempts/*/events.json` 與
+`manager_result.json`，最終狀態另存 `activation_terminal.json`。本功能沒有
+LaunchAgent、SPARK登入、訂閱或下單能力。

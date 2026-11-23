@@ -1,0 +1,2 @@
+stock_id,stock_name,direction,direction_score,baseline_decision,entry_status,direction_rationale,primary_rejection_reason,all_risks,short_eligibility,quality_score,data_ready,actual_trade_gate_pass,priority_selected,priority_rank
+9933,中鼎,LONG,4.0,NO_TRADE,WAIT_FOR_ENTRY,RS0050=4.6284% | VWAP_EDGE=0.9568% | MOM3M=0.0000% | OPEN_POS=0.690 | DIR_SCORE=4.0,OPENING_RANGE_TOO_LARGE,OPENING_RANGE_TOO_LARGE | STOP_DISTANCE_TOO_LARGE,UNKNOWN,0.3510016031037315,True,False,True,1

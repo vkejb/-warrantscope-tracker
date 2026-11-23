@@ -1,0 +1,10 @@
+{
+  "calendar_path": "shadow_daily_runner/runtime/trading_calendar.csv",
+  "calendar_sha256": "035c4b15d6f8296dd2e7f3629ef9e6ededbc7e99c6b1c829a381911c28de37aa",
+  "is_trading_day": true,
+  "issues": [],
+  "metadata_generated_at_utc": "2026-11-23T08:00:06Z",
+  "metadata_path": "shadow_daily_runner/runtime/trading_calendar.metadata.json",
+  "session": "20261123",
+  "status": "PASS"
+}
