@@ -3,12 +3,13 @@
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#162e2b;font:16px/1.6 "Source Sans 3","PingFang TC",sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}header{border-bottom:2px solid #234d43}h1{font-size:clamp(29px,5vw,48px);margin:0}h2{font-size:21px;margin:24px 0 8px}p{margin:6px 0 15px}select,button{font:inherit;background:white;color:inherit;border:1px solid #9aafa6;border-radius:5px;padding:4px 9px}label{display:inline-block;margin:10px 12px 0 0}section{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #dde5dd}th:first-child,td:first-child{text-align:left}th{background:#e2ece4;font-weight:600}small{color:#47635a}details{margin:16px 0}summary{cursor:pointer}nav{margin:10px 0;display:flex;align-items:center;gap:12px}</style>
 <main><header><h1>多空訊號研究</h1><p>每個獨立訊號模擬 1 張 · 無額度與持倉上限 · 歷史與盤中行情研究</p></header>
 <label>交易日 <select id="day"></select></label><label>方向 <select id="side"><option>全部</option><option>多</option><option>空</option></select></label>
-<p id="coverage"></p><h2>規則驗證</h2><section id="metrics"></section><p><small>勝率以扣成本後獲利筆數除以已平倉筆數。逐日規則只讀取本次資料中較早且已封存的交易日。持平計入分母。</small></p>
-<details><summary>各日採用的研究規則與訓練筆數</summary><section id="policy"></section></details>
-<details><summary>候選篩選條件的歷史表現</summary><section id="candidates"></section><small>這是所選日期的比較。逐日採用規則另外以先前日期決定。</small></details><h2>贏單與輸單的進場差異</h2><section id="reasons"></section><small>下表按方向列出進場訊號特徵的平均值。樣本差異僅供提出篩選假設。</small>
+<p id="coverage"></p><h2>同批訊號的取價比較</h2><p id="units"></p><section id="fills"></section><h2>規則驗證</h2><section id="metrics"></section><p><small>勝率以扣成本後獲利筆數除以已平倉筆數。逐日規則只讀取本次資料中較早且已封存的交易日。持平計入分母。</small></p>
+<details><summary>各日採用的研究規則與訓練筆數</summary><section id="policy"></section><small>同一天比較原始與保留訊號，可看出逐日規則本身的效果。</small></details>
+<details><summary>候選篩選條件的歷史表現</summary><section id="candidates"></section><small>這是所選日期的比較。逐日採用規則另外以先前日期決定。</small></details><h2>贏單與輸單的進場差異</h2><section id="reasons"></section><small>表中價差與動能為訊號當下的平均值。樣本差異僅供提出篩選假設。</small>
+<h2>五分鐘後的價格與成本</h2><section id="attribution"></section><small>有利價差以模擬進出場價計算，已反映買賣價差。扣費稅前後均使用相同的已平倉樣本。</small>
 <h2>模擬單明細</h2><label>規則 <select id="scope"><option>全部訊號</option><option>規則保留</option><option>規則排除</option></select></label>
 <nav><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></nav><section id="ledger"></section>
-<details><summary>訊號、撮合與資料範圍</summary><p>獨立動能規則 v1。以接收時間計算 60 秒價格變動，首次進入上漲或下跌 0.5% 區間就記一筆。基準行情容許落後 5 秒。多單用下一筆賣價進、買價出，空單反向。進場等待最多 5 秒，持有 5 分鐘後等候最多 10 秒。只採成交量大於零且延遲在 5 秒內的有效雙邊報價。每張 1,000 股，研究費用假設為單邊 0.0855%、最低 20 元及賣出稅 0.15%。空方為理論模擬，可放空資格、深度及排隊成交未驗證。</p><p>候選規則為價差 ≤ 15 基點或絕對動能 ≥ 0.8%。多空各自依過去至少兩日的淨勝率選擇，須保留至少 50 筆與 25% 樣本，勝率超過原版才採用。此規則只用於本頁研究。收錄範圍依行情收集器當日名單。</p></details></main>
+<details><summary>訊號、撮合與資料範圍</summary><p>獨立動能規則 v1。以接收時間計算 60 秒價格變動，首次進入上漲或下跌 0.5% 區間就記一筆。基準行情容許落後 5 秒。修正版按五檔接收時間，用訊號之後第一筆對手方最佳價掛量足夠一張的報價。多單用賣價進、買價出，空單反向。每筆獨立估價。進場等待最多 5 秒，持有 5 分鐘後等候最多 10 秒。訊號偵測與舊版對照採用成交量大於零且延遲在 0 至 5 秒內的有效成交明細。每張 1,000 股，研究費用假設為單邊 0.0855%、最低 20 元及賣出稅 0.15%。空方為理論模擬，可放空資格、實際深度單位及成交未驗證。</p><p>候選規則為價差 ≤ 15 基點或絕對動能 ≥ 0.8%。多空各自依過去至少兩日的淨勝率選擇，須保留至少 50 筆與 25% 樣本，勝率超過原版才採用。此規則只用於本頁研究。收錄範圍依行情收集器當日名單。</p></details></main>
 <script id="data" type="application/json">/*REPORT*/</script><script>
 const data=JSON.parse(document.querySelector('#data').textContent), el=id=>document.getElementById(id);
 function table(id,headers,rows){const t=document.createElement('table');for(const [i,line] of [headers,...rows].entries()){const tr=t.insertRow();for(const value of line){const cell=document.createElement(i?'td':'th');cell.textContent=value??'—';tr.append(cell)}}el(id).replaceChildren(t)}
@@ -17,13 +18,31 @@ let p=0;for(const d of ['全部',...data.coverage.map(r=>r[0]).reverse()])el('da
 function render(){const date=el('day').value,side=el('side').value,match=d=>date==='全部'||d===date;
 const base=data.rows.filter(r=>match(r.date)&&(side==='全部'||side===r.side));
 el('coverage').textContent=data.coverage.filter(r=>match(r[0])).map(([d,n,total,closed])=>d+'　'+n+'/'+total+' 檔有效行情　'+(closed?'已封存回放':'收集中')).join(' ／ ');
-const metrics=[],reasons=[],candidates=[];for(const s of ['多','空'].filter(s=>side==='全部'||s===side)){const a=base.filter(r=>r.side===s);
+el('units').textContent='五檔最佳價容量假設：每個原始掛量單位為 1 '+(data.depth_unit==='lots'?'張':'股')+'。實際單位尚待確認。';
+const attribution=[],fills=[],metrics=[],reasons=[],candidates=[];for(const s of ['多','空'].filter(s=>side==='全部'||s===side)){const a=base.filter(r=>r.side===s);
+const doneBook=a.filter(r=>r.net!==null),direction=s==='多'?1:-1;
+const gross=r=>direction*(r.exit-r.entry);
+attribution.push([s,doneBook.length,doneBook.filter(r=>gross(r)<0).length,doneBook.filter(r=>gross(r)===0).length,
+                  doneBook.filter(r=>gross(r)>0&&r.net<=0).length,doneBook.filter(r=>r.net>0).length]);
+for(const [label,net,status,missingEntry,missingExit] of [
+  ['成交明細','tick_net','tick_status','缺進場報價','缺出場報價'],
+  ['五檔','net','status','缺進場五檔','缺出場五檔']]){
+ const complete=a.filter(r=>r[net]!=null), wins=complete.filter(r=>r[net]>0).length;
+ fills.push([s+' · '+label,a.length,complete.length,a.length?fmt(100*complete.length/a.length)+'%':'—',
+             a.filter(r=>r[status]===missingEntry).length,a.filter(r=>r[status]===missingExit).length,
+             complete.length?fmt(100*wins/complete.length)+'%':'—'])}
 for(const [label,arr] of [['原始',a],['逐日規則',a.filter(r=>r.keep)]]){const done=arr.filter(r=>r.net!==null),wins=done.filter(r=>r.net>0).length;metrics.push([s+' · '+label,arr.length,done.length,wins,done.length?fmt(wins/done.length*100)+'%':'—',a.length-arr.length,done.length?fmt(done.reduce((n,r)=>n+r.net,0)/done.length):'—'])}
 for(const [label,check] of [["價差 ≤ 15 bp",r=>r.spread<=15],["動能 ≥ 0.8%",r=>Math.abs(r.move)>=0.8]]){const done=a.filter(r=>r.net!==null),kept=done.filter(check),wins=kept.filter(r=>r.net>0).length,removed=done.filter(r=>!check(r));candidates.push([s+" · "+label,kept.length,kept.length?fmt(100*wins/kept.length)+"%":"—",removed.filter(r=>r.net>0).length,removed.filter(r=>r.net<0).length])}
 for(const win of [true,false]){const bucket=a.filter(r=>r.net!==null&&(win?r.net>0:r.net<0));const avg=f=>bucket.length?bucket.reduce((n,r)=>n+f(r),0)/bucket.length:null;reasons.push([s+' · '+(win?'贏單':'輸單'),bucket.length,fmt(avg(r=>r.spread),2),fmt(avg(r=>Math.abs(r.move)),3)])}}
+table('attribution',['方向','已平倉','價格不利','進出同價','價格有利但未賺過費稅','淨獲利'],attribution);
+table('fills',['方向／取價','訊號','已平倉','完整率','缺進場','缺出場','淨勝率'],fills);
 table('metrics',['方向／版本','訊號','已平倉','獲利','淨勝率','篩掉','每筆淨損益（元）'],metrics);
 table('candidates',['方向／候選規則','保留已平倉','淨勝率','排除贏單','排除輸單'],candidates);
-table('policy',['日期','方向','規則','訓練筆數'],data.policies.filter(r=>match(r[0])&&(side==='全部'||r[1]===side)));
+const pct=rows=>rows.length?fmt(100*rows.filter(r=>r.net>0).length/rows.length)+'%':'—';
+const daily=data.policies.filter(r=>match(r[0])&&(side==='全部'||r[1]===side)).map(policy=>{
+ const rows=base.filter(r=>r.date===policy[0]&&r.side===policy[1]&&r.net!==null), kept=rows.filter(r=>r.keep);
+ return [...policy,rows.length,pct(rows),kept.length,pct(kept)]});
+table('policy',['日期','方向','採用規則','訓練筆數','原始已平倉','原始勝率','保留已平倉','保留勝率'],daily);
 table('reasons',['方向／結果','筆數','價差（bp）','絕對動能（%）'],reasons);
 const a=base.filter(r=>el('scope').selectedIndex===0||r.keep===(el('scope').selectedIndex===1));
 el('page').textContent=(p+1)+' / '+Math.max(1,Math.ceil(a.length/50));el('prev').disabled=p===0;el('next').disabled=(p+1)*50>=a.length;
