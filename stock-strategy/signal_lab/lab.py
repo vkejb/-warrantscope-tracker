@@ -279,7 +279,14 @@ def main():
     parser.add_argument("--output",type=Path,default=Path.home()/"Downloads/台股多空訊號研究.html")
     parser.add_argument("--depth-unit", choices=("lots","shares"), default="lots")
     parser.add_argument("--follow",action="store_true",help="poll active collector runs and publish updates")
+    parser.add_argument("--five-minute",action="store_true",help="use the legacy fixed-horizon study")
     args = parser.parse_args()
+    if not args.five_minute:
+        if __package__:
+            from .strategy_replay import run
+        else:
+            from strategy_replay import run
+        return run(args)
     sessions = []
     while True:
         paths = sorted(args.sessions or [p for p in args.runs.glob("*/watchlist.json")

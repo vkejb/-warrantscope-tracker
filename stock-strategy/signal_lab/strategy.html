@@ -1,0 +1,44 @@
+<!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台股多空訊號研究</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#162e2b;font:16px/1.6 "Source Sans 3","PingFang TC",sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}header{border-bottom:2px solid #234d43}h1{font-size:clamp(29px,5vw,48px);margin:0}h2{font-size:21px;margin:24px 0 8px}p{margin:6px 0 15px}select,button{font:inherit;background:white;color:inherit;border:1px solid #9aafa6;border-radius:5px;padding:4px 9px}label{display:inline-block;margin:10px 12px 0 0}section{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #dde5dd}th:first-child,td:first-child{text-align:left}th{background:#e2ece4;font-weight:600}small{color:#47635a}details{margin:16px 0}summary{cursor:pointer}nav{margin:10px 0;display:flex;align-items:center;gap:12px}
+.cards{display:flex;gap:16px;flex-wrap:wrap}.cards article{flex:1;min-width:150px;background:#fff;padding:15px;border-top:3px solid #467d6d}.cards strong{display:block;font-size:28px}details{border-top:1px solid #acbdb2;padding-top:10px}
+</style><main><header><h1>程式當沖 · 多空模擬單</h1><p>每筆 1 張，獨立追蹤至策略觸發出場。淨損益含雙邊手續費與賣出稅。</p></header>
+<label>交易日 <select id="day"></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
+<p id="coverage"></p><div class="cards" id="cards"></div>
+<h2>訊號表現</h2><section id="summary"></section>
+<h2>按出場原因看盈虧</h2><section id="exits"></section>
+<h2>贏單與輸單的訊號特徵</h2><section id="features"></section>
+<details><summary>研究條件對照 · 訊號價差 ≤ 15 bp</summary><section id="spreadcheck"></section><small>依所選日期分組。此欄僅比較篩選前後，所有模擬單仍使用原策略出場。</small></details><h2>模擬單明細</h2><label>出場原因 <select id="reason"></select></label><nav><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></nav><section id="ledger"></section>
+<details><summary>策略、撮合及行情範圍</summary><p>多單採 Expanded V2。原方向、突破、0050 相對強度、防追價與買盤集中度通過後，檢查近期量能加速與相對強度至少 1%，再等 180 秒確認扣成本後仍有續強。沿用 V2 的 190 元入場參考價上限及每日個股首輪判斷。空單採現有方向引擎的 SHORT 規則，每一個通過的 30 秒決策獨立評分，當日可放空資格未核實。</p>
+<p>監看範圍為當日 Stage A 與擴充名單聯集；0050 提供市場基準。研究解除共用資金、持倉與每日帳戶名額，每筆一張。進場需於訊號後 5 秒內出現符合限價的足量對手方最佳檔。每筆持倉沿逐筆行情及 30 秒決策呼叫原策略出場函式，淨損達 3,500 元、MFE 分段鎖利、連續反向確認或 13:20 強制出場皆可觸發。觸發後等待符合限價的下一筆足量五檔，13:23 起以可用市價代理強平，13:29:50 截止。觸發價與模擬成交價可能不同，損失可能超過 3,500 元。</p><p id="depth"></p><p>無法確認進出場的紀錄保留於明細，勝率分母只計已平倉。盤中資料為暫定；封存後核對原始行情雜湊。本頁使用歷史行情與獨立模擬撮合。</p></details></main>
+<script id="data" type="application/json">/*REPORT*/</script><script>
+const report=JSON.parse(document.getElementById('data').textContent),el=id=>document.getElementById(id);
+const reason={STOP_LOSS:'淨損 3,500 停損',MFE_PROFIT_PROTECTION:'分段鎖利',SIGNAL_REVERSAL:'連續反向',HARD_EXIT:'13:20 強制出場',HARD_EXIT_MARKET_FALLBACK:'13:23 強平備援'};
+const direction=s=>s==='LONG'?'多':'空',time=t=>t?t.slice(11,19):'—',fmt=n=>n==null?'—':n.toLocaleString('zh-TW',{maximumFractionDigits:2});
+const days=[...report.days].reverse(),rows=days.flatMap(d=>d.rows).sort((a,b)=>b.signal_at.localeCompare(a.signal_at));
+for(const d of ['',...days.map(d=>d.date)])el('day').add(new Option(d||'全部',d));
+for(const [code,title] of Object.entries({'':'全部',...reason,'open':'尚未觸發'}))el('reason').add(new Option(title,code));
+el('depth').textContent='五檔原始掛量以「'+(report.depth_unit==='lots'?'張':'股')+'」估算；欄位實際單位尚待確認。';
+function table(id,headers,lines){const t=document.createElement('table');for(const [i,line] of [headers,...lines].entries()){const tr=t.insertRow();for(const value of line){const cell=document.createElement(i?'td':'th');cell.textContent=value??'—';tr.append(cell)}}el(id).replaceChildren(t)}
+function stats(a){const wins=a.filter(r=>r.net>0).length;return [a.length,wins,a.length?(100*wins/a.length).toFixed(1)+'%':'—',a.length?fmt(a.reduce((n,r)=>n+r.net,0)/a.length):'—']}
+let p=0;
+function render(){
+ const day=el('day').value,side=el('side').value,cause=el('reason').value;
+ const a=rows.filter(r=>(!day||r.signal_at.slice(0,10).replaceAll('-','')===day)&&(!side||side===r.side));
+ const done=a.filter(r=>r.net!=null),sides=side?[side]:['LONG','SHORT'];
+ el('coverage').textContent=days.filter(d=>!day||day===d.date).map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ');
+ el('cards').replaceChildren();for(const [label,value] of [['訊號',a.length],['已平倉',done.length],['淨勝率',stats(done)[2]],['未取得完整結果',a.length-done.length]]){const box=document.createElement('article'),num=document.createElement('strong');num.textContent=value;box.append(label,num);el('cards').append(box)}
+ table('summary',['方向','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],sides.map(s=>[direction(s),a.filter(r=>r.side===s).length,...stats(done.filter(r=>r.side===s))]));
+ const spreadRows=[];
+ for(const s of sides){const before=done.filter(r=>r.side===s),kept=before.filter(r=>r.spread<=15);
+  spreadRows.push([direction(s),before.length,stats(before)[2],kept.length,stats(kept)[2],stats(kept)[3]])}
+ table('spreadcheck',['方向','原始筆數','原始勝率','保留筆數','保留勝率','保留平均淨損益（元）'],spreadRows);
+ table('exits',['出場原因','已平倉','獲利','淨勝率','平均淨損益（元）'],Object.entries(reason).map(([k,v])=>[v,...stats(done.filter(r=>r.reason===k))]));
+ const features=[];for(const s of sides)for(const win of [true,false]){const g=done.filter(r=>r.side===s&&(win?r.net>0:r.net<0));const avg=key=>g.length?fmt(g.reduce((n,r)=>n+r[key],0)/g.length):'—';features.push([direction(s)+(win?' · 贏單':' · 輸單'),g.length,avg('score'),avg('spread'),avg('volume_delta')])}
+ table('features',['方向／結果','筆數','平均訊號分數','平均價差（bp）','平均成交量差比'],features);
+ const list=a.filter(r=>!cause||(cause==='open'?!r.reason:r.reason===cause));
+ el('page').textContent=(p+1)+' / '+Math.max(1,Math.ceil(list.length/50));el('prev').disabled=p===0;el('next').disabled=(p+1)*50>=list.length;
+ table('ledger',['日期／訊號時間','股票','方向','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
+}
+for(const id of ['day','side','reason'])el(id).onchange=()=>{p=0;render()};el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render();
+</script></html>
