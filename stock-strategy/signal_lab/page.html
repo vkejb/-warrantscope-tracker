@@ -1,13 +1,13 @@
 <!doctype html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>台股多空訊號研究</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f3f5f1;color:#162e2b;font:16px/1.6 "Source Sans 3","PingFang TC",sans-serif}main{max-width:1150px;margin:auto;padding:32px 20px}header{border-bottom:2px solid #234d43}h1{font-size:clamp(29px,5vw,48px);margin:0}h2{font-size:21px;margin:24px 0 8px}p{margin:6px 0 15px}select,button{font:inherit;background:white;color:inherit;border:1px solid #9aafa6;border-radius:5px;padding:4px 9px}label{display:inline-block;margin:10px 12px 0 0}section{overflow:auto}table{width:100%;border-collapse:collapse;background:#fff;white-space:nowrap;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:8px;border-bottom:1px solid #dde5dd}th:first-child,td:first-child{text-align:left}th{background:#e2ece4;font-weight:600}small{color:#47635a}details{margin:16px 0}summary{cursor:pointer}nav{margin:10px 0;display:flex;align-items:center;gap:12px}</style>
-<main><header><h1>多空訊號研究</h1><p>每個獨立訊號模擬 1 張 · 無額度與持倉上限 · 歷史與盤中行情研究</p></header>
+<main><header><h1>多空訊號研究</h1><p>每個訊號 1 張 · 固定持有 5 分鐘評估訊號 · 本頁未套用 3,500 元停損</p></header>
 <label>交易日 <select id="day"></select></label><label>方向 <select id="side"><option>全部</option><option>多</option><option>空</option></select></label>
 <p id="coverage"></p><h2>同批訊號的取價比較</h2><p id="units"></p><section id="fills"></section><h2>規則驗證</h2><section id="metrics"></section><p><small>勝率以扣成本後獲利筆數除以已平倉筆數。逐日規則只讀取本次資料中較早且已封存的交易日。持平計入分母。</small></p>
 <details><summary>各日採用的研究規則與訓練筆數</summary><section id="policy"></section><small>同一天比較原始與保留訊號，可看出逐日規則本身的效果。</small></details>
 <details><summary>候選篩選條件的歷史表現</summary><section id="candidates"></section><small>這是所選日期的比較。逐日採用規則另外以先前日期決定。</small></details><h2>贏單與輸單的進場差異</h2><section id="reasons"></section><small>表中價差與動能為訊號當下的平均值。樣本差異僅供提出篩選假設。</small>
 <h2>五分鐘後的價格與成本</h2><section id="attribution"></section><small>有利價差以模擬進出場價計算，已反映買賣價差。扣費稅前後均使用相同的已平倉樣本。</small>
-<h2>模擬單明細</h2><label>規則 <select id="scope"><option>全部訊號</option><option>規則保留</option><option>規則排除</option></select></label>
+<h2>五分鐘模擬單明細</h2><label>規則 <select id="scope"><option>全部訊號</option><option>規則保留</option><option>規則排除</option></select></label>
 <nav><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></nav><section id="ledger"></section>
 <details><summary>訊號、撮合與資料範圍</summary><p>獨立動能規則 v1。以接收時間計算 60 秒價格變動，首次進入上漲或下跌 0.5% 區間就記一筆。基準行情容許落後 5 秒。修正版按五檔接收時間，用訊號之後第一筆對手方最佳價掛量足夠一張的報價。多單用賣價進、買價出，空單反向。每筆獨立估價。進場等待最多 5 秒，持有 5 分鐘後等候最多 10 秒。訊號偵測與舊版對照採用成交量大於零且延遲在 0 至 5 秒內的有效成交明細。每張 1,000 股，研究費用假設為單邊 0.0855%、最低 20 元及賣出稅 0.15%。空方為理論模擬，可放空資格、實際深度單位及成交未驗證。</p><p>候選規則為價差 ≤ 15 基點或絕對動能 ≥ 0.8%。多空各自依過去至少兩日的淨勝率選擇，須保留至少 50 筆與 25% 樣本，勝率超過原版才採用。此規則只用於本頁研究。收錄範圍依行情收集器當日名單。</p></details></main>
 <script id="data" type="application/json">/*REPORT*/</script><script>
