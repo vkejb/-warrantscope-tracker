@@ -1,5 +1,9 @@
 """Quote-only research replay using WarrantScope's intraday strategy."""
 from collections import Counter, defaultdict
+from copy import deepcopy
+import fcntl
+from itertools import chain
+from operator import itemgetter
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timedelta, time as clock
 from hashlib import sha256
@@ -169,91 +173,188 @@ class Replay:
             self.evaluate(sym,at)
 
 
-def events(stream, kind, counters):
-    previous = ""
-    for line in stream.lines():
-        q = json.loads(line)
-        if q["stock_id"] not in stream.symbols:
-            continue
-        stamp = q["received_at"]
-        if stamp < previous:
-            counters["receipt_regression"] += 1
-            continue
-        previous = stamp
-        yield stamp,kind,q
+class SessionReader:
+    """Tail each gzip member and restore event order across independently flushed files."""
+    def __init__(self, path, depth_unit, follow=False):
+        self.path = path
+        self.depth_unit = depth_unit
+        self.follow = follow
+        watch = path / "watchlist.json"
+        w = json.loads(watch.read_bytes())
+        primary = {r["stock_id"]:r["stock_name"] for r in w["stocks"]} if w.get("stage_a_quotes_enabled",True) else {}
+        expanded = {r["stock_id"]:r["stock_name"] for r in w.get("expanded_shadow_universe",{}).get("stocks",[])}
+        self.names = {**primary, **expanded, "0050":"元大台灣50"}
+        self.engine = Replay(self.names, 1 if depth_unit=="lots" else 1000)
+        self.sources = []
+        for stem, symbols in [("",set(primary)-{"0050"}),("expanded_",set(expanded)-set(primary)-{"0050"}),
+                              ("market_context_",{"0050"})]:
+            for kind in ("ticks", "books"):
+                if symbols:
+                    self.sources.append((Stream(path/(stem+kind+".jsonl.gz"), symbols), kind))
+        self.highs = [""] * len(self.sources)
+        self.regressions = 0
+        day = datetime.strptime(path.name[:8], "%Y%m%d").date()
+        self.decision = datetime.combine(day,clock.fromisoformat(SPEC["entry_start"]),TAIPEI)
+        self.end = datetime.combine(day,clock(13,30),TAIPEI)
+        self.interval = timedelta(seconds=SPEC["decision_interval_seconds"])
+        self.last = None
+        self.checkpoint = None
+        self.recent = []
+        self.next_checkpoint = None
+        self.closed = False
+        self.manifest_hash = None
 
-
-def replay(path, depth_unit):
-    watch = path/"watchlist.json"
-    w = json.loads(watch.read_bytes())
-    primary = {r["stock_id"]:r["stock_name"] for r in w["stocks"]} if w.get("stage_a_quotes_enabled",True) else {}
-    expanded = {r["stock_id"]:r["stock_name"] for r in w.get("expanded_shadow_universe",{}).get("stocks",[])}
-    replay = Replay({**primary,**expanded,"0050":"元大台灣50"},1 if depth_unit=="lots" else 1000)
-    path_manifest = path/"run_manifest.json"
-    m = json.loads(path_manifest.read_bytes()) if path_manifest.exists() else {}
-    closed = bool(m.get("ended_at"))
-    streams, sources = [], []
-    for stem, symbols in [("",set(primary)-{"0050"}),("expanded_",set(expanded)-set(primary)-{"0050"}),
-                          ("market_context_",{"0050"})]:
-        for kind in ("ticks","books"):
-            if not symbols:
+    def _events(self, index):
+        stream, kind = self.sources[index]
+        for line in stream.lines():
+            q = json.loads(line)
+            if q["stock_id"] not in stream.symbols:
                 continue
-            file = path/(stem+kind+".jsonl.gz")
-            stream = Stream(file,symbols)
-            streams.append(stream)
-            sources.append(events(stream,kind,replay.counts))
-    date = datetime.strptime(path.name[:8],"%Y%m%d").date()
-    decision = datetime.combine(date,clock.fromisoformat(SPEC["entry_start"]),TAIPEI)
-    end = datetime.combine(date,clock(13,30),TAIPEI)
-    interval = timedelta(seconds=SPEC["decision_interval_seconds"])
-    for stamp,kind,q in merge(*sources,key=lambda e:e[0]):
-        at = datetime.fromisoformat(stamp.replace("Z","+00:00")).astimezone(TAIPEI)
-        while decision < at and decision <= end:
-            replay.decision(decision)
-            decision += interval
-        if at <= end:
-            replay.event(at,kind,q)
-    if closed:
+            stamp = q["received_at"]
+            if stamp < self.highs[index]:
+                self.regressions += 1
+                continue
+            self.highs[index] = stamp
+            yield (stamp,index), kind, q
+
+    def _clone(self, engine):
+        # Only this reader thread ever uses the cloned strategy state.
+        lock = engine.engine._lock
+        return deepcopy(engine, {id(lock):lock})
+
+    def _apply(self, event):
+        key,kind,q = event
+        at = datetime.fromisoformat(key[0].replace("Z","+00:00")).astimezone(TAIPEI)
+        if self.follow:
+            if self.next_checkpoint is None or at >= self.next_checkpoint:
+                self.checkpoint = self.last, self.decision, self._clone(self.engine)
+                self.recent = []
+                self.next_checkpoint = at + timedelta(minutes=3)
+            self.recent.append(event)
+        while self.decision < at and self.decision <= self.end:
+            self.engine.decision(self.decision)
+            self.decision += self.interval
+        if at <= self.end:
+            self.engine.event(at,kind,q)
+        self.last = key
+
+    def _seal(self, m):
         if (m.get("status")!="COMPLETE" or any(m.get(k)!=0 for k in ("actual_orders","actual_fills","broker_order_calls"))
                 or sha256(canonical_bytes({k:v for k,v in m.items() if k!="manifest_hash"})).hexdigest()!=m["manifest_hash"]
-                or sha256(watch.read_bytes()).hexdigest()!=m["artifacts"]["watchlist.json"]):
-            raise ValueError(f"Invalid manifest or watchlist in {path}")
-        for stream in streams:
+                or sha256((self.path/"watchlist.json").read_bytes()).hexdigest()!=m["artifacts"]["watchlist.json"]):
+            raise ValueError(f"Invalid manifest or watchlist in {self.path}")
+        for stream,_ in self.sources:
             if not stream.decoder.eof or stream.partial or stream.digest.hexdigest()!=m["artifacts"].get(stream.path.name):
                 raise ValueError(f"Unverified archive: {stream.path}")
         closed_at = datetime.fromisoformat(m["ended_at"].replace("Z", "+00:00")).astimezone(TAIPEI)
-        while decision <= min(closed_at, end):
-            replay.decision(decision)
-            decision += interval
-        for row in replay.rows:
+        while self.decision <= min(closed_at,self.end):
+            self.engine.decision(self.decision)
+            self.decision += self.interval
+        for row in self.engine.rows:
             if row["net"] is None:
                 row["status"] = "缺進場五檔" if row["entry"] is None else "出場未確認"
-    return dict(date=path.name[:8],run=path.name,closed=closed,rows=replay.rows,
-                observed=len(replay.observed-{"0050"}),scope=len((set(primary)|set(expanded))-{"0050"}),
-                benchmark="0050" in replay.observed,diagnostics=replay.counts,
-                manifest=m.get("manifest_hash"),policy=POLICY_HASH)
+        self.closed = True
+        self.manifest_hash = m["manifest_hash"]
+
+    def refresh(self):
+        manifest = self.path/"run_manifest.json"
+        m = json.loads(manifest.read_bytes()) if manifest.exists() else {}
+        batch = merge(*(self._events(i) for i in range(len(self.sources))),key=itemgetter(0))
+        first = next(batch,None)
+        if first is not None:
+            batch = chain((first,),batch)
+            if self.last is not None and first[0] < self.last:
+                boundary,decision,snapshot = self.checkpoint
+                if boundary is not None and first[0] <= boundary:
+                    # A very late flush precedes the retained checkpoint.
+                    self.__init__(self.path,self.depth_unit,self.follow)
+                    return self.refresh()
+                self.last,self.decision,self.engine = boundary,decision,self._clone(snapshot)
+                batch = merge(self.recent,batch,key=itemgetter(0))
+                self.recent = []
+            for event in batch:
+                self._apply(event)
+        if m.get("ended_at"):
+            self._seal(m)
+        return first is not None or self.closed
+
+    def report(self):
+        engine = self.engine
+        diagnostics = dict(engine.counts)
+        if self.regressions:
+            diagnostics["receipt_regression"] = self.regressions
+        return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,rows=engine.rows,
+                    observed=len(engine.observed-{"0050"}),scope=len(self.names)-1,
+                    benchmark="0050" in engine.observed,diagnostics=diagnostics,
+                    latest_receipt=self.last[0] if self.last else None,
+                    manifest=self.manifest_hash,policy=POLICY_HASH)
 
 
-def run(args):
-    completed = {}
+def replay(path, depth_unit):
+    session = SessionReader(path,depth_unit)
+    session.refresh()
+    return session.report()
+
+
+def atomic_write(path, text):
+    from tempfile import NamedTemporaryFile
+    with NamedTemporaryFile(mode="w",dir=path.parent,delete=False,encoding="utf-8") as out:
+        out.write(text)
+    Path(out.name).replace(path)
+
+
+def monitor(args):
+    completed, readers = {}, {}
+    revision = None
+    output = args.output
     while True:
         paths = sorted(args.sessions or [p.parent for p in args.runs.glob("*/watchlist.json")
                        if p.parent.name[:8]>=args.since and (p.parent/"expanded_ticks.jsonl.gz").exists()])
-        if not paths or len({p.name[:8] for p in paths})!=len(paths):
+        if (not paths and not args.follow) or len({p.name[:8] for p in paths})!=len(paths):
             raise ValueError("Select one collector run per day")
         pending = [p for p in paths if p not in completed]
-        if pending:
-            with ProcessPoolExecutor(max_workers=min(5,len(pending))) as pool:
-                jobs = {p:pool.submit(replay,p,args.depth_unit) for p in pending}
-                reports = {p:job.result() for p,job in jobs.items()}
-            data = dict(days=[(completed|reports)[p] for p in paths],depth_unit=args.depth_unit)
-            html = (HERE/"strategy.html").read_text().replace("/*REPORT*/",json.dumps(data,ensure_ascii=False).replace("<","\\u003c"))
-            args.output.parent.mkdir(exist_ok=True,parents=True)
-            tmp = args.output.with_suffix(".tmp")
-            tmp.write_text(html)
-            tmp.replace(args.output)
-            completed.update({p:r for p,r in reports.items() if r["closed"]})
-            print(args.output,flush=True)
+        sealed = [p for p in pending if p not in readers and (p/"run_manifest.json").exists()]
+        if sealed:
+            with ProcessPoolExecutor(max_workers=min(5,len(sealed))) as pool:
+                jobs = {p:pool.submit(replay,p,args.depth_unit) for p in sealed}
+                for path,job in jobs.items():
+                    result = job.result()
+                    if result["closed"]:
+                        completed[path] = result
+        for path in pending:
+            if path in completed:
+                continue
+            if path not in readers:
+                readers[path] = SessionReader(path,args.depth_unit,follow=True)
+            reader = readers[path]
+            reader.refresh()
+            if reader.closed:
+                completed[path] = reader.report()
+                del readers[path]
+        data = dict(days=[completed[p] if p in completed else readers[p].report() for p in paths],
+                    depth_unit=args.depth_unit)
+        payload = json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+        new_revision = sha256(payload.encode()).hexdigest()
+        if revision != new_revision:
+            html = (HERE/"strategy.html").read_text().replace("/*REPORT*/",payload)
+            atomic_write(output,html)
+            if args.follow:
+                atomic_write(output.with_suffix(".live.js"),"window.receiveSignalReport("+payload+");")
+            revision = new_revision
+            print(output,flush=True)
         if not args.follow:
             return
-        time.sleep(5)
+        heartbeat = json.dumps(dict(at=time.time(),revision=revision))
+        atomic_write(output.with_suffix(".status.js"),"window.receiveSignalStatus("+heartbeat+");")
+        time.sleep(1)
+
+
+def run(args):
+    args.output.parent.mkdir(exist_ok=True,parents=True)
+    with args.output.with_suffix(".lock").open("a") as lock:
+        try:
+            fcntl.flock(lock,fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("此研究頁已有更新程式執行中。",flush=True)
+            return
+        monitor(args)
