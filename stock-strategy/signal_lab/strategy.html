@@ -78,7 +78,7 @@ function showStatus(){
  const delayed=stamp && now-Date.parse(stamp)>90000;
  const source=latest?.closed?'今日已封存':!stamp?'等待今日行情':delayed?'行情暫停更新':'盤中行情';
  const time=stamp?' · 最近收到 '+new Date(stamp).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'';
- el('liveStatus').textContent=(alive?'自動更新中':'尚未連上更新程式')+'　'+source+time;
+ el('liveStatus').textContent=(alive?'每分鐘自動更新':'尚未連上更新程式')+'　'+source+time;
  el('liveStatus').dataset.state=alive&&latest&&(latest.closed||stamp&&!delayed)?'active':'waiting';
  if(lastDate!==day){lastDate=day;render()}
 }
@@ -86,8 +86,8 @@ function poll(){
  readUpdate('.status.js',ok=>{
   if(ok&&heartbeat&&heartbeat.revision!==revision){
    loadingRevision=heartbeat.revision;
-   readUpdate('.live.js',loaded=>{if(loaded)revision=loadingRevision;showStatus();setTimeout(poll,1000)});
-  }else{showStatus();setTimeout(poll,1000)}
+   readUpdate('.live.js',loaded=>{if(loaded)revision=loadingRevision;showStatus();setTimeout(poll,60000)});
+  }else{showStatus();setTimeout(poll,60000)}
  });
 }
 poll();
