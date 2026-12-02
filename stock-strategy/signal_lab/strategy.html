@@ -42,7 +42,7 @@ function render(){
  const day=el('day').value==='today'?taipeiDate():el('day').value,side=el('side').value,cause=el('reason').value;
  const a=rows.filter(r=>(!day||r.signal_at.slice(0,10).replaceAll('-','')===day)&&(!side||side===r.side));
  const done=a.filter(r=>r.net!=null),sides=side?[side]:['LONG','SHORT'];
- el('coverage').textContent=days.filter(d=>!day||day===d.date).map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ')||'這個交易日尚無行情資料。';
+ el('coverage').textContent=days.filter(d=>!day||day===d.date).map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.coverage_incomplete?'行情缺口／資料不完整':d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ')||'這個交易日尚無行情資料。';
  el('cards').replaceChildren();for(const [label,value] of [['訊號',a.length],['已平倉',done.length],['淨勝率',stats(done)[2]],['未取得完整結果',a.length-done.length]]){const box=document.createElement('article'),num=document.createElement('strong');num.textContent=value;box.append(label,num);el('cards').append(box)}
  table('summary',['方向','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],sides.map(s=>[direction(s),a.filter(r=>r.side===s).length,...stats(done.filter(r=>r.side===s))]));
  const spreadRows=[];
@@ -76,10 +76,10 @@ function showStatus(){
  const stamp=latest?.latest_receipt, now=Date.now();
  const alive=heartbeat && now-heartbeat.at*1000<15000;
  const delayed=stamp && now-Date.parse(stamp)>90000;
- const source=latest?.closed?'今日已封存':!stamp?'等待今日行情':delayed?'行情暫停更新':'盤中行情';
+ const source=latest?.coverage_incomplete?'今日行情有缺口':latest?.closed?'今日已封存':!stamp?'等待今日行情':delayed?'行情暫停更新':'盤中行情';
  const time=stamp?' · 最近收到 '+new Date(stamp).toLocaleTimeString('zh-TW',{timeZone:'Asia/Taipei',hour12:false}):'';
  el('liveStatus').textContent=(alive?'每分鐘自動更新':'尚未連上更新程式')+'　'+source+time;
- el('liveStatus').dataset.state=alive&&latest&&(latest.closed||stamp&&!delayed)?'active':'waiting';
+ el('liveStatus').dataset.state=alive&&latest&&!latest.coverage_incomplete&&(latest.closed||stamp&&!delayed)?'active':'waiting';
  if(lastDate!==day){lastDate=day;render()}
 }
 function poll(){

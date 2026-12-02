@@ -180,7 +180,7 @@ def main() -> int:
                     runtime_dir=DEFAULT_RUNTIME_DIR, credentials=credentials,
                     progress_callback=progress, compress=True,
                     expanded_universe=expanded_universe,
-                    realtime_observer=realtime_observer,
+                    realtime_observer=realtime_observer, recovery_credentials=load_credentials,
                 )
             finally:
                 credentials.clear()
@@ -192,6 +192,8 @@ def main() -> int:
                 (run_dir / "run_manifest.json").read_text(encoding="utf-8")
             )
             failure_context = _callback_failure_context(run_manifest)
+            if run_manifest.get("status") == "PARTIAL_SESSION":
+                raise RuntimeError(f"PARTIAL_SESSION: collection gap in {run_dir.name}")
             _require_clean_callbacks(run_manifest)
             context_counts = _require_market_context(run_manifest)
             result = process_run(run_dir)

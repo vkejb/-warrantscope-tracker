@@ -1,0 +1,108 @@
+import contextlib
+from datetime import datetime, timedelta
+import gzip
+import io
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from types import SimpleNamespace
+import unittest
+from unittest.mock import Mock, patch
+
+from yuanta_intraday_shadow_v01 import collector_main as collector
+from yuanta_intraday_shadow_v01.collector import WatchItem, sha256_file
+from yuanta_intraday_shadow_v01.quote_health import QuoteHealth, TAIPEI
+
+
+class RecoveryTests(unittest.TestCase):
+    def simulate(self, root, *, close_ok=True, resume=True, seconds=135):
+        at = datetime(2026, 12, 2, 9, 0, tzinfo=TAIPEI)
+        elapsed = 0
+        apis = []
+        stamp = Mock(now=lambda tz: at + timedelta(seconds=elapsed))
+        clock = Mock(monotonic=lambda: elapsed)
+        stock = WatchItem("2330", "測試", 1, 1, "TWSE")
+        cert = root/"fixture.pfx"
+        cert.touch()
+        def credentials():
+            return dict(account="S12341234567", pfx=str(cert), pfx_password="x", trading_password="y")
+
+        def login(types, *, on_response, **kwargs):
+            api = Mock()
+            api.handler = on_response
+            if not close_ok:
+                api.Close.side_effect = RuntimeError("close failed")
+            if apis:
+                self.assertTrue(apis[-1].Close.called and apis[-1].Dispose.called)
+            apis.append(api)
+            return api
+
+        def step(seconds):
+            nonlocal elapsed
+            elapsed += seconds
+            if len(apis) < 2 or not resume or not elapsed.is_integer():
+                return
+            now = stamp.now(TAIPEI)
+            tick = SimpleNamespace(StkCode="2330",Time=SimpleNamespace(bytHour=9,bytMin=now.minute,
+                                   bytSec=now.second,ushtMSec=0),SerialNo=int(elapsed),BuyPrice=10,
+                                   SellPrice=11,DealPrice=10,DealVol=1,InOutFlag=1,Type=0)
+            book = SimpleNamespace(StkCode="2330",IndexFlag="EMPTY",Value=0)
+            apis[0].handler(2,0,"SubscribeStockTick",0,tick)
+            apis[-1].handler(2,0,"SubscribeStockTick",0,tick)
+            apis[-1].handler(2,0,"SubscribeFiveTickA",0,book)
+
+        clock.sleep = step
+        with (patch.object(collector,"time",clock), patch.object(collector,"datetime",stamp),
+              patch.object(collector,"utc_now",side_effect=lambda: stamp.now(TAIPEI).isoformat()),
+              patch.object(collector,"load_stage_a_watchlist",return_value=(
+                  {"signal_date":"20261201","seal_hash":"a"*64},[stock],{})),
+              patch.object(collector,"_connect_and_login",side_effect=login),
+              patch.object(collector,"_vendor_subscription_lists",side_effect=lambda _,items,kind:[kind]),
+              contextlib.redirect_stdout(io.StringIO())):
+            code = collector.run({"Language":SimpleNamespace(UTF8=0)},seconds=seconds,runtime_dir=root,
+                                 credentials=credentials(), recovery_credentials=credentials, compress=True)
+        directory, = (root/"runs").iterdir()
+        manifest = json.loads((directory/"run_manifest.json").read_bytes())
+        health = json.loads((directory/"quote_health.json").read_bytes())
+        self.assertEqual(manifest["status"], "PARTIAL_SESSION")
+        self.assertEqual(manifest["artifacts"]["quote_health.json"], sha256_file(directory/"quote_health.json"))
+        self.assertEqual(manifest["broker_order_calls"],0)
+        for api in apis:
+            api.SubscribeStockTick.assert_called_once_with("S12341234567","tick",0)
+            api.SubscribeFiveTickA.assert_called_once_with("S12341234567","book",0)
+        return code, apis, directory, health
+
+    def test_reconnect_resumes_and_old_callbacks_are_fenced(self):
+        with TemporaryDirectory() as temp:
+            code, apis, d, health = self.simulate(Path(temp))
+            self.assertEqual((code,len(apis)),(0,2))
+            self.assertIsNotNone(health["gaps"][0]["resumed_at"])
+            with gzip.open(d/"ticks.jsonl.gz","rt") as f:
+                ids = [json.loads(line)["serial_no"] for line in f]
+            self.assertGreater(len(ids),10)
+            self.assertEqual(ids,sorted(set(ids)))
+
+    def test_uncertain_close_never_opens_replacement(self):
+        with TemporaryDirectory() as temp:
+            code, apis, _, health = self.simulate(Path(temp),close_ok=False)
+            self.assertEqual((code,len(apis)),(1,1))
+            self.assertIsNone(health["gaps"][0]["resumed_at"])
+
+    def test_no_data_after_resubscribe_exhausts_budget(self):
+        with TemporaryDirectory() as temp:
+            code, apis, _, health = self.simulate(Path(temp),resume=False,seconds=350)
+            self.assertEqual((code,len(apis)),(1,3))
+            self.assertIsNone(health["gaps"][0]["resumed_at"])
+
+    def test_preopen_and_closing_auction_do_not_trigger(self):
+        health = QuoteHealth(Path("."))
+        for hour,minute in [(8,50),(8,59),(13,25),(13,29)]:
+            self.assertIsNone(health.inspect(datetime(2026,12,2,hour,minute,tzinfo=TAIPEI),0))
+        self.assertIsNone(health.started)
+
+    def test_book_updates_do_not_hide_stale_trades(self):
+        health = QuoteHealth(Path("."))
+        t = datetime(2026,12,2,9,0,tzinfo=TAIPEI)
+        health.latest_trade = "09:00:01"
+        self.assertIsNone(health.inspect(t,0))
+        self.assertEqual(health.inspect(t+timedelta(seconds=100),123),"STALE_TRADES")

@@ -8,6 +8,23 @@ from strategy_replay import SessionReader, replay
 
 
 class IncrementalSessionTests(unittest.TestCase):
+    def test_gap_excludes_discontinuous_results(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"20261202T005000Z_test"
+            path.mkdir()
+            (path/"watchlist.json").write_text('{"stocks":[]}')
+            reader = SessionReader(path,"lots")
+            first = "2026-12-02T09:00:00+08:00"
+            gap = "2026-12-02T09:02:00+08:00"
+            late = "2026-12-02T09:10:00+08:00"
+            reader.gaps = [{"start_at":gap}]
+            reader.engine.rows = [dict(signal_at=first,exited=first,net=5),
+                                  dict(signal_at=first,exited=late,net=8),
+                                  dict(signal_at=late,exited=late,net=9)]
+            result = reader.report()
+            self.assertTrue(result["coverage_incomplete"])
+            self.assertEqual([r["net"] for r in result["rows"]], [5,None])
+
     def test_late_benchmark_flush_replays_in_receipt_order(self):
         with TemporaryDirectory() as temp:
             path = Path(temp)/"20261202T005000Z_test"

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from datetime import datetime
 import argparse
 import getpass
 import json
@@ -23,6 +24,9 @@ from .main import DEFAULT_VENDOR_DIR, _dragged_path, _load_api, _normalise_accou
 from expanded_shadow_universe_v01.subscriptions import batches, deduplicate_items
 
 
+from .quote_health import MAX_RECONNECTS, TAIPEI, QuoteHealth
+
+
 LOGIN_CONNECT_WAIT_SECONDS = 5
 LOGIN_RETRY_DELAYS = (5, 10, 20)
 QUOTE_CALLBACK_NAMES = frozenset({
@@ -38,17 +42,6 @@ def _is_quote_callback(name: str) -> bool:
     return str(name) in QUOTE_CALLBACK_NAMES
 
 
-def _close_failed_connection(api) -> None:
-    try:
-        api.Close()
-    except Exception:
-        pass
-    try:
-        api.Dispose()
-    except Exception:
-        pass
-
-
 def _bounded_broker_cleanup(
     api,
     *,
@@ -62,14 +55,15 @@ def _bounded_broker_cleanup(
 ) -> bool:
     """Best-effort vendor cleanup that cannot block archive finalization.
 
-    SPARK unsubscribe/logout calls are outside our control and have been seen
-    to block after the market closes.  Run them on a daemon worker only after
-    all callbacks have been fenced and the append-only archive is finalized.
-    A timeout returns False; it never changes the already truthful manifest.
+    The caller fences the old callbacks before cleanup. A timeout or failed
+    Close/Dispose prevents a replacement connection. At final shutdown the
+    archive is already sealed before entering vendor code.
     """
     finished = threading.Event()
+    closed_cleanly = True
 
     def cleanup() -> None:
+        nonlocal closed_cleanly
         try:
             for stock_list in tick_lists:
                 try:
@@ -90,11 +84,11 @@ def _bounded_broker_cleanup(
                 try:
                     api.Close()
                 except Exception:
-                    pass
+                    closed_cleanly = False
             try:
                 api.Dispose()
             except Exception:
-                pass
+                closed_cleanly = False
         finally:
             finished.set()
 
@@ -104,7 +98,7 @@ def _bounded_broker_cleanup(
         daemon=True,
     )
     worker.start()
-    return finished.wait(max(0.01, float(timeout_seconds)))
+    return finished.wait(max(0.01, float(timeout_seconds))) and closed_cleanly
 
 
 def _connect_and_login(
@@ -123,14 +117,22 @@ def _connect_and_login(
     """Open a fresh API connection for every bounded login attempt."""
     attempts = len(LOGIN_RETRY_DELAYS) + 1
     last_reason = "登入未成功"
+    attempt_lock = threading.RLock()
     for attempt in range(1, attempts + 1):
         api = None
+        token = object()
         login_event.clear()
         login_state.update({"ok": False, "code": ""})
         try:
             api = api_types["Trader"]()
             api.SetLogType(api_types["LogType"].NONE)
-            api.OnResponse += on_response
+
+            def callback(*args, expected=token):
+                with attempt_lock:
+                    if token is expected:
+                        on_response(*args)
+
+            api.OnResponse += callback
             print(f"正在開啟連線……（登入嘗試 {attempt}/{attempts}）")
             api.Open(api_types["Environment"].PROD)
             sleep(LOGIN_CONNECT_WAIT_SECONDS)
@@ -148,7 +150,11 @@ def _connect_and_login(
             last_reason = f"{type(exc).__name__}: {exc}"
 
         if api is not None:
-            _close_failed_connection(api)
+            with attempt_lock:
+                token = None
+            if not _bounded_broker_cleanup(api, account=account, language=None, tick_lists=[],
+                                           book_lists=[], logged_in=False, opened=True):
+                raise RuntimeError("PRIOR_LOGIN_CONNECTION_CLOSE_UNCONFIRMED")
         if attempt < attempts:
             delay = LOGIN_RETRY_DELAYS[attempt - 1]
             print(f"登入未成功：{last_reason}；{delay}秒後重建連線再試。")
@@ -219,6 +225,7 @@ def run(
     compress: bool = False,
     expanded_universe: tuple[dict, list] | None = None,
     realtime_observer=None,
+    recovery_credentials=None,
 ) -> int:
     seal, items, provenance = load_stage_a_watchlist()
     print(f"Stage A seal：{seal['signal_date']}｜{seal['seal_hash'][:12]}｜30檔")
@@ -251,7 +258,7 @@ def run(
 
     expanded_seal, expanded_items = expanded_universe or (None, [])
     artifact = AppendOnlyRun(
-        runtime_dir, seal, items, provenance, compress=compress,
+        runtime_dir, seal, items, provenance, compress=compress, compression_level=1,
         expanded_seal=expanded_seal, expanded_items=expanded_items,
     )
     if realtime_observer is not None:
@@ -281,6 +288,10 @@ def run(
     final_status = "FAILED"
     error_type = ""
     accepting_callbacks = True
+    generation = 0
+    dispatch_lock = threading.RLock()
+    health = QuoteHealth(artifact.run_dir) if recovery_credentials else None
+    reconnects = 0
 
     def on_response(int_mark, _index, response_name, _handle, value):
         if not accepting_callbacks:
@@ -341,6 +352,8 @@ def run(
                     "deal_volume": _safe_text(value.DealVol), "in_out_flag": _safe_text(value.InOutFlag),
                     "tick_type": _safe_text(value.Type),
                 }
+                if health is not None:
+                    health.observe_trade(payload, received_at)
                 if item is not None:
                     callback_phase = "STOCK_TICK_STAGE_A_APPEND"
                     artifact.append("ticks", {
@@ -402,10 +415,18 @@ def run(
                 phase=callback_phase,
             )
 
-    try:
+    def connect(pfx_password, trading_password):
+        nonlocal api, opened, logged_in, stock_lists, book_lists
+        current = generation
+
+        def dispatch(*args):
+            with dispatch_lock:
+                if current == generation and accepting_callbacks:
+                    on_response(*args)
+
         api = _connect_and_login(
             api_types,
-            on_response=on_response,
+            on_response=dispatch,
             pfx=pfx,
             pfx_password=pfx_password,
             account=account,
@@ -415,7 +436,6 @@ def run(
             progress_callback=progress_callback,
         )
         opened = True
-        pfx_password = trading_password = ""
         logged_in = True
 
         stock_lists = _vendor_subscription_lists(api_types, subscribed_items, "tick")
@@ -426,6 +446,44 @@ def run(
         for book_list in book_lists:
             api.SubscribeFiveTickA(account, book_list, api_types["Language"].UTF8)
             subscribed_book_lists.append(book_list)
+
+    def recover(now, reason):
+        nonlocal generation, realtime_observer, reconnects, api, opened, logged_in
+        health.gap(now, reason)
+        artifact.register_artifact(health.path)
+        with dispatch_lock:
+            generation += 1
+        if realtime_observer is not None:
+            realtime_observer.invalidate("COLLECTION_GAP")
+            for observer_path in realtime_observer.close():
+                artifact.register_artifact(observer_path)
+            realtime_observer = None
+        if reconnects >= MAX_RECONNECTS:
+            raise RuntimeError("QUOTE_RECOVERY_EXHAUSTED")
+        old_api, api = api, None
+        cleaned = _bounded_broker_cleanup(
+            old_api, account=account, language=api_types["Language"].UTF8,
+            tick_lists=subscribed_tick_lists, book_lists=subscribed_book_lists,
+            logged_in=logged_in, opened=opened)
+        if not cleaned:
+            raise RuntimeError("PRIOR_QUOTE_CONNECTION_CLOSE_UNCONFIRMED")
+        opened = logged_in = False
+        subscribed_tick_lists.clear()
+        subscribed_book_lists.clear()
+        fresh = recovery_credentials()
+        try:
+            if _normalise_account(fresh["account"]) != account or _dragged_path(fresh["pfx"]) != pfx:
+                raise RuntimeError("QUOTE_RECOVERY_IDENTITY_CHANGED")
+            reconnects += 1
+            print(f"行情缺口 {reason}，第 {reconnects} 次重建原行情訂閱。",flush=True)
+            health.reset()
+            connect(fresh["pfx_password"], fresh["trading_password"])
+        finally:
+            fresh.clear()
+
+    try:
+        connect(pfx_password, trading_password)
+        pfx_password = trading_password = ""
         print(
             f"Top30 + 0050 + 擴大紙上池，共 {len(subscribed_items)} 檔逐筆與五檔訂閱已送出，"
             f"逐筆 {len(stock_lists)} 批、五檔 {len(book_lists)} 批；"
@@ -444,12 +502,24 @@ def run(
             })
         deadline = time.monotonic() + seconds
         next_report = time.monotonic() + 30
+        next_check = time.monotonic()
+        flushed = {}
         while time.monotonic() < deadline:
             if stop_event is not None and stop_event.is_set():
                 final_status = "STOPPED_BY_USER"
                 print("收到停止要求，正在安全解除訂閱並封存本次資料。")
                 return 130
             time.sleep(min(0.25, max(0.0, deadline - time.monotonic())))
+            if time.monotonic() >= next_check:
+                next_check = time.monotonic() + 2
+                if compress:
+                    artifact.flush_pending_quotes(flushed)
+                if health is not None:
+                    now = datetime.now(TAIPEI)
+                    books = sum(artifact.counts[k] for k in ("books", "expanded_books","market_context_books"))
+                    reason = health.inspect(now, books)
+                    if reason:
+                        recover(now, reason)
             if time.monotonic() >= next_report:
                 print(
                     f"目前事件：Top30逐筆 {artifact.counts['ticks']}｜Top30五檔 {artifact.counts['books']}｜"
@@ -461,13 +531,15 @@ def run(
                 if progress_callback:
                     progress_callback({"type": "PROGRESS", **artifact.counts, "remaining_seconds": max(0, int(deadline - time.monotonic()))})
                 next_report += 30
-        final_status = "COMPLETE"
+        final_status = "PARTIAL_SESSION" if health and health.gaps else "COMPLETE"
         return 0
     except KeyboardInterrupt:
         final_status = "INTERRUPTED"
         print("使用者停止，正在安全解除訂閱並封存本次資料。")
         return 130
     except Exception as exc:
+        if health and health.gaps:
+            final_status = "PARTIAL_SESSION"
         error_type = type(exc).__name__
         print(f"收集失敗：{error_type}: {exc}")
         return 1
@@ -476,7 +548,8 @@ def run(
         # so any callback already writing completes before file handles close.
         # The manifest must be durable before calling vendor cleanup methods:
         # those methods may block indefinitely after the close.
-        accepting_callbacks = False
+        with dispatch_lock:
+            accepting_callbacks = False
         pfx_password = trading_password = ""
         try:
             if realtime_observer is not None:

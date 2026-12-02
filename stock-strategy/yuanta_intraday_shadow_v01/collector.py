@@ -156,6 +156,7 @@ class AppendOnlyRun:
         provenance: dict,
         *,
         compress: bool = False,
+        compression_level: int = 9,
         mode: str = "SHADOW_ONLY_READ_ONLY_QUOTES",
         expanded_seal: dict | None = None,
         expanded_items: list | None = None,
@@ -207,20 +208,20 @@ class AppendOnlyRun:
             market_tick_raw = self.market_tick_path.open("xb")
             market_book_raw = self.market_book_path.open("xb")
             self._raw_files = [tick_raw, book_raw, market_tick_raw, market_book_raw]
-            self._tick = io.TextIOWrapper(gzip.GzipFile(fileobj=tick_raw, mode="wb", mtime=0), encoding="utf-8", write_through=True)
-            self._book = io.TextIOWrapper(gzip.GzipFile(fileobj=book_raw, mode="wb", mtime=0), encoding="utf-8", write_through=True)
-            self._market_tick = io.TextIOWrapper(gzip.GzipFile(fileobj=market_tick_raw, mode="wb", mtime=0), encoding="utf-8", write_through=True)
-            self._market_book = io.TextIOWrapper(gzip.GzipFile(fileobj=market_book_raw, mode="wb", mtime=0), encoding="utf-8", write_through=True)
+            self._tick = io.TextIOWrapper(gzip.GzipFile(fileobj=tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
+            self._book = io.TextIOWrapper(gzip.GzipFile(fileobj=book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
+            self._market_tick = io.TextIOWrapper(gzip.GzipFile(fileobj=market_tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
+            self._market_book = io.TextIOWrapper(gzip.GzipFile(fileobj=market_book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
             if self.expanded_enabled:
                 expanded_tick_raw = self.expanded_tick_path.open("xb")
                 expanded_book_raw = self.expanded_book_path.open("xb")
                 self._raw_files.extend([expanded_tick_raw, expanded_book_raw])
                 self._expanded_tick = io.TextIOWrapper(
-                    gzip.GzipFile(fileobj=expanded_tick_raw, mode="wb", mtime=0),
+                    gzip.GzipFile(fileobj=expanded_tick_raw, mode="wb", mtime=0, compresslevel=compression_level),
                     encoding="utf-8", write_through=True,
                 )
                 self._expanded_book = io.TextIOWrapper(
-                    gzip.GzipFile(fileobj=expanded_book_raw, mode="wb", mtime=0),
+                    gzip.GzipFile(fileobj=expanded_book_raw, mode="wb", mtime=0, compresslevel=compression_level),
                     encoding="utf-8", write_through=True,
                 )
         else:
@@ -231,6 +232,16 @@ class AppendOnlyRun:
             if self.expanded_enabled:
                 self._expanded_tick = self.expanded_tick_path.open("x", encoding="utf-8", buffering=1)
                 self._expanded_book = self.expanded_book_path.open("x", encoding="utf-8", buffering=1)
+        self._quote_handles = {
+            "ticks": self._tick,
+            "books": self._book,
+            "market_context_ticks": self._market_tick,
+            "market_context_books": self._market_book,
+            **({
+                "expanded_ticks": self._expanded_tick,
+                "expanded_books": self._expanded_book,
+            } if self.expanded_enabled else {}),
+        }
         self._callback_errors = self.callback_error_path.open(
             "x", encoding="utf-8", buffering=1,
         )
@@ -277,6 +288,7 @@ class AppendOnlyRun:
             "mode": self.mode, "compression": "gzip" if compress else "none",
             "stage_a_quotes_enabled": bool(stage_a_quotes_enabled),
             "compressed_flush_interval_events": 100 if compress else 1,
+            "compression_level": compression_level if compress else None,
         }
         if self.expanded_enabled:
             self.snapshot["expanded_shadow_universe"] = {
@@ -313,17 +325,7 @@ class AppendOnlyRun:
             raise ValueError(kind)
         payload = canonical_bytes(event).decode("utf-8") + "\n"
         with self._lock:
-            handles = {
-                "ticks": self._tick,
-                "books": self._book,
-                "market_context_ticks": self._market_tick,
-                "market_context_books": self._market_book,
-                **({
-                    "expanded_ticks": self._expanded_tick,
-                    "expanded_books": self._expanded_book,
-                } if self.expanded_enabled else {}),
-            }
-            handle = handles[kind]
+            handle = self._quote_handles[kind]
             handle.write(payload)
             self.counts[kind] += 1
             required = {
@@ -342,6 +344,17 @@ class AppendOnlyRun:
                     self.market_context_counts[symbol][counter] += 1
             if not self.compressed or self.counts[kind] % 100 == 0:
                 handle.flush()
+
+    def flush_pending_quotes(self, previous: dict) -> None:
+        """Expose quiet streams even when they have fewer than 100 new rows."""
+        with self._lock:
+            for kind, handle in self._quote_handles.items():
+                count = self.counts[kind]
+                if count == previous.get(kind, 0):
+                    continue
+                if count % 100:
+                    handle.flush()
+                previous[kind] = count
 
     def append_decision_evidence(self, event: dict) -> None:
         with self._lock:

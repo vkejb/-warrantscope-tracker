@@ -203,6 +203,7 @@ class SessionReader:
         self.next_checkpoint = None
         self.closed = False
         self.manifest_hash = None
+        self.gaps = []
 
     def _events(self, index):
         stream, kind = self.sources[index]
@@ -239,10 +240,14 @@ class SessionReader:
         self.last = key
 
     def _seal(self, m):
-        if (m.get("status")!="COMPLETE" or any(m.get(k)!=0 for k in ("actual_orders","actual_fills","broker_order_calls"))
+        if (m.get("status") not in {"COMPLETE","PARTIAL_SESSION"} or any(m.get(k)!=0 for k in ("actual_orders","actual_fills","broker_order_calls"))
                 or sha256(canonical_bytes({k:v for k,v in m.items() if k!="manifest_hash"})).hexdigest()!=m["manifest_hash"]
                 or sha256((self.path/"watchlist.json").read_bytes()).hexdigest()!=m["artifacts"]["watchlist.json"]):
             raise ValueError(f"Invalid manifest or watchlist in {self.path}")
+        health_path = self.path/"quote_health.json"
+        if health_path.exists() or m["status"] == "PARTIAL_SESSION":
+            if sha256(health_path.read_bytes()).hexdigest() != m["artifacts"].get(health_path.name):
+                raise ValueError(f"Unverified collector health: {health_path}")
         for stream,_ in self.sources:
             if not stream.decoder.eof or stream.partial or stream.digest.hexdigest()!=m["artifacts"].get(stream.path.name):
                 raise ValueError(f"Unverified archive: {stream.path}")
@@ -259,6 +264,9 @@ class SessionReader:
     def refresh(self):
         manifest = self.path/"run_manifest.json"
         m = json.loads(manifest.read_bytes()) if manifest.exists() else {}
+        health = self.path/"quote_health.json"
+        if health.exists():
+            self.gaps = json.loads(health.read_bytes())["gaps"]
         batch = merge(*(self._events(i) for i in range(len(self.sources))),key=itemgetter(0))
         first = next(batch,None)
         if first is not None:
@@ -283,7 +291,17 @@ class SessionReader:
         diagnostics = dict(engine.counts)
         if self.regressions:
             diagnostics["receipt_regression"] = self.regressions
-        return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,rows=engine.rows,
+        rows = engine.rows
+        if self.gaps:
+            boundary = self.gaps[0]["start_at"]
+            # Cumulative VWAP and any open trade path are incomplete after a gap.
+            rows = [r if r["exited"] and r["exited"] <= boundary else
+                    {**r, "exit":None, "exited":None, "net":None, "status":"行情缺口／無法評分"}
+                    for r in rows if r["signal_at"] <= boundary]
+        last = datetime.fromisoformat(self.last[0].replace("Z","+00:00")).astimezone(TAIPEI) if self.last else None
+        incomplete = bool(self.gaps) or (self.closed and (not last or last.time() < clock(13,20)))
+        return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,rows=rows,
+                    coverage_incomplete=incomplete,collection_gaps=self.gaps,
                     observed=len(engine.observed-{"0050"}),scope=len(self.names)-1,
                     benchmark="0050" in engine.observed,diagnostics=diagnostics,
                     latest_receipt=self.last[0] if self.last else None,

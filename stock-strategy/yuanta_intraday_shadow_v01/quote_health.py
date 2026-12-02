@@ -1,0 +1,82 @@
+"""Freshness checks for the automatic, read-only collector."""
+from datetime import datetime, time, timedelta
+import json
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+TAIPEI = ZoneInfo("Asia/Taipei")
+STALL_SECONDS = 90
+MAX_RECONNECTS = 2
+
+
+class QuoteHealth:
+    def __init__(self, run_dir: Path):
+        self.path = run_dir / "quote_health.json"
+        self.gaps = []
+        self.reset()
+
+    def reset(self):
+        self.previous_books = None
+        self.last_book = None
+        self.latest_trade = None
+        self.started = None
+        self.gap_start = None
+
+    def observe_trade(self, payload, received_at):
+        clock = payload["quote_time"]
+        if not "09:00" <= clock < "13:31" or payload["serial_no"] < 0:
+            return
+        if self.latest_trade and clock <= self.latest_trade:
+            return
+        try:
+            if not float(payload["deal_volume"]) > 0:
+                return
+            received = datetime.fromisoformat(received_at.replace("Z", "+00:00")).astimezone(TAIPEI)
+            trade = datetime.combine(received.date(), time.fromisoformat(clock), TAIPEI)
+            if trade <= received + timedelta(seconds=1):
+                self.latest_trade = clock
+        except (TypeError, ValueError):
+            return
+
+    def inspect(self, now, book_count):
+        if not time(9) <= now.time() < time(13,25):
+            return None
+        if self.started is None:
+            self.started = now
+            self.previous_books = book_count
+        if book_count != self.previous_books:
+            self.last_book = now
+            self.previous_books = book_count
+        trade = None
+        if self.latest_trade:
+            try:
+                trade = datetime.combine(now.date(), time.fromisoformat(self.latest_trade), TAIPEI)
+                if trade > now + timedelta(seconds=1):
+                    trade = None
+            except ValueError:
+                pass
+        book_age = (now - (self.last_book or self.started)).total_seconds()
+        trade_age = (now - (trade or self.started)).total_seconds()
+        if (now-self.started).total_seconds() >= STALL_SECONDS and max(book_age,trade_age) >= STALL_SECONDS:
+            if trade_age >= book_age:
+                self.gap_start = max(self.started, trade or self.started)
+                return "STALE_TRADES"
+            self.gap_start = self.last_book or self.started
+            return "STALE_BOOKS"
+        if (self.gaps and self.gaps[-1]["resumed_at"] is None and self.last_book
+                and trade and trade >= self.started and max(book_age,trade_age) <= 10):
+            self.gaps[-1]["resumed_at"] = now.isoformat()
+            self.write()
+        return None
+
+    def gap(self, now, reason):
+        if not self.gaps or self.gaps[-1]["resumed_at"] is not None:
+            self.gaps.append(dict(start_at=self.gap_start.isoformat(), detected_at=now.isoformat(), reason=reason,
+                                  last_exchange_time=self.latest_trade, resumed_at=None))
+        self.gaps[-1]["last_attempt_at"] = now.isoformat()
+        self.write()
+
+    def write(self):
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps({"status":"PARTIAL_SESSION","gaps":self.gaps},sort_keys=True))
+        tmp.replace(self.path)

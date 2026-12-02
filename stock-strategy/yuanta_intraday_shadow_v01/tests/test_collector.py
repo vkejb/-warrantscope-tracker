@@ -343,6 +343,20 @@ class CollectorContractTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "run-local"):
                 run.register_artifact(Path(temp) / "outside.json")
 
+    def test_quiet_benchmark_flush_is_readable_before_close(self):
+        import zlib
+        seal, stocks = self._fixture()
+        with tempfile.TemporaryDirectory() as temp:
+            run = AppendOnlyRun(Path(temp),seal,stocks,{},compress=True,compression_level=1)
+            event = {"stock_id":"0050","price":"100"}
+            run.append("market_context_ticks",event)
+            previous = {}
+            run.flush_pending_quotes(previous)
+            decoder = zlib.decompressobj(31)
+            self.assertEqual(json.loads(decoder.decompress(run.market_tick_path.read_bytes())),event)
+            self.assertFalse(decoder.eof)
+            run.finalize(status="COMPLETE",started_at="a",ended_at="b")
+
     def test_snapshot_contains_no_credentials(self):
         seal, stocks = self._fixture()
         with tempfile.TemporaryDirectory() as temp:
