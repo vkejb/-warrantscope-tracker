@@ -179,14 +179,18 @@ def _book_payload(value) -> dict:
     flag = _safe_text(value.IndexFlag)
     payload = {"index_flag": flag}
     for suffix in ("20", "21", "42", "43"):
+        if suffix not in flag:
+            continue
         nested = getattr(value, f"IndexFlag_{suffix}", None)
-        if nested is not None and suffix in flag:
+        if nested is not None:
             payload["prices"] = [_safe_text(getattr(nested, f"Price{i}")) for i in range(1, 6)]
             payload["volumes"] = [_safe_text(getattr(nested, f"Vol{i}")) for i in range(1, 6)]
             return payload
     for suffix in ("50", "51"):
+        if suffix not in flag:
+            continue
         nested = getattr(value, f"IndexFlag_{suffix}", None)
-        if nested is not None and suffix in flag:
+        if nested is not None:
             payload["buy_prices"] = [_safe_text(getattr(nested, f"BuyPrice{i}")) for i in range(1, 6)]
             payload["buy_volumes"] = [_safe_text(getattr(nested, f"BuyVol{i}")) for i in range(1, 6)]
             payload["sell_prices"] = [_safe_text(getattr(nested, f"SellPrice{i}")) for i in range(1, 6)]
@@ -528,6 +532,11 @@ def run(
                     f"擴大池逐筆 {artifact.counts['expanded_ticks']}｜"
                     f"擴大池五檔 {artifact.counts['expanded_books']}"
                 )
+                if health is not None:
+                    with dispatch_lock:
+                        lagged = health.delayed_trades
+                        maximum = health.max_delay_seconds
+                    print(f"有效逐筆累計延遲超過5秒 {lagged} 筆，最大延遲 {maximum:.2f} 秒", flush=True)
                 if progress_callback:
                     progress_callback({"type": "PROGRESS", **artifact.counts, "remaining_seconds": max(0, int(deadline - time.monotonic()))})
                 next_report += 30
@@ -560,6 +569,10 @@ def run(
                     # The optional research observer is isolated from the raw
                     # quote archive and must never make collection untruthful.
                     pass
+            if health is not None:
+                latency_path = artifact.run_dir / "trade_latency.json"
+                latency_path.write_text(json.dumps(health.latency_summary(), sort_keys=True))
+                artifact.register_artifact(latency_path)
             manifest = artifact.finalize(status=final_status, started_at=started_at, ended_at=utc_now(), error_type=error_type)
             print(json.dumps(manifest, ensure_ascii=False, indent=2))
             if progress_callback:

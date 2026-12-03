@@ -13,6 +13,10 @@ class QuoteHealth:
     def __init__(self, run_dir: Path):
         self.path = run_dir / "quote_health.json"
         self.gaps = []
+        self.valid_trades = 0
+        self.delayed_trades = 0
+        self.max_delay_seconds = 0.0
+        self.delayed_by_minute = {}
         self.reset()
 
     def reset(self):
@@ -26,17 +30,28 @@ class QuoteHealth:
         clock = payload["quote_time"]
         if not "09:00" <= clock < "13:31" or payload["serial_no"] < 0:
             return
-        if self.latest_trade and clock <= self.latest_trade:
-            return
         try:
             if not float(payload["deal_volume"]) > 0:
                 return
             received = datetime.fromisoformat(received_at.replace("Z", "+00:00")).astimezone(TAIPEI)
             trade = datetime.combine(received.date(), time.fromisoformat(clock), TAIPEI)
-            if trade <= received + timedelta(seconds=1):
+            if trade > received + timedelta(seconds=1) or not float(payload["deal_price"]) > 0:
+                return
+            delay = (received - trade).total_seconds()
+            self.valid_trades += 1
+            self.max_delay_seconds = max(self.max_delay_seconds, delay)
+            if delay > 5:
+                self.delayed_trades += 1
+                minute = received.strftime("%H:%M")
+                self.delayed_by_minute[minute] = self.delayed_by_minute.get(minute, 0) + 1
+            if not self.latest_trade or clock > self.latest_trade:
                 self.latest_trade = clock
         except (TypeError, ValueError):
             return
+
+    def latency_summary(self):
+        return dict(valid_trade_callbacks=self.valid_trades, over_5_seconds=self.delayed_trades,
+                    maximum_seconds=self.max_delay_seconds, delayed_by_receipt_minute=self.delayed_by_minute)
 
     def inspect(self, now, book_count):
         if not time(9) <= now.time() < time(13,25):

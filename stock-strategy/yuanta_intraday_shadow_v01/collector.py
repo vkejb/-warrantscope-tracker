@@ -30,8 +30,12 @@ MARKET_CONTEXT_ITEMS = (
 )
 
 
+def _canonical_text(value: object) -> str:
+    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False)
+
+
 def canonical_bytes(value: object) -> bytes:
-    return json.dumps(value, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False).encode("utf-8")
+    return _canonical_text(value).encode("utf-8")
 
 
 def sha256_file(path: Path) -> str:
@@ -208,21 +212,21 @@ class AppendOnlyRun:
             market_tick_raw = self.market_tick_path.open("xb")
             market_book_raw = self.market_book_path.open("xb")
             self._raw_files = [tick_raw, book_raw, market_tick_raw, market_book_raw]
-            self._tick = io.TextIOWrapper(gzip.GzipFile(fileobj=tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
-            self._book = io.TextIOWrapper(gzip.GzipFile(fileobj=book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
-            self._market_tick = io.TextIOWrapper(gzip.GzipFile(fileobj=market_tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
-            self._market_book = io.TextIOWrapper(gzip.GzipFile(fileobj=market_book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8", write_through=True)
+            self._tick = io.TextIOWrapper(gzip.GzipFile(fileobj=tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8")
+            self._book = io.TextIOWrapper(gzip.GzipFile(fileobj=book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8")
+            self._market_tick = io.TextIOWrapper(gzip.GzipFile(fileobj=market_tick_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8")
+            self._market_book = io.TextIOWrapper(gzip.GzipFile(fileobj=market_book_raw, mode="wb", mtime=0, compresslevel=compression_level), encoding="utf-8")
             if self.expanded_enabled:
                 expanded_tick_raw = self.expanded_tick_path.open("xb")
                 expanded_book_raw = self.expanded_book_path.open("xb")
                 self._raw_files.extend([expanded_tick_raw, expanded_book_raw])
                 self._expanded_tick = io.TextIOWrapper(
                     gzip.GzipFile(fileobj=expanded_tick_raw, mode="wb", mtime=0, compresslevel=compression_level),
-                    encoding="utf-8", write_through=True,
+                    encoding="utf-8",
                 )
                 self._expanded_book = io.TextIOWrapper(
                     gzip.GzipFile(fileobj=expanded_book_raw, mode="wb", mtime=0, compresslevel=compression_level),
-                    encoding="utf-8", write_through=True,
+                    encoding="utf-8",
                 )
         else:
             self._tick = self.tick_path.open("x", encoding="utf-8", buffering=1)
@@ -323,7 +327,7 @@ class AppendOnlyRun:
             "expanded_ticks", "expanded_books",
         }:
             raise ValueError(kind)
-        payload = canonical_bytes(event).decode("utf-8") + "\n"
+        payload = _canonical_text(event) + "\n"
         with self._lock:
             handle = self._quote_handles[kind]
             handle.write(payload)

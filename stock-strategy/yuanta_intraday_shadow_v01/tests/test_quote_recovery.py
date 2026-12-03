@@ -94,6 +94,29 @@ class RecoveryTests(unittest.TestCase):
             self.assertEqual((code,len(apis)),(1,3))
             self.assertIsNone(health["gaps"][0]["resumed_at"])
 
+    def test_latency_counts_out_of_order_ticks_and_survives_reconnect(self):
+        health = QuoteHealth(Path("."))
+        receipt = "2026-12-03T01:25:00+00:00"
+        tick = dict(serial_no=1, deal_volume="1", deal_price="30")
+        for clock in ["09:24:59", "09:24:40", "09:24:55"]:
+            health.observe_trade(dict(tick, quote_time=clock), receipt)
+        self.assertEqual(health.latest_trade, "09:24:59")
+        health.reset()
+        health.observe_trade(dict(tick, quote_time="09:24:50", deal_volume="0"), receipt)
+        self.assertEqual(health.latency_summary(), dict(valid_trade_callbacks=3, over_5_seconds=1,
+                         maximum_seconds=20.0, delayed_by_receipt_minute={"09:25": 1}))
+
+    def test_book_reads_only_the_matching_vendor_union(self):
+        class Book:
+            IndexFlag = "IndexFlag50"
+            IndexFlag_50 = SimpleNamespace(**{f"{key}{level}": level for level in range(1, 6)
+                                             for key in ("BuyPrice", "SellPrice", "BuyVol", "SellVol")})
+            def __getattr__(self, key):
+                raise AssertionError(key)
+        result = collector._book_payload(Book())
+        self.assertEqual(result["sell_volumes"], ["1", "2", "3", "4", "5"])
+        self.assertEqual(set(result), {"index_flag", "buy_prices", "sell_prices", "buy_volumes", "sell_volumes"})
+
     def test_preopen_and_closing_auction_do_not_trigger(self):
         health = QuoteHealth(Path("."))
         for hour,minute in [(8,50),(8,59),(13,25),(13,29)]:
