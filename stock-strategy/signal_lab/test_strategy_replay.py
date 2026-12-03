@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from datetime import datetime, timedelta
 
 from strategy_replay import Replay, TAIPEI
@@ -17,6 +18,22 @@ class ReplayTests(unittest.TestCase):
         self.r.event(self.at+timedelta(seconds=sec),"books",dict(
             stock_id="X",buy_prices=[bid],buy_volumes=[qty],
             sell_prices=[ask],sell_volumes=[qty]))
+
+    def test_long_requires_a_new_base_episode_to_retry_and_reserves_once(self):
+        c = dict(stock_id="X", side="LONG", gate_reason="MARKET_GATE_PASSED",
+                 relative_strength_5m=0.02)
+        decisions = [[c], [c], [], [c], [], [c]]
+        with patch.object(self.r.engine, "choose_entry"), patch("strategy_replay.evaluate_volume_gate",
+                side_effect=[{"passed": False}, {"passed": True}]) as gate:
+            for i, candidates in enumerate(decisions):
+                self.r.engine.last_entry_diagnostics = {"candidates": candidates}
+                self.r.decision(self.at + timedelta(seconds=i * 30))
+        self.assertEqual(gate.call_count, 2)
+        self.assertEqual(self.r.counts["first_volume_rejected"], 1)
+        self.assertEqual(self.r.counts["retry_long_candidates"], 1)
+        due, candidate = self.r.ready_checks[0]
+        self.assertTrue(candidate["retry"])
+        self.assertEqual(due, self.at + timedelta(seconds=270))
 
     def test_independent_lots_next_book_and_no_five_minute_exit(self):
         self.signal("LONG", 251)

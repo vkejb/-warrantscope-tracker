@@ -9,10 +9,10 @@
 <label>交易日 <select id="day"></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
 <p id="coverage"></p><div class="cards" id="cards"></div>
 <h2>訊號表現</h2><section id="summary"></section>
-<h2>按出場原因看盈虧</h2><section id="exits"></section>
+<details><summary>多單進場篩選明細</summary><section id="longStages"></section><section id="longCohorts"></section></details><h2>按出場原因看盈虧</h2><section id="exits"></section>
 <h2>贏單與輸單的訊號特徵</h2><section id="features"></section>
 <details><summary>研究條件對照 · 訊號價差 ≤ 15 bp</summary><section id="spreadcheck"></section><small>依所選日期分組。此欄僅比較篩選前後，所有模擬單仍使用原策略出場。</small></details><h2>模擬單明細</h2><label>出場原因 <select id="reason"></select></label><nav><button id="prev">上一頁</button><span id="page"></span><button id="next">下一頁</button></nav><section id="ledger"></section>
-<details><summary>策略、撮合及行情範圍</summary><p>多單採 Expanded V2。原方向、突破、0050 相對強度、防追價與買盤集中度通過後，檢查近期量能加速與相對強度至少 1%，再等 180 秒確認扣成本後仍有續強。沿用 V2 的 190 元入場參考價上限及每日個股首輪判斷。空單採現有方向引擎的 SHORT 規則，每一個通過的 30 秒決策獨立評分，當日可放空資格未核實。</p>
+<details><summary>策略、撮合及行情範圍</summary><p>多單採 Expanded V2。09:05 至 13:10 每 30 秒檢查一次。最近 60 秒至少 10 筆成交，成交量買賣差比至少 35%、大單買賣差比至少 25%、五檔買賣量差比至少 10%，價差最多 40 bp。股價須高於當日 VWAP 並突破前 180 至 30 秒的高點；距開盤最多 2%、距 VWAP 最多 1.25%，近 30 秒最大單筆主動買量占比最多 25%。0050 偏多時須確認一輪，中性或偏空時須連續兩輪。近兩段 30 秒各至少 5 筆，最近一段成交量至少等於前一段、買賣差比至少 35%，個股五分鐘漲幅須領先 0050 至少 1 個百分點。再等 180 秒，按當時保守賣價試算，一張扣成本後仍有正收益才發訊號。入場參考價上限 190 元。首輪量能或相對強度未過，須等基礎條件中斷、再度完整成立才重評；每檔每天最多一次進入 180 秒確認。空單採現有方向引擎的 SHORT 規則，每一個通過的 30 秒決策獨立評分，當日可放空資格未核實。</p>
 <p>監看範圍為當日 Stage A 與擴充名單聯集；0050 提供市場基準。研究解除共用資金、持倉與每日帳戶名額，每筆一張。進場需於訊號後 5 秒內出現符合限價的足量對手方最佳檔。每筆持倉沿逐筆行情及 30 秒決策呼叫原策略出場函式，淨損達 3,500 元、MFE 分段鎖利、連續反向確認或 13:20 強制出場皆可觸發。觸發後等待符合限價的下一筆足量五檔，13:23 起以可用市價代理強平，13:29:50 截止。觸發價與模擬成交價可能不同，損失可能超過 3,500 元。</p><p id="depth"></p><p>無法確認進出場的紀錄保留於明細，勝率分母只計已平倉。盤中資料為暫定；封存後核對原始行情雜湊。本頁使用歷史行情與獨立模擬撮合。</p></details></main>
 <script id="data" type="application/json">/*REPORT*/</script><script>
 let report=JSON.parse(document.getElementById('data').textContent),el=id=>document.getElementById(id);
@@ -45,6 +45,15 @@ function render(){
  el('coverage').textContent=days.filter(d=>!day||day===d.date).map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.coverage_incomplete?'行情缺口／資料不完整':d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ')||'這個交易日尚無行情資料。';
  el('cards').replaceChildren();for(const [label,value] of [['訊號',a.length],['已平倉',done.length],['淨勝率',stats(done)[2]],['未取得完整結果',a.length-done.length]]){const box=document.createElement('article'),num=document.createElement('strong');num.textContent=value;box.append(label,num);el('cards').append(box)}
  table('summary',['方向','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],sides.map(s=>[direction(s),a.filter(r=>r.side===s).length,...stats(done.filter(r=>r.side===s))]));
+ table('longStages',['日期','首輪候選','量能未過','相對強度未過','重新評估','進入180秒確認','續強淨值未過','缺報價','超過價限','超時','多訊號'],days.filter(d=>!day||day===d.date).map(d=>{
+   const g=d.diagnostics, n=k=>g[k]||0;
+   return [d.date,n('first_long_candidates'),n('first_volume_rejected')+n('retry_volume_rejected'),n('first_strength_rejected')+n('retry_strength_rejected'),n('retry_long_candidates'),n('long_pending'),n('continuation_net_rejected'),n('continuation_missing'),n('continuation_price_rejected'),n('continuation_late'),d.rows.filter(r=>r.side==='LONG').length];
+ }));
+ const longs=days.filter(d=>!day||day===d.date).flatMap(d=>d.rows.filter(r=>r.side==='LONG'));
+ table('longCohorts',['多單來源','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],[false,true].map(retry=>{
+   const cohort=longs.filter(r=>Boolean(r.long_retry)===retry);
+   return [retry?'條件中斷後重評':'首輪通過',cohort.length,...stats(cohort.filter(r=>r.net!=null))];
+ }));
  const spreadRows=[];
  for(const s of sides){const before=done.filter(r=>r.side===s),kept=before.filter(r=>r.spread<=15);
   spreadRows.push([direction(s),before.length,stats(before)[2],kept.length,stats(kept)[2],stats(kept)[3]])}
@@ -55,7 +64,7 @@ function render(){
  const list=a.filter(r=>!cause||(cause==='open'?!r.reason:r.reason===cause));
  p=Math.min(p,Math.max(0,Math.ceil(list.length/50)-1));
  el('page').textContent=(p+1)+' / '+Math.max(1,Math.ceil(list.length/50));el('prev').disabled=p===0;el('next').disabled=(p+1)*50>=list.length;
- table('ledger',['日期／訊號時間','股票','方向','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
+ table('ledger',['日期／訊號時間','股票','方向','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side)+(r.long_retry?' · 重評':''),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
 }
 for(const id of ['day','side','reason'])el(id).onchange=()=>{p=0;render()};el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render();
 

@@ -17,12 +17,16 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from signal_lab.lab import Stream
 from dynamic_market_scanner_shadow_v01.realtime_expanded_shadow import (
-    POLICY, POLICY_HASH, PASS_REASONS, VOLUME_CONFIG, evaluate_volume_gate,
+    POLICY, PASS_REASONS, VOLUME_CONFIG, evaluate_volume_gate,
 )
 from yuanta_intraday_shadow_v01.collector import canonical_bytes
 from yuanta_intraday_shadow_v01.direction_follow_backtest import SPEC, _exit_quote, _projected_net_pnl
 from yuanta_intraday_shadow_v01.exploratory_backtest import _tick_size
 from yuanta_live_runtime_v01.strategy import LiveDirectionEngine, ManagedPosition, TAIPEI
+
+
+LAB_POLICY = {**POLICY, "research_long_retry": "NEW_BASE_EPISODE_AFTER_VOLUME_OR_RS_REJECTION"}
+LAB_POLICY_HASH = sha256(canonical_bytes(LAB_POLICY)).hexdigest()
 
 
 class Replay:
@@ -33,7 +37,9 @@ class Replay:
                                           benchmark_symbol="0050", capital_twd=100_000_000)
         self.min_size = min_size
         self.ready_checks = []
-        self.seen_long = set()
+        self.previous_long_passes = set()
+        self.attempted_long = set()
+        self.reserved_long = set()
         self.active = defaultdict(list)
         self.rows = []
         self.counts = Counter()
@@ -45,6 +51,8 @@ class Replay:
                    spread=c["spread_bps"], volume_delta=c["volume_delta"],
                    status="待進場", entered=None, entry=None, exited=None, exit=None,
                    reason=None, net=None, triggered=None)
+        if c.get("retry"):
+            row["long_retry"] = True
         self.rows.append(row)
         self.active[c["stock_id"]].append((row, None))
 
@@ -52,6 +60,7 @@ class Replay:
         for sym in list(self.active):
             self.evaluate(sym, at, checkpoint=True)
         self.engine.choose_entry(at, allow_short=True)
+        current_long_passes = set()
         for c in self.engine.last_entry_diagnostics.get("candidates", []):
             if c["gate_reason"] not in PASS_REASONS:
                 continue
@@ -59,15 +68,26 @@ class Replay:
             if c["side"] == "SHORT":
                 self.signal(c, at, c["entry_price"])
                 continue
-            if sym in self.seen_long:
+            current_long_passes.add(sym)
+            if sym in self.previous_long_passes or sym in self.reserved_long:
                 continue
-            self.seen_long.add(sym)
+            retry = sym in self.attempted_long
+            prefix = "retry_" if retry else "first_"
+            self.attempted_long.add(sym)
+            self.counts[prefix + "long_candidates"] += 1
             ticks = self.engine._states[sym].ticks
             received = [dict(row, time=row["received_at"]) for row in ticks]
             gate = evaluate_volume_gate({"ticks": received}, at, POLICY["candidate_gate"], VOLUME_CONFIG)
-            if gate["passed"] and c["relative_strength_5m"] >= POLICY["challenger_relative_strength_5m_minimum"]:
+            if not gate["passed"]:
+                self.counts[prefix + "volume_rejected"] += 1
+            elif c["relative_strength_5m"] < POLICY["challenger_relative_strength_5m_minimum"]:
+                self.counts[prefix + "strength_rejected"] += 1
+            else:
+                self.reserved_long.add(sym)
+                c = dict(c, retry=retry)
                 self.ready_checks.append((at+timedelta(seconds=POLICY["challenger_continuation_seconds"]), c))
                 self.counts["long_pending"] += 1
+        self.previous_long_passes = current_long_passes
         for due, c in self.ready_checks[:]:
             if due > at:
                 continue
@@ -80,9 +100,13 @@ class Replay:
                 self.counts["continuation_missing"] += 1
                 continue
             price = round(book["best_ask"] + _tick_size(book["best_ask"]), 2)
-            if (_projected_net_pnl("LONG", c["entry_price"], _exit_quote("LONG", tick), 1000)[3] > 0
-                    and price <= POLICY["manual_review_price_cap_twd"]
-                    and at.time() <= clock.fromisoformat(SPEC["last_entry_time"])):
+            if _projected_net_pnl("LONG", c["entry_price"], _exit_quote("LONG", tick), 1000)[3] <= 0:
+                self.counts["continuation_net_rejected"] += 1
+            elif price > POLICY["manual_review_price_cap_twd"]:
+                self.counts["continuation_price_rejected"] += 1
+            elif at.time() > clock.fromisoformat(SPEC["last_entry_time"]):
+                self.counts["continuation_late"] += 1
+            else:
                 self.signal(c, at, price)
 
     def evaluate(self, sym, at, checkpoint=False):
@@ -305,7 +329,7 @@ class SessionReader:
                     observed=len(engine.observed-{"0050"}),scope=len(self.names)-1,
                     benchmark="0050" in engine.observed,diagnostics=diagnostics,
                     latest_receipt=self.last[0] if self.last else None,
-                    manifest=self.manifest_hash,policy=POLICY_HASH)
+                    manifest=self.manifest_hash,policy=LAB_POLICY_HASH)
 
 
 def replay(path, depth_unit):
