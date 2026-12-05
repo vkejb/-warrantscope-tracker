@@ -19,6 +19,16 @@ class ReplayTests(unittest.TestCase):
             stock_id="X",buy_prices=[bid],buy_volumes=[qty],
             sell_prices=[ask],sell_volumes=[qty]))
 
+    def test_only_challenger_excludes_bullish_and_missing_context_shorts(self):
+        c = dict(stock_id="X", stock_name="測試", side="SHORT", entry_price=99.9,
+                 score=.8, spread_bps=10, volume_delta=-.7, gate_reason="BASE_SIGNAL_CONFIRMED")
+        with patch.object(self.r.engine, "choose_entry"):
+            for i, regime in enumerate(["BULLISH", "NEUTRAL", "BEARISH", None]):
+                self.r.engine.last_entry_diagnostics = {"candidates": [c], "market_context": {"market_regime": regime}}
+                self.r.decision(self.at+timedelta(seconds=30*i))
+        self.assertEqual(len(self.r.rows), 4)
+        self.assertEqual(self.r.challenger_entries, {("X",row["signal_at"]) for row in self.r.rows[1:3]})
+
     def test_long_requires_a_new_base_episode_to_retry_and_reserves_once(self):
         c = dict(stock_id="X", side="LONG", gate_reason="MARKET_GATE_PASSED",
                  relative_strength_5m=0.02)

@@ -29,6 +29,12 @@ LAB_POLICY = {**POLICY, "research_long_retry": "NEW_BASE_EPISODE_AFTER_VOLUME_OR
 LAB_POLICY_HASH = sha256(canonical_bytes(LAB_POLICY)).hexdigest()
 
 
+SHORT_MARKET_REGIMES = ("BEARISH", "NEUTRAL")
+CHALLENGER_POLICY = {"baseline": LAB_POLICY_HASH, "allowed_short_market_regimes": SHORT_MARKET_REGIMES,
+                     "first_forward_date": "20261207"}
+CHALLENGER_HASH = sha256(canonical_bytes(CHALLENGER_POLICY)).hexdigest()
+
+
 class Replay:
     def __init__(self, names, min_size):
         # All valid equity quote prices are below the engine's 99999 sentinel.
@@ -36,6 +42,7 @@ class Replay:
         self.engine = LiveDirectionEngine(names, candidate_symbols=set(names)-{"0050"},
                                           benchmark_symbol="0050", capital_twd=100_000_000)
         self.min_size = min_size
+        self.challenger_entries = set()
         self.ready_checks = []
         self.previous_long_passes = set()
         self.attempted_long = set()
@@ -67,6 +74,9 @@ class Replay:
             sym = c["stock_id"]
             if c["side"] == "SHORT":
                 self.signal(c, at, c["entry_price"])
+                context = self.engine.last_entry_diagnostics.get("market_context") or {}
+                if context.get("market_regime") in SHORT_MARKET_REGIMES:
+                    self.challenger_entries.add((sym, at.isoformat()))
                 continue
             current_long_passes.add(sym)
             if sym in self.previous_long_passes or sym in self.reserved_long:
@@ -264,7 +274,9 @@ class SessionReader:
         self.last = key
 
     def _seal(self, m):
-        if (m.get("status") not in {"COMPLETE","PARTIAL_SESSION"} or any(m.get(k)!=0 for k in ("actual_orders","actual_fills","broker_order_calls"))
+        empty_failure = m.get("status") == "FAILED" and self.last is None and not any(
+            m.get("event_counts", {}).get(stream.path.name.split(".")[0], 1) for stream, _ in self.sources)
+        if ((m.get("status") not in {"COMPLETE","PARTIAL_SESSION"} and not empty_failure) or any(m.get(k)!=0 for k in ("actual_orders","actual_fills","broker_order_calls"))
                 or sha256(canonical_bytes({k:v for k,v in m.items() if k!="manifest_hash"})).hexdigest()!=m["manifest_hash"]
                 or sha256((self.path/"watchlist.json").read_bytes()).hexdigest()!=m["artifacts"]["watchlist.json"]):
             raise ValueError(f"Invalid manifest or watchlist in {self.path}")
@@ -324,7 +336,11 @@ class SessionReader:
                     for r in rows if r["signal_at"] <= boundary]
         last = datetime.fromisoformat(self.last[0].replace("Z","+00:00")).astimezone(TAIPEI) if self.last else None
         incomplete = bool(self.gaps) or (self.closed and (not last or last.time() < clock(13,20)))
-        return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,rows=rows,
+        return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,
+                    rows=rows,
+                    challenger_rows=[r for r in rows if r.get("side") == "LONG" or
+                                     (r.get("symbol"), r["signal_at"]) in engine.challenger_entries],
+                    challenger_policy=CHALLENGER_HASH, first_forward_date=CHALLENGER_POLICY["first_forward_date"],
                     coverage_incomplete=incomplete,collection_gaps=self.gaps,
                     observed=len(engine.observed-{"0050"}),scope=len(self.names)-1,
                     benchmark="0050" in engine.observed,diagnostics=diagnostics,
@@ -373,6 +389,24 @@ def monitor(args):
             if reader.closed:
                 completed[path] = reader.report()
                 del readers[path]
+        # Post-close analysis can arrive after the quote archive has been sealed.
+        for path, day in completed.items():
+            if day.get("verified_full_session") or day["coverage_incomplete"]:
+                continue
+            coverage = path.parent.parent / "session_analyses" / path.name / "session_manifest.json"
+            if coverage.is_file():
+                try:
+                    evidence = json.loads(coverage.read_bytes())
+                except json.JSONDecodeError:
+                    continue
+                digest = evidence.pop("analysis_hash", None)
+                day["verified_full_session"] = (
+                    digest == sha256(canonical_bytes(evidence)).hexdigest()
+                    and evidence.get("source_manifest_hash") == day["manifest"]
+                    and evidence.get("source_run_id") == day["run"]
+                    and evidence.get("coverage_status") == "FULL_SESSION"
+                    and evidence.get("stream_coverage_pass") is True
+                    and evidence.get("callback_errors") == 0)
         data = dict(days=[completed[p] if p in completed else readers[p].report() for p in paths],
                     depth_unit=args.depth_unit)
         payload = json.dumps(data,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")

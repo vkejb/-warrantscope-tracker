@@ -19,11 +19,13 @@ class IncrementalSessionTests(unittest.TestCase):
             late = "2026-12-02T09:10:00+08:00"
             reader.gaps = [{"start_at":gap}]
             reader.engine.rows = [dict(signal_at=first,exited=first,net=5),
-                                  dict(signal_at=first,exited=late,net=8),
+                                  dict(signal_at=first,side="SHORT",symbol="X",exited=late,net=8),
                                   dict(signal_at=late,exited=late,net=9)]
+            reader.engine.challenger_entries.add(("X",first))
             result = reader.report()
             self.assertTrue(result["coverage_incomplete"])
             self.assertEqual([r["net"] for r in result["rows"]], [5,None])
+            self.assertEqual([r["net"] for r in result["challenger_rows"]], [None])
 
     def test_late_benchmark_flush_replays_in_receipt_order(self):
         with TemporaryDirectory() as temp:

@@ -6,8 +6,10 @@
 #liveStatus{border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}#liveStatus[data-state="waiting"]{border-color:#ebb771}
 @media(max-width:700px){main{padding:18px 12px 50px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style><main><header><h1>程式當沖 · 多空模擬單</h1><p>每筆 1 張，獨立追蹤至策略觸發出場。淨損益含雙邊手續費與賣出稅。</p></header><p id="liveStatus" data-state="waiting">正在確認本機更新狀態…</p>
-<label>交易日 <select id="day"></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
+<label>交易日 <select id="day"></select></label><label>規則 <select id="variant"><option value="rows">舊規則</option><option value="challenger_rows">新規則</option></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
 <p id="coverage"></p><div class="cards" id="cards"></div>
+<h2>新舊規則並行驗證</h2><p>新規則在原空訊號當下讀取 0050 市況，若最新價高於當日 VWAP 且近五分鐘報酬 ≥ 0，視為偏多並跳過。只在中性或偏空時模擬放空。兩組採相同的多單、撮合、費用及出場條件。</p>
+<section id="comparison"></section><small>僅計兩組都有資料、含 0050 的完整封存日。下表隨日期及方向篩選；12/07 起另計後續樣本。金額只加總已平倉單。</small>
 <h2>訊號表現</h2><section id="summary"></section>
 <details><summary>多單進場篩選明細</summary><section id="longStages"></section><section id="longCohorts"></section></details><h2>按出場原因看盈虧</h2><section id="exits"></section>
 <h2>贏單與輸單的訊號特徵</h2><section id="features"></section>
@@ -18,18 +20,18 @@
 let report=JSON.parse(document.getElementById('data').textContent),el=id=>document.getElementById(id);
 const reason={STOP_LOSS:'淨損 3,500 停損',MFE_PROFIT_PROTECTION:'分段鎖利',SIGNAL_REVERSAL:'連續反向',HARD_EXIT:'13:20 強制出場',HARD_EXIT_MARKET_FALLBACK:'13:23 強平備援'};
 const direction=s=>s==='LONG'?'多':'空',time=t=>t?t.slice(11,19):'—',fmt=n=>n==null?'—':n.toLocaleString('zh-TW',{maximumFractionDigits:2});
-let days=[], rows=[];
+let days=[];
 function loadReport(next){
  const selection=el('day').value;
  report=next;
  days=[...report.days].reverse();
- rows=days.flatMap(d=>d.rows).sort((a,b)=>b.signal_at.localeCompare(a.signal_at));
- const choices=[['today','今天'],['','全部'],...days.map(d=>[d.date,d.date])];
+
+ const choices=[['today','今天'],['week','本週'],['','全部'],...days.map(d=>[d.date,d.date])];
  el('day').replaceChildren(...choices.map(([value,label])=>new Option(label,value)));
  el('day').value=choices.some(([value])=>value===selection)?selection:'today';
 }
 loadReport(report);
-el('day').value='today';
+el('day').value=[0,6].includes(new Date(taipeiDate().replace(/(....)(..)(..)/,'$1-$2-$3')+'T00:00:00Z').getUTCDay())?'week':'today';
 function taipeiDate(){
  return new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).replaceAll('-','');
 }
@@ -40,16 +42,31 @@ function stats(a){const wins=a.filter(r=>r.net>0).length;return [a.length,wins,a
 let p=0;
 function render(){
  const day=el('day').value==='today'?taipeiDate():el('day').value,side=el('side').value,cause=el('reason').value;
- const a=rows.filter(r=>(!day||r.signal_at.slice(0,10).replaceAll('-','')===day)&&(!side||side===r.side));
+ const today=taipeiDate(), monday=new Date(today.replace(/(....)(..)(..)/,'$1-$2-$3')+'T00:00:00Z');
+ monday.setUTCDate(monday.getUTCDate()-(monday.getUTCDay()+6)%7);
+ const weekStart=monday.toISOString().slice(0,10).replaceAll('-','');
+ const selected=days.filter(d=>day==='week'?d.date>=weekStart&&d.date<=today:!day||d.date===day), key=el('variant').value;
+ const rows=selected.flatMap(d=>d[key]||[]).sort((a,b)=>b.signal_at.localeCompare(a.signal_at));
+ const comparisons=[];
+ for(const later of [false,true]){
+  const usable=selected.filter(d=>d.verified_full_session&&d.closed&&!d.coverage_incomplete&&d.benchmark&&Array.isArray(d.challenger_rows)&&(d.date>=d.first_forward_date)===later);
+  for(const [field,label] of [['rows','舊'],['challenger_rows','新']]){
+   const signals=usable.flatMap(d=>d[field]).filter(r=>!side||r.side===side);
+   const pnl=signals.filter(r=>r.net!=null), money=predicate=>pnl.length?fmt(pnl.filter(predicate).reduce((sum,r)=>sum+r.net,0)):'—';
+   comparisons.push([later?'12/07 起':'歷史回放',label,usable.length,usable.length?signals.length:'—',usable.length?pnl.length:'—',stats(pnl)[2],money(r=>r.net>0),money(r=>r.net<0),money(()=>true)]);
+  }
+ }
+ table('comparison',['期間','規則','完整日','訊號','已平倉','勝率','獲利合計','虧損合計','淨損益'],comparisons);
+ const a=rows.filter(r=>!side||side===r.side);
  const done=a.filter(r=>r.net!=null),sides=side?[side]:['LONG','SHORT'];
- el('coverage').textContent=days.filter(d=>!day||day===d.date).map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.coverage_incomplete?'行情缺口／資料不完整':d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ')||'這個交易日尚無行情資料。';
+ el('coverage').textContent=selected.map(d=>d.date+'　'+d.observed+'/'+d.scope+' 檔有效成交行情 · '+(d.coverage_incomplete?'行情缺口／資料不完整':d.closed?'封存回放':'盤中暫定')+(d.benchmark?'':' · 缺 0050 行情')).join(' ／ ')||'這個交易日尚無行情資料。';
  el('cards').replaceChildren();for(const [label,value] of [['訊號',a.length],['已平倉',done.length],['淨勝率',stats(done)[2]],['未取得完整結果',a.length-done.length]]){const box=document.createElement('article'),num=document.createElement('strong');num.textContent=value;box.append(label,num);el('cards').append(box)}
  table('summary',['方向','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],sides.map(s=>[direction(s),a.filter(r=>r.side===s).length,...stats(done.filter(r=>r.side===s))]));
- table('longStages',['日期','首輪候選','量能未過','相對強度未過','重新評估','進入180秒確認','續強淨值未過','缺報價','超過價限','超時','多訊號'],days.filter(d=>!day||day===d.date).map(d=>{
+ table('longStages',['日期','首輪候選','量能未過','相對強度未過','重新評估','進入180秒確認','續強淨值未過','缺報價','超過價限','超時','多訊號'],selected.map(d=>{
    const g=d.diagnostics, n=k=>g[k]||0;
    return [d.date,n('first_long_candidates'),n('first_volume_rejected')+n('retry_volume_rejected'),n('first_strength_rejected')+n('retry_strength_rejected'),n('retry_long_candidates'),n('long_pending'),n('continuation_net_rejected'),n('continuation_missing'),n('continuation_price_rejected'),n('continuation_late'),d.rows.filter(r=>r.side==='LONG').length];
  }));
- const longs=days.filter(d=>!day||day===d.date).flatMap(d=>d.rows.filter(r=>r.side==='LONG'));
+ const longs=selected.flatMap(d=>d.rows.filter(r=>r.side==='LONG'));
  table('longCohorts',['多單來源','訊號','已平倉','獲利','淨勝率','平均淨損益（元）'],[false,true].map(retry=>{
    const cohort=longs.filter(r=>Boolean(r.long_retry)===retry);
    return [retry?'條件中斷後重評':'首輪通過',cohort.length,...stats(cohort.filter(r=>r.net!=null))];
@@ -66,7 +83,7 @@ function render(){
  el('page').textContent=(p+1)+' / '+Math.max(1,Math.ceil(list.length/50));el('prev').disabled=p===0;el('next').disabled=(p+1)*50>=list.length;
  table('ledger',['日期／訊號時間','股票','方向','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side)+(r.long_retry?' · 重評':''),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
 }
-for(const id of ['day','side','reason'])el(id).onchange=()=>{p=0;render()};el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render();
+for(const id of ['day','side','reason','variant'])el(id).onchange=()=>{p=0;render()};el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render();
 
 let heartbeat=null, revision='', loadingRevision='', lastDate=taipeiDate();
 function readUpdate(suffix,done){
