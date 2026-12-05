@@ -27,6 +27,10 @@ from expanded_shadow_universe_v01.subscriptions import batches, deduplicate_item
 from .quote_health import MAX_RECONNECTS, TAIPEI, QuoteHealth
 
 
+LOGIN_QUERY_ERRORS = {
+    3: "尚未登入", 4: "登入帳號錯誤", 5: "功能或權限異常",
+    7: "SocketRPRead 失敗", 9: "加簽或憑證異常", 11: "帳號資訊異常",
+}
 LOGIN_CONNECT_WAIT_SECONDS = 15
 LOGIN_RETRY_DELAYS = (5, 10, 20)
 QUOTE_CALLBACK_NAMES = frozenset({
@@ -123,6 +127,7 @@ def _connect_and_login(
         token = object()
         connected = threading.Event()
         connection_code = None
+        login_pending = True
         login_event.clear()
         login_state.update({"ok": False, "code": ""})
         try:
@@ -139,7 +144,11 @@ def _connect_and_login(
                                 connected.set()
                             else:
                                 connected.clear()
-                            print(f"行情 SDK 連線狀態碼 {connection_code}", flush=True)
+                            print(f"{utc_now()} 行情 SDK 連線狀態碼 {connection_code}", flush=True)
+                        elif login_pending and int(args[0]) == 1 and int(args[1]) in LOGIN_QUERY_ERRORS:
+                            index = int(args[1])
+                            print(f"{utc_now()} 登入嘗試 {attempt}，SDK 查詢回應碼 {index}"
+                                  f"（{LOGIN_QUERY_ERRORS[index]}）", flush=True)
                         on_response(*args)
 
             api.OnResponse += callback
@@ -151,6 +160,7 @@ def _connect_and_login(
                 if connected.is_set():
                     break
                 sleep(1)
+            print(f"{utc_now()} 登入嘗試 {attempt}，呼叫 Login，已收到連線通知={connected.is_set()}", flush=True)
             accepted = bool(api.Login(str(pfx), pfx_password, account, trading_password))
             if not accepted:
                 last_reason = f"API未接受登入請求（連線狀態碼 {connection_code if connection_code is not None else '未回報'}）"
@@ -160,6 +170,7 @@ def _connect_and_login(
                 code = str(login_state.get("code") or "UNKNOWN")
                 last_reason = f"登入回應失敗 code={code}"
             else:
+                login_pending = False
                 return api
         except Exception as exc:
             last_reason = f"{type(exc).__name__}: {exc}"

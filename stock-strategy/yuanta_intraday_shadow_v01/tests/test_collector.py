@@ -408,6 +408,24 @@ class CollectorContractTests(unittest.TestCase):
         self.assertFalse(apis[-1].closed)
         self.assertEqual(sleeps, [5, 10, 20])
 
+    def test_log_vendor_query_error_without_response_contents(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        state = {}
+        api = _FakeAPI(False, state)
+        def reject(*_):
+            api.OnResponse.callback(1, 9, "", None, "private vendor payload")
+            return False
+        api.Login = reject
+        log = StringIO()
+        with redirect_stdout(log), self.assertRaises(RuntimeError):
+            _connect_and_login({"Trader": lambda: api, "LogType": Mock(), "Environment": Mock()},
+                               on_response=lambda *_: None, pfx=Path("fixture.pfx"), pfx_password="x",
+                               account="test", trading_password="y", login_event=_LoginEvent(),
+                               login_state=state, sleep=lambda _: None)
+        self.assertIn("查詢回應碼 9", log.getvalue())
+        self.assertNotIn("private vendor payload", log.getvalue())
+
     def test_delayed_connect_event_precedes_login(self):
         state = {}
         api = _FakeAPI(True, state)
