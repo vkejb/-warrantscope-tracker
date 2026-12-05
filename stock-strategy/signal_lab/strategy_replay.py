@@ -64,6 +64,8 @@ class Replay:
             row["long_retry"] = True
         if "vwap" in c:
             row.update(vwap=c["vwap"], signal_price=c["signal_price"])
+        if "study" in c:
+            row["study"] = c["study"]
         self.rows.append(row)
         self.active[c["stock_id"]].append((row, None))
 
@@ -129,8 +131,14 @@ class Replay:
         for sym, series in self.vwaps.items():
             if sym.startswith("00"):
                 continue  # This rule uses the common-stock tick ladder.
-            side = series.setup(at)
-            if not side:
+            candidates = [
+                (name, side) for name, side in (
+                    ("vwap", series.setup(at)),
+                    ("reclaim", series.reclaim(at)),
+                    ("pullback", series.pullback(at)),
+                ) if side
+            ]
+            if not candidates:
                 continue
             state = self.engine._states[sym]
             book = state.latest_book
@@ -140,10 +148,14 @@ class Replay:
             spread = (ask-bid) / ((ask+bid)/2) * 10000
             if not 0 <= spread <= SPEC["maximum_spread_bps"]:
                 continue
-            limit = ask+_tick_size(ask) if side == "LONG" else max(_tick_size(bid), bid-_tick_size(bid))
-            self.signal(dict(stock_id=sym, stock_name=state.stock_name, side=side, score=None,
-                             spread_bps=spread, volume_delta=None, vwap=series.average,
-                             signal_price=series.price), at, round(limit,2))
+            for study, side in candidates:
+                limit = ask+_tick_size(ask) if side == "LONG" else max(_tick_size(bid), bid-_tick_size(bid))
+                candidate = dict(stock_id=sym, stock_name=state.stock_name, side=side, score=None,
+                                 spread_bps=spread, volume_delta=None, vwap=series.average,
+                                 signal_price=series.price)
+                if study != "vwap":
+                    candidate["study"] = study
+                self.signal(candidate, at, round(limit, 2))
 
     def evaluate(self, sym, at, checkpoint=False):
         for row, position in self.active.get(sym, ()):
@@ -377,7 +389,9 @@ class SessionReader:
                 vwap_rows.append(row)
         return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,
                     rows=[r for r in rows if "vwap" not in r],
-                    vwap_rows=vwap_rows,
+                    vwap_rows=[r for r in vwap_rows if "study" not in r],
+                    reclaim_rows=[r for r in vwap_rows if r.get("study")=="reclaim"],
+                    pullback_rows=[r for r in vwap_rows if r.get("study")=="pullback"],
                     vwap_quotes={s:round(v.average, 4) for s,v in engine.vwaps.items()
                                  if not incomplete and v.valid and v.average is not None},
                     challenger_rows=[r for r in rows if "vwap" not in r and (r.get("side") == "LONG" or
