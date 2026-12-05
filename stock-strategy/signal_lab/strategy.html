@@ -6,10 +6,11 @@
 #liveStatus{border-left:3px solid var(--accent);padding:6px 12px;background:var(--panel);color:var(--ink);font-variant-numeric:tabular-nums}#liveStatus[data-state="waiting"]{border-color:#ebb771}
 @media(max-width:700px){main{padding:18px 12px 50px}.cards{grid-template-columns:repeat(2,1fr)}}
 </style><main><header><h1>程式當沖 · 多空模擬單</h1><p>每筆 1 張，獨立追蹤至策略觸發出場。淨損益含雙邊手續費與賣出稅。</p></header><p id="liveStatus" data-state="waiting">正在確認本機更新狀態…</p>
-<label>交易日 <select id="day"></select></label><label>規則 <select id="variant"><option value="rows">舊規則</option><option value="challenger_rows">新規則</option></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
+<label>交易日 <select id="day"></select></label><label>規則 <select id="variant"><option value="rows">舊規則</option><option value="challenger_rows">新規則</option><option value="vwap_rows">個股均價回測</option></select></label><label>方向 <select id="side"><option value="">全部</option><option value="LONG">多單</option><option value="SHORT">空單（理論）</option></select></label>
 <p id="coverage"></p><div class="cards" id="cards"></div>
-<h2>新舊規則並行驗證</h2><p>新規則在原空訊號當下讀取 0050 市況，若最新價高於當日 VWAP 且近五分鐘報酬 ≥ 0，視為偏多並跳過。只在中性或偏空時模擬放空。兩組採相同的多單、撮合、費用及出場條件。</p>
-<section id="comparison"></section><small>僅計兩組都有資料、含 0050 的完整封存日。下表隨日期及方向篩選；12/07 起另計後續樣本。金額只加總已平倉單。</small>
+<h2>新舊規則並行驗證</h2><p>新規則在原空訊號當下讀取 0050 市況，若最新價高於當日 VWAP 且近五分鐘報酬 ≥ 0，視為偏多並跳過。只在中性或偏空時模擬放空。個股均價回測另以支撐與壓力產生訊號，三組使用相同的模擬撮合、費用及出場條件。</p>
+<section id="comparison"></section><small>僅計含 0050 且通過行情覆蓋核對的完整封存日。下表隨日期及方向篩選；12/07 起另計後續樣本。金額只加總已平倉單。</small>
+<details><summary>個股當日均價與回測規則</summary><p>輸入股票代碼，查看所選交易日最近一筆有效成交後的累計成交量加權均價。盤中中斷或序號不連續時，全天均價無法確認。</p><label>股票代碼 <input id="vwapSymbol" value="6140" maxlength="8"></label><section id="vwapQuotes"></section><p>連續觀察三段 30 秒。多單先在均價一檔以上，再回到均價一檔內且守住，最後一段守線並回升超過一檔。空單反向判斷。每筆成交和當下累計均價比較，各段須有新鮮成交；沿用研究頁進出場時段、五檔撮合與出場。此規則使用普通股票跳動單位，排除 00 開頭商品。</p></details>
 <h2>訊號表現</h2><section id="summary"></section>
 <details><summary>多單進場篩選明細</summary><section id="longStages"></section><section id="longCohorts"></section></details><h2>按出場原因看盈虧</h2><section id="exits"></section>
 <h2>贏單與輸單的訊號特徵</h2><section id="features"></section>
@@ -47,11 +48,13 @@ function render(){
  const weekStart=monday.toISOString().slice(0,10).replaceAll('-','');
  const selected=days.filter(d=>day==='week'?d.date>=weekStart&&d.date<=today:!day||d.date===day), key=el('variant').value;
  const rows=selected.flatMap(d=>d[key]||[]).sort((a,b)=>b.signal_at.localeCompare(a.signal_at));
+ const sym=el('vwapSymbol').value.trim();
+ table('vwapQuotes',['日期','股票','最新累計均價'],selected.map(d=>[d.date,sym,d.coverage_incomplete?'資料不完整':d.vwap_quotes?.[sym]?.toFixed(4)??'無可核對均價']));
  const comparisons=[];
  for(const later of [false,true]){
   const usable=selected.filter(d=>d.verified_full_session&&d.closed&&!d.coverage_incomplete&&d.benchmark&&Array.isArray(d.challenger_rows)&&(d.date>=d.first_forward_date)===later);
-  for(const [field,label] of [['rows','舊'],['challenger_rows','新']]){
-   const signals=usable.flatMap(d=>d[field]).filter(r=>!side||r.side===side);
+  for(const [field,label] of [['rows','舊'],['challenger_rows','新'],['vwap_rows','均價回測']]){
+   const signals=usable.flatMap(d=>(d[field]||[])).filter(r=>!side||r.side===side);
    const pnl=signals.filter(r=>r.net!=null), money=predicate=>pnl.length?fmt(pnl.filter(predicate).reduce((sum,r)=>sum+r.net,0)):'—';
    comparisons.push([later?'12/07 起':'歷史回放',label,usable.length,usable.length?signals.length:'—',usable.length?pnl.length:'—',stats(pnl)[2],money(r=>r.net>0),money(r=>r.net<0),money(()=>true)]);
   }
@@ -76,13 +79,14 @@ function render(){
   spreadRows.push([direction(s),before.length,stats(before)[2],kept.length,stats(kept)[2],stats(kept)[3]])}
  table('spreadcheck',['方向','原始筆數','原始勝率','保留筆數','保留勝率','保留平均淨損益（元）'],spreadRows);
  table('exits',['出場原因','已平倉','獲利','淨勝率','平均淨損益（元）'],Object.entries(reason).map(([k,v])=>[v,...stats(done.filter(r=>r.reason===k))]));
- const features=[];for(const s of sides)for(const win of [true,false]){const g=done.filter(r=>r.side===s&&(win?r.net>0:r.net<0));const avg=key=>g.length?fmt(g.reduce((n,r)=>n+r[key],0)/g.length):'—';features.push([direction(s)+(win?' · 贏單':' · 輸單'),g.length,avg('score'),avg('spread'),avg('volume_delta')])}
+ const features=[];for(const s of sides)for(const win of [true,false]){const g=done.filter(r=>r.side===s&&(win?r.net>0:r.net<0));const avg=key=>{const v=g.map(r=>r[key]).filter(Number.isFinite);return v.length?fmt(v.reduce((n,x)=>n+x,0)/v.length):'—'};features.push([direction(s)+(win?' · 贏單':' · 輸單'),g.length,avg('score'),avg('spread'),avg('volume_delta')])}
  table('features',['方向／結果','筆數','平均訊號分數','平均價差（bp）','平均成交量差比'],features);
  const list=a.filter(r=>!cause||(cause==='open'?!r.reason:r.reason===cause));
  p=Math.min(p,Math.max(0,Math.ceil(list.length/50)-1));
  el('page').textContent=(p+1)+' / '+Math.max(1,Math.ceil(list.length/50));el('prev').disabled=p===0;el('next').disabled=(p+1)*50>=list.length;
- table('ledger',['日期／訊號時間','股票','方向','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side)+(r.long_retry?' · 重評':''),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
+ table('ledger',['日期／訊號時間','股票','方向','訊號價／均價','進場／價格','觸發時間','出場原因','出場／價格','淨損益（元）','狀態'],list.slice(p*50,p*50+50).map(r=>[r.signal_at.slice(0,10)+' '+time(r.signal_at),r.symbol+' '+r.name,direction(r.side)+(r.long_retry?' · 重評':''),r.vwap==null?'—':fmt(r.signal_price)+' / '+r.vwap.toFixed(4),time(r.entered)+' / '+fmt(r.entry),time(r.triggered),reason[r.reason]??'—',time(r.exited)+' / '+fmt(r.exit),fmt(r.net),r.status+(r.fallback?' · 強平撮合':'')]));
 }
+el('vwapSymbol').oninput=render;
 for(const id of ['day','side','reason','variant'])el(id).onchange=()=>{p=0;render()};el('prev').onclick=()=>{p--;render()};el('next').onclick=()=>{p++;render()};render();
 
 let heartbeat=null, revision='', loadingRevision='', lastDate=taipeiDate();

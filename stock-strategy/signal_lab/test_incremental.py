@@ -8,6 +8,20 @@ from strategy_replay import SessionReader, replay
 
 
 class IncrementalSessionTests(unittest.TestCase):
+    def test_closing_auction_received_after_last_decision_updates_average(self):
+        with TemporaryDirectory() as temp:
+            path = Path(temp)/"20261203T005000Z_test"
+            path.mkdir()
+            (path/"watchlist.json").write_text('{"stocks":[]}')
+            reader = SessionReader(path,"lots")
+            reader.decision = reader.end + reader.interval
+            tick = dict(stock_id="0050", quote_time="13:30:00.000", serial_no=1,
+                        deal_price="98", deal_volume="10")
+            reader._apply((("2026-12-03T05:30:02.000Z",0),"ticks",tick))
+            self.assertEqual(reader.engine.vwaps["0050"].average,98)
+            self.assertFalse(reader.engine.rows)
+            self.assertFalse(reader.engine.observed)
+
     def test_gap_excludes_discontinuous_results(self):
         with TemporaryDirectory() as temp:
             path = Path(temp)/"20261202T005000Z_test"

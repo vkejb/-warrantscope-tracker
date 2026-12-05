@@ -16,6 +16,7 @@ import time
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from signal_lab.lab import Stream
+from signal_lab.vwap import IntradayVWAP
 from dynamic_market_scanner_shadow_v01.realtime_expanded_shadow import (
     POLICY, PASS_REASONS, VOLUME_CONFIG, evaluate_volume_gate,
 )
@@ -41,6 +42,7 @@ class Replay:
         # Only price affordability is bypassed; every simulated position is one lot.
         self.engine = LiveDirectionEngine(names, candidate_symbols=set(names)-{"0050"},
                                           benchmark_symbol="0050", capital_twd=100_000_000)
+        self.vwaps = defaultdict(IntradayVWAP)
         self.min_size = min_size
         self.challenger_entries = set()
         self.ready_checks = []
@@ -60,12 +62,16 @@ class Replay:
                    reason=None, net=None, triggered=None)
         if c.get("retry"):
             row["long_retry"] = True
+        if "vwap" in c:
+            row.update(vwap=c["vwap"], signal_price=c["signal_price"])
         self.rows.append(row)
         self.active[c["stock_id"]].append((row, None))
 
     def decision(self, at):
         for sym in list(self.active):
             self.evaluate(sym, at, checkpoint=True)
+        if clock.fromisoformat(SPEC["entry_start"]) <= at.time() <= clock.fromisoformat(SPEC["last_entry_time"]):
+            self.vwap_signals(at)
         self.engine.choose_entry(at, allow_short=True)
         current_long_passes = set()
         for c in self.engine.last_entry_diagnostics.get("candidates", []):
@@ -118,6 +124,26 @@ class Replay:
                 self.counts["continuation_late"] += 1
             else:
                 self.signal(c, at, price)
+
+    def vwap_signals(self, at):
+        for sym, series in self.vwaps.items():
+            if sym.startswith("00"):
+                continue  # This rule uses the common-stock tick ladder.
+            side = series.setup(at)
+            if not side:
+                continue
+            state = self.engine._states[sym]
+            book = state.latest_book
+            if not book or not 0 <= (at-book["time"]).total_seconds() <= SPEC["maximum_book_staleness_seconds"]:
+                continue
+            bid, ask = book["best_bid"], book["best_ask"]
+            spread = (ask-bid) / ((ask+bid)/2) * 10000
+            if not 0 <= spread <= SPEC["maximum_spread_bps"]:
+                continue
+            limit = ask+_tick_size(ask) if side == "LONG" else max(_tick_size(bid), bid-_tick_size(bid))
+            self.signal(dict(stock_id=sym, stock_name=state.stock_name, side=side, score=None,
+                             spread_bps=spread, volume_delta=None, vwap=series.average,
+                             signal_price=series.price), at, round(limit,2))
 
     def evaluate(self, sym, at, checkpoint=False):
         for row, position in self.active.get(sym, ()):
@@ -185,6 +211,7 @@ class Replay:
                 self.engine.record_exit_price_limits(sym, at=stamp, received_at=at,
                     lower_limit=q["sell_price"], upper_limit=q["buy_price"])
                 return
+            self.vwaps[sym].observe(at, stamp, q)
             self.engine.record_exit_quote(sym,at=stamp,received_at=at,bid=q["buy_price"],ask=q["sell_price"])
             accepted = self.engine.record_tick(sym,at=stamp,received_at=at,price=q["deal_price"],
                     volume=q["deal_volume"],bid=q["buy_price"],ask=q["sell_price"],
@@ -271,6 +298,11 @@ class SessionReader:
             self.decision += self.interval
         if at <= self.end:
             self.engine.event(at,kind,q)
+        elif kind == "ticks" and "09:00" <= q.get("quote_time","") <= "13:30:00.000":
+            # The closing auction may arrive after the last decision. Include it
+            # in the displayed daily VWAP without advancing the trading engine.
+            stamp = datetime.combine(at.date(),clock.fromisoformat(q["quote_time"]),TAIPEI)
+            self.engine.vwaps[q["stock_id"]].observe(at,stamp,q)
         self.last = key
 
     def _seal(self, m):
@@ -336,10 +368,20 @@ class SessionReader:
                     for r in rows if r["signal_at"] <= boundary]
         last = datetime.fromisoformat(self.last[0].replace("Z","+00:00")).astimezone(TAIPEI) if self.last else None
         incomplete = bool(self.gaps) or (self.closed and (not last or last.time() < clock(13,20)))
+        vwap_rows = []
+        for row in rows:
+            if "vwap" in row:
+                gap = engine.vwaps[row["symbol"]].gap_at
+                if gap and (not row["exited"] or row["exited"] >= gap):
+                    row = {**row, "exit":None, "exited":None, "net":None, "status":"逐筆序列缺口／無法評分"}
+                vwap_rows.append(row)
         return dict(date=self.path.name[:8],run=self.path.name,closed=self.closed,
-                    rows=rows,
-                    challenger_rows=[r for r in rows if r.get("side") == "LONG" or
-                                     (r.get("symbol"), r["signal_at"]) in engine.challenger_entries],
+                    rows=[r for r in rows if "vwap" not in r],
+                    vwap_rows=vwap_rows,
+                    vwap_quotes={s:round(v.average, 4) for s,v in engine.vwaps.items()
+                                 if not incomplete and v.valid and v.average is not None},
+                    challenger_rows=[r for r in rows if "vwap" not in r and (r.get("side") == "LONG" or
+                                     (r.get("symbol"), r["signal_at"]) in engine.challenger_entries)],
                     challenger_policy=CHALLENGER_HASH, first_forward_date=CHALLENGER_POLICY["first_forward_date"],
                     coverage_incomplete=incomplete,collection_gaps=self.gaps,
                     observed=len(engine.observed-{"0050"}),scope=len(self.names)-1,

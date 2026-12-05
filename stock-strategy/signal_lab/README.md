@@ -17,3 +17,13 @@
 舊版五分鐘實驗可用 `python3 lab.py --five-minute --output ~/Downloads/五分鐘訊號研究.html` 另行產生。
 
 本頁直接載入本工作區的策略與量能研究模組。既有量能模組依賴 `entry_quality_edge_study_v01/analysis.py`；此檔目前只在本機工作區，從 GitHub 全新下載的副本需另備相同依賴及行情檔。已產生的 HTML 可單獨在瀏覽器開啟。
+
+## 個股盤中均價
+
+研究頁的「個股均價回測」使用自開盤至當下收到的正常時段有效成交，以成交價乘單量累加，再除以累計單量。逐筆序號須由 1 起連續。缺少開頭、序號跳號或重複時，該股票停止產生新均價訊號。元大分時明細回傳成交價及單量，報價表另外提供總成交金額及總成交量。[元大分時明細](https://www.yuanta.com.tw/file-repository/content/sparkapi_docs/行情/分時明細訂閱/index.html) · [元大報價表](https://www.yuanta.com.tw/file-repository/content/sparkapi_docs/行情/報價表查詢/index.html)
+
+在研究頁選擇日期與「個股均價回測」即可查看每筆訊號價格、當時均價及模擬撮合狀態。展開「個股當日均價與回測規則」可依股票代碼查詢。完整封存日可從 stock-strategy 目錄產生成交價與均價走勢圖，將第一個參數換成該日的收集目錄。
+
+```sh
+python3 -m signal_lab.vwap_chart yuanta_intraday_shadow_v01/runtime/runs/20261203T005011.249784Z_5762e087 ~/Downloads/個股成交價與均價_20261203.html
+```

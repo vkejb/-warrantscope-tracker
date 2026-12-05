@@ -27,7 +27,7 @@ from expanded_shadow_universe_v01.subscriptions import batches, deduplicate_item
 from .quote_health import MAX_RECONNECTS, TAIPEI, QuoteHealth
 
 
-LOGIN_CONNECT_WAIT_SECONDS = 5
+LOGIN_CONNECT_WAIT_SECONDS = 15
 LOGIN_RETRY_DELAYS = (5, 10, 20)
 QUOTE_CALLBACK_NAMES = frozenset({
     "SubscribeStockTick",
@@ -121,6 +121,8 @@ def _connect_and_login(
     for attempt in range(1, attempts + 1):
         api = None
         token = object()
+        connected = threading.Event()
+        connection_code = None
         login_event.clear()
         login_state.update({"ok": False, "code": ""})
         try:
@@ -128,17 +130,30 @@ def _connect_and_login(
             api.SetLogType(api_types["LogType"].NONE)
 
             def callback(*args, expected=token):
+                nonlocal connection_code
                 with attempt_lock:
                     if token is expected:
+                        if int(args[0]) == 0 and int(args[1]) in (1, 2, 3, 4, 5):
+                            connection_code = int(args[1])
+                            if connection_code == 1:
+                                connected.set()
+                            else:
+                                connected.clear()
+                            print(f"行情 SDK 連線狀態碼 {connection_code}", flush=True)
                         on_response(*args)
 
             api.OnResponse += callback
             print(f"正在開啟連線……（登入嘗試 {attempt}/{attempts}）")
             api.Open(api_types["Environment"].PROD)
-            sleep(LOGIN_CONNECT_WAIT_SECONDS)
+            # Some SDK builds omit the Connect event. Keep a bounded fallback
+            # for those builds while allowing a slow Open to finish first.
+            for _ in range(LOGIN_CONNECT_WAIT_SECONDS):
+                if connected.is_set():
+                    break
+                sleep(1)
             accepted = bool(api.Login(str(pfx), pfx_password, account, trading_password))
             if not accepted:
-                last_reason = "API未接受登入請求"
+                last_reason = f"API未接受登入請求（連線狀態碼 {connection_code if connection_code is not None else '未回報'}）"
             elif not login_event.wait(20):
                 last_reason = "登入回應逾時"
             elif not bool(login_state["ok"]):

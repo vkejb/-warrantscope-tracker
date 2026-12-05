@@ -47,7 +47,7 @@ class _FakeAPI:
         pass
 
     def Open(self, _environment):
-        pass
+        self.OnResponse.callback(0, 1, "", None, None)
 
     def Login(self, *_args):
         if self.accepted:
@@ -406,7 +406,22 @@ class CollectorContractTests(unittest.TestCase):
         self.assertEqual(len(apis), 4)
         self.assertTrue(all(api.closed and api.disposed for api in apis[:3]))
         self.assertFalse(apis[-1].closed)
-        self.assertEqual(sleeps, [5, 5, 5, 10, 5, 20, 5])
+        self.assertEqual(sleeps, [5, 10, 20])
+
+    def test_delayed_connect_event_precedes_login(self):
+        state = {}
+        api = _FakeAPI(True, state)
+        api.Open = lambda _: None
+        waits = []
+        def sleep(seconds):
+            waits.append(seconds)
+            if len(waits) == 8:
+                api.OnResponse.callback(0, 1, "", None, None)
+        _connect_and_login({"Trader": lambda: api, "LogType": Mock(), "Environment": Mock()},
+                           on_response=lambda *_: None, pfx=Path("fixture.pfx"), pfx_password="x",
+                           account="test", trading_password="y", login_event=_LoginEvent(),
+                           login_state=state, sleep=sleep)
+        self.assertEqual(waits, [1]*8)
 
     def test_login_fails_closed_after_bounded_retries(self):
         login_state = {"ok": False, "code": ""}
