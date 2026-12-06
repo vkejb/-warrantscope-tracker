@@ -27,3 +27,13 @@
 ```sh
 python3 -m signal_lab.vwap_chart yuanta_intraday_shadow_v01/runtime/runs/20261203T005011.249784Z_5762e087 ~/Downloads/個股成交價與均價_20261203.html
 ```
+
+## 一檔限價候選的盤後對照
+
+在 stock-strategy 目錄執行下列指令可從原始 30 檔逐筆與五檔封存重建訊號。參數為單一收集場次目錄，輸出 JSON 包含日期類型、來源雜湊、對照損益與逐筆成交狀態。使用與研究版本相同的 checkout 與本機依賴可重現結果。
+
+```sh
+python3.11 -m signal_lab.retest_shadow yuanta_intraday_shadow_v01/runtime/runs/20261102T005007.972509Z_8ed1fa2d
+```
+
+此候選固定採 190 元以下、大單同向、前方淨空間至少 0.25%、淨利 0.25% 停利。原進場與等一檔 30 秒各自重算出場。有完整且無回呼錯誤的封存才能評分。沒有確認平倉時損益為 null。2026/12/07 起的日期標為 post_freeze_replay，表示盤後回放。五檔掛量按張模擬，空單未核實券源。
