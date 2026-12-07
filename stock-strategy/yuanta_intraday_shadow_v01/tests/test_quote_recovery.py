@@ -117,6 +117,34 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(result["sell_volumes"], ["1", "2", "3", "4", "5"])
         self.assertEqual(set(result), {"index_flag", "buy_prices", "sell_prices", "buy_volumes", "sell_volumes"})
 
+    def test_quiet_pair_recovers_early_only_after_both_streams_were_fresh(self):
+        health = QuoteHealth(Path("."))
+        start = datetime(2026, 12, 7, 9, tzinfo=TAIPEI)
+        health.inspect(start, 0)
+        now = start + timedelta(seconds=2)
+        tick = dict(serial_no=1, deal_volume=1, deal_price=10, quote_time="09:00:02")
+        health.observe_trade(tick, now.isoformat())
+        health.inspect(now, 1)
+        self.assertIsNone(health.inspect(now + timedelta(seconds=29), 1))
+        self.assertEqual(health.inspect(now + timedelta(seconds=30), 1), "BOTH_STREAMS_SILENT")
+        self.assertEqual(health.gap_start, now)
+        health.reset()
+        self.assertIsNone(health.inspect(now + timedelta(seconds=32), 1))
+        self.assertIsNone(health.inspect(now + timedelta(seconds=65), 1))
+
+    def test_late_ticks_in_transit_are_distinguished_from_silence(self):
+        health = QuoteHealth(Path("."))
+        start = datetime(2026, 12, 7, 9, tzinfo=TAIPEI)
+        health.inspect(start, 0)
+        tick = dict(serial_no=1, deal_volume=1, deal_price=10, quote_time="09:00:02")
+        for second in [2, 34, 36]:
+            now = start + timedelta(seconds=second)
+            health.observe_trade(tick, now.isoformat())
+            with patch("builtins.print") as warn:
+                self.assertIsNone(health.inspect(now, 1))
+                self.assertEqual(warn.call_count, int(second == 34))
+        self.assertEqual(health.inspect(start + timedelta(seconds=95), 2), "STALE_TRADES")
+
     def test_preopen_and_closing_auction_do_not_trigger(self):
         health = QuoteHealth(Path("."))
         for hour,minute in [(8,50),(8,59),(13,25),(13,29)]:

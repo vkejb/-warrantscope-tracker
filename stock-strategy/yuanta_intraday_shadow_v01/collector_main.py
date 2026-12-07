@@ -479,10 +479,10 @@ def run(
 
     def recover(now, reason):
         nonlocal generation, realtime_observer, reconnects, api, opened, logged_in
-        health.gap(now, reason)
-        artifact.register_artifact(health.path)
         with dispatch_lock:
             generation += 1
+            health.gap(now, reason)
+        artifact.register_artifact(health.path)
         if realtime_observer is not None:
             realtime_observer.invalidate("COLLECTION_GAP")
             for observer_path in realtime_observer.close():
@@ -545,9 +545,10 @@ def run(
                 if compress:
                     artifact.flush_pending_quotes(flushed)
                 if health is not None:
-                    now = datetime.now(TAIPEI)
-                    books = sum(artifact.counts[k] for k in ("books", "expanded_books","market_context_books"))
-                    reason = health.inspect(now, books)
+                    with dispatch_lock:
+                        now = datetime.now(TAIPEI)
+                        books = sum(artifact.counts[k] for k in ("books", "expanded_books","market_context_books"))
+                        reason = health.inspect(now, books)
                     if reason:
                         recover(now, reason)
             if time.monotonic() >= next_report:

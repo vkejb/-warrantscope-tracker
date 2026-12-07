@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 
 TAIPEI = ZoneInfo("Asia/Taipei")
 STALL_SECONDS = 90
+SILENCE_SECONDS = 30
+LAG_WARNING_SECONDS = 30
 MAX_RECONNECTS = 2
 
 
@@ -23,6 +25,9 @@ class QuoteHealth:
         self.previous_books = None
         self.last_book = None
         self.latest_trade = None
+        self.last_trade_receipt = None
+        self.was_healthy = False
+        self.lag_warning = False
         self.started = None
         self.gap_start = None
 
@@ -38,6 +43,7 @@ class QuoteHealth:
             if trade > received + timedelta(seconds=1) or not float(payload["deal_price"]) > 0:
                 return
             delay = (received - trade).total_seconds()
+            self.last_trade_receipt = received
             self.valid_trades += 1
             self.max_delay_seconds = max(self.max_delay_seconds, delay)
             if delay > 5:
@@ -72,6 +78,20 @@ class QuoteHealth:
                 pass
         book_age = (now - (self.last_book or self.started)).total_seconds()
         trade_age = (now - (trade or self.started)).total_seconds()
+        if self.last_book and trade and trade >= self.started and max(book_age, trade_age) <= 10:
+            self.was_healthy = True
+        if self.was_healthy and self.last_trade_receipt:
+            receipt_age = (now - self.last_trade_receipt).total_seconds()
+            if min(book_age, receipt_age) >= SILENCE_SECONDS:
+                self.gap_start = min(self.last_book, trade)
+                return "BOTH_STREAMS_SILENT"
+            if trade_age >= LAG_WARNING_SECONDS and not self.lag_warning:
+                print(f"{now.isoformat()} 成交行情落後 {trade_age:.0f} 秒，"
+                      f"最近有效成交收件距今 {receipt_age:.0f} 秒，最近五檔距今 {book_age:.0f} 秒",
+                      flush=True)
+                self.lag_warning = True
+            elif trade_age <= 10:
+                self.lag_warning = False
         if (now-self.started).total_seconds() >= STALL_SECONDS and max(book_age,trade_age) >= STALL_SECONDS:
             if trade_age >= book_age:
                 self.gap_start = max(self.started, trade or self.started)
@@ -87,7 +107,10 @@ class QuoteHealth:
     def gap(self, now, reason):
         if not self.gaps or self.gaps[-1]["resumed_at"] is not None:
             self.gaps.append(dict(start_at=self.gap_start.isoformat(), detected_at=now.isoformat(), reason=reason,
-                                  last_exchange_time=self.latest_trade, resumed_at=None))
+                                  last_exchange_time=self.latest_trade,
+                                  last_valid_trade_receipt=self.last_trade_receipt.isoformat() if self.last_trade_receipt else None,
+                                  last_book_observed_at=self.last_book.isoformat() if self.last_book else None,
+                                  resumed_at=None))
         self.gaps[-1]["last_attempt_at"] = now.isoformat()
         self.write()
 
