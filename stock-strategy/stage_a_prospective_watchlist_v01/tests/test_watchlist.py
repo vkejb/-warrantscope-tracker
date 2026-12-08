@@ -30,7 +30,8 @@ class WatchlistTests(unittest.TestCase):
     def test_top30_uses_frozen_feature_mapping_and_same_day_rank(self):
         contexts = []
         for code in range(1001, 1033):
-            observation = type("Observation", (), {"code": code, "name": f"Stock {code}"})()
+            observation = type("Observation", (), {"code": code, "name": f"Stock {code}",
+                                            "signal_close": 191 if code == 1032 else 190})()
             contexts.append((observation, object(), 60))
         snapshot = type("Snapshot", (), {"data_through_date": "20260916", "prepared_stocks": [], "benchmark": object(), "input_manifest_hash": "input"})()
         return3_column = TAXONOMY_FEATURE_NAMES.index("return_3")
@@ -43,6 +44,12 @@ class WatchlistTests(unittest.TestCase):
         model = type("Model", (), {"predict": lambda self, transformed: np.asarray(transformed[:, 0], dtype=float), "fingerprint": lambda self: "frozen"})()
         with patch("stage_a_prospective_watchlist_v01.watchlist.iter_signal_dates", return_value=[("20260916", 0, contexts)]), patch("stage_a_prospective_watchlist_v01.watchlist.build_taxonomy_features", side_effect=vector), patch("stage_a_prospective_watchlist_v01.watchlist.frozen_model", return_value=(model, "spec")):
             result = build_watchlist(snapshot, "20260916")
+            calls.clear()
+            challenger = build_watchlist(snapshot, "20260916", price_first=True)
+        self.assertEqual(challenger["price_eligible_count"], 31)
+        self.assertEqual(challenger["stocks"][0]["stock_id"], "1031")
+        self.assertEqual(challenger["stocks"][-1]["stock_id"], "1002")
+        self.assertEqual(challenger["stocks"][0]["score"], result["stocks"][1]["score"])
         self.assertEqual(len(result["stocks"]), 30)
         self.assertEqual(result["stocks"][0]["stock_id"], "1032")
         self.assertEqual(result["stocks"][-1]["stock_id"], "1003")

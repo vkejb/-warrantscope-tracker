@@ -49,7 +49,7 @@ def frozen_model() -> tuple[UpsideModel, str]:
     return model, _digest(raw)
 
 
-def build_watchlist(snapshot, signal_date: str) -> dict:
+def build_watchlist(snapshot, signal_date: str, *, price_first: bool = False) -> dict:
     if snapshot.data_through_date != signal_date:
         raise RuntimeError("Stage A input is not physically truncated at signal date")
     model, model_spec_hash = frozen_model()
@@ -59,11 +59,14 @@ def build_watchlist(snapshot, signal_date: str) -> dict:
     contexts = blocks[0][2]
     rows = []
     raw_features = []
+    eligible_indices = []
     for observation, stock, index in contexts:
         try:
             taxonomy_vector = build_taxonomy_features(stock, index, snapshot.benchmark)
         except ValueError:
             continue
+        if not price_first or 0 < observation.signal_close <= 190:
+            eligible_indices.append(len(rows))
         rows.append((str(observation.code), observation.name))
         mapping = dict(zip(TAXONOMY_FEATURE_NAMES, taxonomy_vector))
         raw_features.append(tuple(mapping[name] for name in FEATURE_NAMES))
@@ -74,7 +77,11 @@ def build_watchlist(snapshot, signal_date: str) -> dict:
     for column in range(raw.shape[1]):
         transformed[:, column] = rank_percentile(raw[:, column], missing_value=0.5)
     scores = model.predict(transformed)
-    selected = topk_indices(scores, np.asarray([int(code) for code, _ in rows]), TOP_K, largest=True)
+    if len(eligible_indices) < TOP_K:
+        raise ValueError("Fewer than 30 eligible stocks after price screening")
+    eligible = np.asarray(eligible_indices)
+    codes = np.asarray([int(code) for code, _ in rows])
+    selected = eligible[topk_indices(scores[eligible], codes[eligible], TOP_K, largest=True)]
     stocks = [
         {"stock_id": rows[int(index)][0], "stock_name": rows[int(index)][1], "rank": rank, "score": float(scores[int(index)])}
         for rank, index in enumerate(selected, 1)
@@ -90,6 +97,11 @@ def build_watchlist(snapshot, signal_date: str) -> dict:
         "input_hash": snapshot.input_manifest_hash,
         "eligible_stock_count": len(rows),
     }
+    if price_first:
+        content.update(setup="PRICE_FIRST_TOP30_RESEARCH", maximum_signal_close=190,
+                       price_eligible_count=len(eligible_indices))
+        content["config_hash"] = _digest(_canonical({"baseline": content["config_hash"],
+                                                     "maximum_signal_close": 190}))
     return content
 
 

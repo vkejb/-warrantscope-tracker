@@ -1,0 +1,226 @@
+{
+  "schema_version": "1",
+  "signal_date": "20261208",
+  "setup": "PRICE_FIRST_TOP30_RESEARCH",
+  "mode": "SHADOW_ONLY",
+  "stocks": [
+    {
+      "stock_id": "6140",
+      "stock_name": "訊達",
+      "rank": 1,
+      "score": 0.09634467212216119,
+      "prior_close": 41.5
+    },
+    {
+      "stock_id": "6925",
+      "stock_name": "意藍",
+      "rank": 2,
+      "score": 0.09009777163817898,
+      "prior_close": 115.0
+    },
+    {
+      "stock_id": "3701",
+      "stock_name": "大眾控",
+      "rank": 3,
+      "score": 0.08558208510858206,
+      "prior_close": 64.1
+    },
+    {
+      "stock_id": "3691",
+      "stock_name": "碩禾",
+      "rank": 4,
+      "score": 0.08331948743197608,
+      "prior_close": 130.0
+    },
+    {
+      "stock_id": "6221",
+      "stock_name": "晉泰",
+      "rank": 5,
+      "score": 0.08281030178991641,
+      "prior_close": 37.65
+    },
+    {
+      "stock_id": "2413",
+      "stock_name": "環科",
+      "rank": 6,
+      "score": 0.08245691215458106,
+      "prior_close": 58.0
+    },
+    {
+      "stock_id": "3715",
+      "stock_name": "定穎投控",
+      "rank": 7,
+      "score": 0.08226086924261637,
+      "prior_close": 144.5
+    },
+    {
+      "stock_id": "4577",
+      "stock_name": "達航科技",
+      "rank": 8,
+      "score": 0.08214325310797264,
+      "prior_close": 94.0
+    },
+    {
+      "stock_id": "2468",
+      "stock_name": "華經",
+      "rank": 9,
+      "score": 0.08175318746615039,
+      "prior_close": 68.1
+    },
+    {
+      "stock_id": "3605",
+      "stock_name": "宏致",
+      "rank": 10,
+      "score": 0.08166757001999503,
+      "prior_close": 111.5
+    },
+    {
+      "stock_id": "5230",
+      "stock_name": "雷笛克光學",
+      "rank": 11,
+      "score": 0.0814389881626782,
+      "prior_close": 30.2
+    },
+    {
+      "stock_id": "6708",
+      "stock_name": "天擎",
+      "rank": 12,
+      "score": 0.08123668573643644,
+      "prior_close": 54.7
+    },
+    {
+      "stock_id": "5202",
+      "stock_name": "力新",
+      "rank": 13,
+      "score": 0.08041810103397681,
+      "prior_close": 15.85
+    },
+    {
+      "stock_id": "3441",
+      "stock_name": "聯一光",
+      "rank": 14,
+      "score": 0.08023295157423857,
+      "prior_close": 154.5
+    },
+    {
+      "stock_id": "3624",
+      "stock_name": "光頡",
+      "rank": 15,
+      "score": 0.07990578004739227,
+      "prior_close": 93.2
+    },
+    {
+      "stock_id": "4927",
+      "stock_name": "泰鼎-KY",
+      "rank": 16,
+      "score": 0.07990362535633441,
+      "prior_close": 44.05
+    },
+    {
+      "stock_id": "3498",
+      "stock_name": "陽程",
+      "rank": 17,
+      "score": 0.07982350290067057,
+      "prior_close": 165.5
+    },
+    {
+      "stock_id": "4903",
+      "stock_name": "聯光通",
+      "rank": 18,
+      "score": 0.07978192263616511,
+      "prior_close": 45.4
+    },
+    {
+      "stock_id": "5457",
+      "stock_name": "宣德",
+      "rank": 19,
+      "score": 0.07967200975059054,
+      "prior_close": 30.8
+    },
+    {
+      "stock_id": "2355",
+      "stock_name": "敬鵬",
+      "rank": 20,
+      "score": 0.07962881864995025,
+      "prior_close": 67.6
+    },
+    {
+      "stock_id": "6148",
+      "stock_name": "驊宏資",
+      "rank": 21,
+      "score": 0.07961045395619512,
+      "prior_close": 47.1
+    },
+    {
+      "stock_id": "1815",
+      "stock_name": "富喬",
+      "rank": 22,
+      "score": 0.07956722302638498,
+      "prior_close": 113.5
+    },
+    {
+      "stock_id": "3354",
+      "stock_name": "律勝",
+      "rank": 23,
+      "score": 0.07890013397569821,
+      "prior_close": 27.15
+    },
+    {
+      "stock_id": "5475",
+      "stock_name": "德宏",
+      "rank": 24,
+      "score": 0.07867880682949151,
+      "prior_close": 145.0
+    },
+    {
+      "stock_id": "2221",
+      "stock_name": "大甲",
+      "rank": 25,
+      "score": 0.07830727584774681,
+      "prior_close": 122.0
+    },
+    {
+      "stock_id": "5013",
+      "stock_name": "強新",
+      "rank": 26,
+      "score": 0.07788026836147105,
+      "prior_close": 42.1
+    },
+    {
+      "stock_id": "1569",
+      "stock_name": "濱川",
+      "rank": 27,
+      "score": 0.07784000837069806,
+      "prior_close": 77.7
+    },
+    {
+      "stock_id": "8042",
+      "stock_name": "金山電",
+      "rank": 28,
+      "score": 0.07780280289016198,
+      "prior_close": 80.7
+    },
+    {
+      "stock_id": "3287",
+      "stock_name": "廣寰科",
+      "rank": 29,
+      "score": 0.07755566079274318,
+      "prior_close": 41.8
+    },
+    {
+      "stock_id": "2465",
+      "stock_name": "麗臺",
+      "rank": 30,
+      "score": 0.07720296640289086,
+      "prior_close": 123.0
+    }
+  ],
+  "model_hash": "a943b58962b0e19e2830a700cd7ed1d32a8dc338be79652126e13be82b114ccd",
+  "model_spec_hash": "95c56676f79a98fb8a48324d2777294f727f76327c815674b96c29810d9d057d",
+  "config_hash": "83ecd0e2b6214a3883f7dcd22e825d7f3d310b83746976b8f9503a4680e28a03",
+  "input_hash": "a2f78c6c9b81b96366fd720d5522a44bff0e6670a4a7f5b131eabe2a0237ff02",
+  "eligible_stock_count": 454,
+  "maximum_signal_close": 190,
+  "price_eligible_count": 373,
+  "baseline_seal_hash": "b5f57edfd65da32f12492e709f12d5265fb3a22c84b4d7643094c445174ccc4d"
+}

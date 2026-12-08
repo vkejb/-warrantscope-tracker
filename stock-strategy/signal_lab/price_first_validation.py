@@ -1,0 +1,112 @@
+"""Compare both lists on one archived session using the same slope/volume strategy."""
+import argparse
+from collections import defaultdict
+from datetime import datetime, time
+from hashlib import sha256
+import json
+from math import ceil
+from pathlib import Path
+
+from .retest_shadow import PairedReplay
+from .strategy_replay import Replay, SessionReader, TAIPEI, _tick_size, canonical_bytes
+
+
+class VolumeReplay(PairedReplay):
+    def __init__(self, names):
+        super().__init__(names)
+        self.bars = defaultdict(dict)
+        self.received = defaultdict(set)
+
+    def event(self, at, kind, quote):
+        symbol = quote["stock_id"]
+        if kind == "books":
+            super().event(at, kind, quote)
+            if quote.get("buy_prices") and quote.get("sell_prices"):
+                self.received[symbol].add(kind)
+            return
+        Replay.event(self, at, kind, quote)
+        if int(quote["serial_no"]) <= 0 or not "09:00" <= quote["quote_time"] < "13:31":
+            return
+        volume, price = float(quote["deal_volume"]), float(quote["deal_price"])
+        if volume <= 0 or price <= 0:
+            return
+        self.received[symbol].add(kind)
+        stamp = datetime.combine(at.date(), time.fromisoformat(quote["quote_time"]), TAIPEI)
+        # Right-closed receipt-time windows. One late print invalidates its window.
+        bar = self.bars[symbol].setdefault(ceil(at.timestamp() / 30), [0.0, 0.0, True])
+        bar[0] += volume
+        bar[1] += price * volume
+        bar[2] &= 0 <= (at - stamp).total_seconds() <= 5
+
+    @staticmethod
+    def mean_price(bars, start, stop):
+        window = [bars[i] for i in range(start, stop) if i in bars]
+        if window and all(bar[2] for bar in window):
+            return sum(bar[1] for bar in window) / sum(bar[0] for bar in window)
+        return None
+
+    def signal(self, candidate, at, limit):
+        if candidate.get("study") != "pullback" or candidate["signal_price"] > 190 or at.time() < time(9, 12):
+            return
+        symbol, side = candidate["stock_id"], candidate["side"]
+        k = int(at.timestamp() / 30)
+        bars = self.bars[symbol]
+        if not all(i in bars and bars[i][2] for i in (k - 1, k)) or bars[k][0] <= bars[k - 1][0]:
+            return
+        older = self.mean_price(bars, k - 23, k - 13)
+        newer = self.mean_price(bars, k - 13, k - 3)
+        long = side == "LONG"
+        if older is None or newer is None or (newer - older) * (1 if long else -1) <= 1e-8:
+            return
+        book = self.engine._states[symbol].latest_book
+        ref = book["best_ask" if long else "best_bid"]
+        tick = _tick_size(ref - 0.000001 if long else ref)
+        row = dict(symbol=symbol, name=candidate["stock_name"], side=side, signal_at=at.isoformat(),
+                   limit=round(ref - tick if long else ref + tick, 2), entered=None, entry=None,
+                   exited=None, exit=None, triggered=None, reason=None, net=None)
+        self.rows.append(row)
+        self.pending[symbol].append((at, 30, row))
+        self.exit_quotes.setdefault(symbol, [])
+
+
+def replay(run, selection):
+    watch = json.loads((run / "watchlist.json").read_bytes())
+    evidence = json.loads((run.parent.parent / "session_analyses" / run.name / "session_manifest.json").read_bytes())
+    manifest = json.loads((run / "run_manifest.json").read_bytes())
+    digest = evidence.pop("analysis_hash")
+    if (sha256(canonical_bytes(evidence)).hexdigest() != digest or evidence["source_run_id"] != run.name
+            or evidence["coverage_status"] != "FULL_SESSION" or not evidence["stream_coverage_pass"]
+            or manifest["status"] != "COMPLETE" or manifest["event_counts"]["callback_errors"] != 0
+            or not watch.get("stage_a_quotes_enabled", True)):
+        raise ValueError("Incomplete or unverified session")
+    old = {r["stock_id"] for r in watch["stocks"]}
+    new = {r["stock_id"] for r in selection["stocks"]}
+    if (selection["setup"] != "PRICE_FIRST_TOP30_RESEARCH" or len(new) != 30 or len(old) != 30
+            or any(not 0 < s["prior_close"] <= 190 for s in selection["stocks"])
+            or selection["signal_date"] != watch["signal_date"] or watch["signal_date"] >= run.name[:8]
+            or selection["baseline_seal_hash"] != watch["stage_a_seal_hash"]):
+        raise ValueError("Watchlist identity or date mismatch")
+    reader = SessionReader(run, "lots")
+    symbols = old | new
+    reader.sources = [(s, k) for s, k in reader.sources if s.symbols & symbols]
+    for stream, _ in reader.sources:
+        stream.symbols &= symbols
+    reader.engine = study = VolumeReplay({s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}})
+    reader.refresh()
+    if not reader.closed or reader.gaps or evidence["source_manifest_hash"] != reader.manifest_hash:
+        raise ValueError("Incomplete quote archive")
+    study.finalize()
+    observed = {s for s, kinds in study.received.items() if kinds == {"ticks", "books"}}
+    return dict(run=run.name, analysis_hash=digest, selection_hash=sha256(canonical_bytes(selection)).hexdigest(),
+                retained=sorted(old & new), added=sorted(new - old), removed=sorted(old - new),
+                missing_streams=sorted(symbols - observed),
+                serial_gaps={s: study.vwaps[s].gap_at for s in observed if study.vwaps[s].gap_at},
+                rows=study.rows)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("run", type=Path)
+    parser.add_argument("selection", type=Path)
+    args = parser.parse_args()
+    print(json.dumps(replay(args.run, json.loads(args.selection.read_bytes())), ensure_ascii=False, indent=2))
