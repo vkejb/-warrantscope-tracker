@@ -86,22 +86,27 @@ def replay(run, selection):
             or selection["signal_date"] != watch["signal_date"] or watch["signal_date"] >= run.name[:8]
             or selection["baseline_seal_hash"] != watch["stage_a_seal_hash"]):
         raise ValueError("Watchlist identity or date mismatch")
-    reader = SessionReader(run, "lots")
     symbols = old | new
-    reader.sources = [(s, k) for s, k in reader.sources if s.symbols & symbols]
-    for stream, _ in reader.sources:
-        stream.symbols &= symbols
-    reader.engine = study = VolumeReplay({s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}})
-    reader.refresh()
-    if not reader.closed or reader.gaps or evidence["source_manifest_hash"] != reader.manifest_hash:
-        raise ValueError("Incomplete quote archive")
-    study.finalize()
-    observed = {s for s, kinds in study.received.items() if kinds == {"ticks", "books"}}
+    study, observed = replay_symbols(run, symbols, evidence["source_manifest_hash"])
     return dict(run=run.name, analysis_hash=digest, selection_hash=sha256(canonical_bytes(selection)).hexdigest(),
                 retained=sorted(old & new), added=sorted(new - old), removed=sorted(old - new),
                 missing_streams=sorted(symbols - observed),
                 serial_gaps={s: study.vwaps[s].gap_at for s in observed if study.vwaps[s].gap_at},
                 rows=study.rows)
+
+
+def replay_symbols(run, symbols, manifest_hash):
+    reader = SessionReader(run, "lots")
+    reader.sources = [(s, k) for s, k in reader.sources if s.symbols & symbols]
+    for stream, _ in reader.sources:
+        stream.symbols &= symbols
+    reader.engine = study = VolumeReplay({s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}})
+    reader.refresh()
+    if not reader.closed or reader.gaps or manifest_hash != reader.manifest_hash:
+        raise ValueError("Incomplete quote archive")
+    study.finalize()
+    observed = {s for s, kinds in study.received.items() if kinds == {"ticks", "books"}}
+    return study, observed
 
 
 if __name__ == "__main__":

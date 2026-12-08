@@ -8,7 +8,7 @@ from prospective_shadow_v01.market_data_provider import ExistingDailyDataProvide
 from .watchlist import _canonical, _digest, build_watchlist
 
 
-def compare(audit_path, seal_path, calendar=None):
+def load_sealed_snapshot(audit_path, seal_path, calendar=None):
     audit = json.loads(audit_path.read_bytes())
     seal = json.loads(seal_path.read_bytes())
     day = seal["signal_date"]
@@ -48,6 +48,12 @@ def compare(audit_path, seal_path, calendar=None):
         raise ValueError("Original Top30 ranking did not reproduce")
     if baseline["model_hash"] != seal["model_hash"] or baseline["config_hash"] != seal["config_hash"]:
         raise ValueError("Original ranking identity differs")
+    return snapshot, seal
+
+
+def compare(audit_path, seal_path, calendar=None):
+    snapshot, seal = load_sealed_snapshot(audit_path, seal_path, calendar)
+    day = seal["signal_date"]
     result = build_watchlist(snapshot, day, price_first=True)
     result["baseline_seal_hash"] = seal["seal_hash"]
     closes = {stock.code: stock.bars[-1].close for stock in snapshot.prepared_stocks
