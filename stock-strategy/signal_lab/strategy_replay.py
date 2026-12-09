@@ -127,6 +127,9 @@ class Replay:
             else:
                 self.signal(c, at, price)
 
+    def accepts_vwap_spread(self, bid, ask, spread):
+        return 0 <= spread <= SPEC["maximum_spread_bps"]
+
     def vwap_signals(self, at):
         for sym, series in self.vwaps.items():
             if sym.startswith("00"):
@@ -146,7 +149,7 @@ class Replay:
                 continue
             bid, ask = book["best_bid"], book["best_ask"]
             spread = (ask-bid) / ((ask+bid)/2) * 10000
-            if not 0 <= spread <= SPEC["maximum_spread_bps"]:
+            if not self.accepts_vwap_spread(bid, ask, spread):
                 continue
             for study, side in candidates:
                 limit = ask+_tick_size(ask) if side == "LONG" else max(_tick_size(bid), bid-_tick_size(bid))
