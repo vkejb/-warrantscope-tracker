@@ -12,12 +12,16 @@ from .strategy_replay import SessionReader, SPEC, TAIPEI, _tick_size, canonical_
 
 
 class ClockOpeningReplay(VolumeReplay):
-    def __init__(self, names):
+    def __init__(self, names, *, recovery=False):
         super().__init__(names)
         self.offsets = defaultdict(dict)
         self.clock_adjustments = defaultdict(int)
         self.opening_bars = defaultdict(dict)
         self.breakouts = {}
+        self.recovery = recovery
+        self.active_ranges = {}
+        self.first_ready = {}
+        self.range_resets = defaultdict(int)
 
     def pattern_stamp(self, at, stamp, quote):
         symbol = quote["stock_id"]
@@ -41,7 +45,8 @@ class ClockOpeningReplay(VolumeReplay):
         fresh = 0 <= corrected_lag <= 5 and raw_lag <= 5
         if fresh and raw_lag < 0:
             self.clock_adjustments[symbol] += 1
-        if time(9) <= at.time() <= time(9, 5):
+        range_end = time(9, 12) if self.recovery else time(9, 5)
+        if time(9) <= at.time() <= range_end:
             window = ceil(at.timestamp() / 30)
             bar = self.opening_bars[symbol].setdefault(window, [price, price, True])
             bar[0] = min(bar[0], price)
@@ -56,12 +61,34 @@ class ClockOpeningReplay(VolumeReplay):
                 if stale < bucket - 1:
                     del recent[stale]
 
+    def opening_range(self, symbol, at, opening_end, now, usable):
+        bars = self.opening_bars[symbol]
+        if not self.recovery:
+            initial = [bars.get(k) for k in range(opening_end - 9, opening_end + 1)]
+            if usable and all(b is not None and b[2] for b in initial):
+                return min(b[0] for b in initial), max(b[1] for b in initial)
+            return None
+        if not usable:
+            if self.active_ranges.pop(symbol, None) is not None:
+                self.range_resets[symbol] += 1
+            self.breakouts.pop(symbol, None)
+            return None
+        if symbol not in self.active_ranges:
+            initial = [bars.get(k) for k in range(now - 3, now + 1)]
+            if all(b is not None and b[2] for b in initial):
+                self.active_ranges[symbol] = (min(b[0] for b in initial), max(b[1] for b in initial))
+                self.first_ready.setdefault(symbol, at.isoformat())
+            # The checkpoint that establishes a range cannot also break it.
+            return None
+        return self.active_ranges[symbol]
+
     def vwap_signals(self, at):
         before = len(self.rows)
         super().vwap_signals(at)
         for row in self.rows[before:]:
             row["mode"] = "clock"
-        if not time(9, 5, 30) <= at.time() < time(9, 12):
+        start = time(9, 5) if self.recovery else time(9, 5, 30)
+        if not start <= at.time() < time(9, 12):
             return
         opening_end = int(at.replace(hour=9, minute=5, second=0, microsecond=0).timestamp() / 30)
         now = int(at.timestamp() / 30)
@@ -69,13 +96,13 @@ class ClockOpeningReplay(VolumeReplay):
             if not series.valid or not series.windows or symbol.startswith("00"):
                 continue
             window = series.windows[-1]
-            if window.end != now or not window.clean or not 0 <= (at - series.stamp).total_seconds() <= 5:
+            usable = window.end == now and window.clean and 0 <= (at - series.stamp).total_seconds() <= 5
+            if self.breakouts.get(symbol, (None,))[0] == "DONE":
                 continue
-            bars = self.opening_bars[symbol]
-            initial = [bars.get(k) for k in range(opening_end - 9, opening_end + 1)]
-            if any(b is None or not b[2] for b in initial):
+            bounds = self.opening_range(symbol, at, opening_end, now, usable)
+            if bounds is None:
                 continue
-            low, high = min(b[0] for b in initial), max(b[1] for b in initial)
+            low, high = bounds
             prior = self.breakouts.get(symbol)
             if prior is None:
                 if window.close > high or window.close < low:
@@ -100,10 +127,10 @@ class ClockOpeningReplay(VolumeReplay):
             spread = (ask - bid) / ((ask + bid) / 2) * 10000
             if self.accepts_vwap_spread(bid, ask, spread):
                 self.queue_entry(symbol, side, self.engine._states[symbol].stock_name, at)
-                self.rows[-1].update(mode="opening", opening_level=level)
+                self.rows[-1].update(mode="recovery" if self.recovery else "opening", opening_level=level)
 
 
-def study(run, symbols=None):
+def study(run, symbols=None, *, recovery=False):
     watch = json.loads((run / "watchlist.json").read_bytes())
     manifest = json.loads((run / "run_manifest.json").read_bytes())
     source = json.loads((run.parent.parent / "session_analyses" / run.name / "session_manifest.json").read_bytes())
@@ -119,7 +146,7 @@ def study(run, symbols=None):
     for stream, _ in reader.sources:
         stream.symbols &= symbols
     names = {s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}}
-    reader.engine = replay = ClockOpeningReplay(names)
+    reader.engine = replay = ClockOpeningReplay(names, recovery=recovery)
     reader.refresh()
     if not reader.closed or reader.gaps or reader.manifest_hash != manifest["manifest_hash"]:
         raise ValueError("Incomplete stock replay")
@@ -127,12 +154,14 @@ def study(run, symbols=None):
     return dict(run=run.name, analysis_hash=digest, rows=replay.rows,
                 missing=sorted(s for s in symbols if replay.received[s] != {"ticks", "books"}),
                 gaps={s: v.gap_at for s, v in replay.vwaps.items() if v.gap_at},
-                adjusted_ticks=replay.clock_adjustments)
+                adjusted_ticks=replay.clock_adjustments, first_ready=replay.first_ready,
+                range_resets=replay.range_resets)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("--symbols", nargs="+")
+    parser.add_argument("--recovery", action="store_true")
     args = parser.parse_args()
-    print(json.dumps(study(args.run, set(args.symbols) if args.symbols else None), ensure_ascii=False))
+    print(json.dumps(study(args.run, set(args.symbols) if args.symbols else None, recovery=args.recovery), ensure_ascii=False))
