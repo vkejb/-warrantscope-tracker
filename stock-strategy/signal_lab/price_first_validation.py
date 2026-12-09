@@ -12,8 +12,11 @@ from .strategy_replay import Replay, SessionReader, TAIPEI, _tick_size, canonica
 
 
 class VolumeReplay(PairedReplay):
-    def __init__(self, names):
+    def __init__(self, names, *, mean_clock_tolerance_ms=0):
         super().__init__(names)
+        if mean_clock_tolerance_ms not in (0, 10):
+            raise ValueError("Supported VWAP clock tolerances are 0 and 10 milliseconds")
+        self.mean_clock_tolerance_seconds = mean_clock_tolerance_ms / 1000
         self.bars = defaultdict(dict)
         self.received = defaultdict(set)
 
@@ -32,16 +35,18 @@ class VolumeReplay(PairedReplay):
             return
         self.received[symbol].add(kind)
         stamp = datetime.combine(at.date(), time.fromisoformat(quote["quote_time"]), TAIPEI)
-        # Right-closed receipt-time windows. One late print invalidates its window.
-        bar = self.bars[symbol].setdefault(ceil(at.timestamp() / 30), [0.0, 0.0, True])
+        # Receipt-time bars keep separate freshness flags for rebound volume and the five-minute means.
+        bar = self.bars[symbol].setdefault(ceil(at.timestamp() / 30), [0.0, 0.0, True, True])
         bar[0] += volume
         bar[1] += price * volume
-        bar[2] &= 0 <= (at - stamp).total_seconds() <= 5
+        lag = (at - stamp).total_seconds()
+        bar[2] &= 0 <= lag <= 5
+        bar[3] &= -self.mean_clock_tolerance_seconds <= lag <= 5
 
     @staticmethod
     def mean_price(bars, start, stop):
         window = [bars[i] for i in range(start, stop) if i in bars]
-        if window and all(bar[2] for bar in window):
+        if window and all(bar[3] for bar in window):
             return sum(bar[1] for bar in window) / sum(bar[0] for bar in window)
         return None
 
@@ -69,7 +74,7 @@ class VolumeReplay(PairedReplay):
         self.exit_quotes.setdefault(symbol, [])
 
 
-def replay(run, selection):
+def replay(run, selection, *, mean_clock_tolerance_ms=0):
     watch = json.loads((run / "watchlist.json").read_bytes())
     evidence = json.loads((run.parent.parent / "session_analyses" / run.name / "session_manifest.json").read_bytes())
     manifest = json.loads((run / "run_manifest.json").read_bytes())
@@ -87,7 +92,8 @@ def replay(run, selection):
             or selection["baseline_seal_hash"] != watch["stage_a_seal_hash"]):
         raise ValueError("Watchlist identity or date mismatch")
     symbols = old | new
-    study, observed = replay_symbols(run, symbols, evidence["source_manifest_hash"])
+    study, observed = replay_symbols(run, symbols, evidence["source_manifest_hash"],
+                                     mean_clock_tolerance_ms=mean_clock_tolerance_ms)
     return dict(run=run.name, analysis_hash=digest, selection_hash=sha256(canonical_bytes(selection)).hexdigest(),
                 retained=sorted(old & new), added=sorted(new - old), removed=sorted(old - new),
                 missing_streams=sorted(symbols - observed),
@@ -95,12 +101,13 @@ def replay(run, selection):
                 rows=study.rows)
 
 
-def replay_symbols(run, symbols, manifest_hash):
+def replay_symbols(run, symbols, manifest_hash, *, mean_clock_tolerance_ms=0):
     reader = SessionReader(run, "lots")
     reader.sources = [(s, k) for s, k in reader.sources if s.symbols & symbols]
     for stream, _ in reader.sources:
         stream.symbols &= symbols
-    reader.engine = study = VolumeReplay({s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}})
+    names = {s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}}
+    reader.engine = study = VolumeReplay(names, mean_clock_tolerance_ms=mean_clock_tolerance_ms)
     reader.refresh()
     if not reader.closed or reader.gaps or manifest_hash != reader.manifest_hash:
         raise ValueError("Incomplete quote archive")
@@ -113,5 +120,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("run", type=Path)
     parser.add_argument("selection", type=Path)
+    parser.add_argument("--mean-clock-tolerance-ms", type=int, choices=(0, 10), default=0)
     args = parser.parse_args()
-    print(json.dumps(replay(args.run, json.loads(args.selection.read_bytes())), ensure_ascii=False, indent=2))
+    print(json.dumps(replay(args.run, json.loads(args.selection.read_bytes()),
+                            mean_clock_tolerance_ms=args.mean_clock_tolerance_ms), ensure_ascii=False, indent=2))
