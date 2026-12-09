@@ -215,6 +215,9 @@ class Replay:
         if not positions:
             del self.active[sym]
 
+    def pattern_stamp(self, at, stamp, quote):
+        return stamp
+
     def event(self, at, kind, q):
         sym = q["stock_id"]
         if kind == "ticks":
@@ -226,7 +229,7 @@ class Replay:
                 self.engine.record_exit_price_limits(sym, at=stamp, received_at=at,
                     lower_limit=q["sell_price"], upper_limit=q["buy_price"])
                 return
-            self.vwaps[sym].observe(at, stamp, q)
+            self.vwaps[sym].observe(at, self.pattern_stamp(at, stamp, q), q)
             self.engine.record_exit_quote(sym,at=stamp,received_at=at,bid=q["buy_price"],ask=q["sell_price"])
             accepted = self.engine.record_tick(sym,at=stamp,received_at=at,price=q["deal_price"],
                     volume=q["deal_volume"],bid=q["buy_price"],ask=q["sell_price"],

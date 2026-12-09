@@ -39,7 +39,7 @@ class VolumeReplay(PairedReplay):
         bar = self.bars[symbol].setdefault(ceil(at.timestamp() / 30), [0.0, 0.0, True, True])
         bar[0] += volume
         bar[1] += price * volume
-        lag = (at - stamp).total_seconds()
+        lag = (at - self.pattern_stamp(at, stamp, quote)).total_seconds()
         bar[2] &= 0 <= lag <= 5
         bar[3] &= -self.mean_clock_tolerance_seconds <= lag <= 5
 
@@ -63,10 +63,14 @@ class VolumeReplay(PairedReplay):
         long = side == "LONG"
         if older is None or newer is None or (newer - older) * (1 if long else -1) <= 1e-8:
             return
+        self.queue_entry(symbol, side, candidate["stock_name"], at)
+
+    def queue_entry(self, symbol, side, name, at):
+        long = side == "LONG"
         book = self.engine._states[symbol].latest_book
         ref = book["best_ask" if long else "best_bid"]
         tick = _tick_size(ref - 0.000001 if long else ref)
-        row = dict(symbol=symbol, name=candidate["stock_name"], side=side, signal_at=at.isoformat(),
+        row = dict(symbol=symbol, name=name, side=side, signal_at=at.isoformat(),
                    limit=round(ref - tick if long else ref + tick, 2), entered=None, entry=None,
                    exited=None, exit=None, triggered=None, reason=None, net=None)
         self.rows.append(row)
