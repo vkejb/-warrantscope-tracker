@@ -130,7 +130,7 @@ class ClockOpeningReplay(VolumeReplay):
                 self.rows[-1].update(mode="recovery" if self.recovery else "opening", opening_level=level)
 
 
-def study(run, symbols=None, *, recovery=False):
+def study(run, symbols=None, *, recovery=False, replay_type=ClockOpeningReplay):
     watch = json.loads((run / "watchlist.json").read_bytes())
     manifest = json.loads((run / "run_manifest.json").read_bytes())
     source = json.loads((run.parent.parent / "session_analyses" / run.name / "session_manifest.json").read_bytes())
@@ -146,7 +146,7 @@ def study(run, symbols=None, *, recovery=False):
     for stream, _ in reader.sources:
         stream.symbols &= symbols
     names = {s: reader.names[s] for s in symbols & reader.names.keys() | {"0050"}}
-    reader.engine = replay = ClockOpeningReplay(names, recovery=recovery)
+    reader.engine = replay = replay_type(names, recovery=recovery)
     reader.refresh()
     if not reader.closed or reader.gaps or reader.manifest_hash != manifest["manifest_hash"]:
         raise ValueError("Incomplete stock replay")
