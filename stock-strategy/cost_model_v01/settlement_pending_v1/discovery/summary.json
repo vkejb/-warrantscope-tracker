@@ -1,0 +1,158 @@
+{
+  "expanded_shadow_universe_v01": {
+    "closed_pairs": 12,
+    "decision": "DISCOVERY_ONLY_ACTUAL_FEES_PENDING",
+    "main_minus_legacy_ci": [
+      0.0,
+      0.0
+    ],
+    "tracks": {
+      "legacy_net": {
+        "ev": -1758.4166666666667,
+        "longest_loss_streak": 3,
+        "max_drawdown": 21101.0,
+        "mean_loss": -3230.222222222222,
+        "mean_win": 2657.0,
+        "n": 12,
+        "profit_factor": 0.2741813428728674,
+        "total": -21101.0,
+        "win_rate": 0.25,
+        "without_best_1_ev": -2246.6363636363635,
+        "without_best_3_ev": -3230.222222222222,
+        "without_best_third_ev": -3572.625
+      },
+      "main_net": {
+        "ev": -1758.4166666666667,
+        "longest_loss_streak": 3,
+        "max_drawdown": 21101.0,
+        "mean_loss": -3230.222222222222,
+        "mean_win": 2657.0,
+        "n": 12,
+        "profit_factor": 0.2741813428728674,
+        "total": -21101.0,
+        "win_rate": 0.25,
+        "without_best_1_ev": -2246.6363636363635,
+        "without_best_3_ev": -3230.222222222222,
+        "without_best_third_ev": -3572.625
+      },
+      "stress_net": {
+        "ev": -2206.5,
+        "longest_loss_streak": 3,
+        "max_drawdown": 26478.0,
+        "mean_loss": -3670.777777777778,
+        "mean_win": 2186.3333333333335,
+        "n": 12,
+        "profit_factor": 0.19853497593607167,
+        "total": -26478.0,
+        "win_rate": 0.25,
+        "without_best_1_ev": -2691.7272727272725,
+        "without_best_3_ev": -3670.777777777778,
+        "without_best_third_ev": -4018.625
+      }
+    },
+    "upstream_signal_count": null
+  },
+  "external_wait_LONG": {
+    "closed_pairs": 2,
+    "decision": "DISCOVERY_ONLY_ACTUAL_FEES_PENDING",
+    "main_minus_legacy_ci": [
+      75.41963749998183,
+      155.77623750000168
+    ],
+    "tracks": {
+      "legacy_net": {
+        "ev": -448.64793749999177,
+        "longest_loss_streak": 2,
+        "max_drawdown": 897.2958749999835,
+        "mean_loss": -448.64793749999177,
+        "mean_win": null,
+        "n": 2,
+        "profit_factor": -0.0,
+        "total": -897.2958749999835,
+        "win_rate": 0.0,
+        "without_best_1_ev": -655.7696374999819,
+        "without_best_3_ev": null,
+        "without_best_third_ev": -655.7696374999819
+      },
+      "main_net": {
+        "ev": -333.05,
+        "longest_loss_streak": 2,
+        "max_drawdown": 666.1,
+        "mean_loss": -333.05,
+        "mean_win": null,
+        "n": 2,
+        "profit_factor": -0.0,
+        "total": -666.1,
+        "win_rate": 0.0,
+        "without_best_1_ev": -580.35,
+        "without_best_3_ev": null,
+        "without_best_third_ev": -580.35
+      },
+      "stress_net": {
+        "ev": -600.549999999985,
+        "longest_loss_streak": 2,
+        "max_drawdown": 1201.09999999997,
+        "mean_loss": -600.549999999985,
+        "mean_win": null,
+        "n": 2,
+        "profit_factor": -0.0,
+        "total": -1201.09999999997,
+        "win_rate": 0.0,
+        "without_best_1_ev": -752.34999999999,
+        "without_best_3_ev": null,
+        "without_best_third_ev": -752.34999999999
+      }
+    },
+    "upstream_signal_count": null
+  },
+  "paper_shadow_v01": {
+    "closed_pairs": 1,
+    "decision": "DISCOVERY_ONLY_ACTUAL_FEES_PENDING",
+    "main_minus_legacy_ci": null,
+    "tracks": {
+      "legacy_net": {
+        "ev": 2885.0,
+        "longest_loss_streak": 0,
+        "max_drawdown": 0,
+        "mean_loss": null,
+        "mean_win": 2885.0,
+        "n": 1,
+        "profit_factor": null,
+        "total": 2885.0,
+        "win_rate": 1.0,
+        "without_best_1_ev": null,
+        "without_best_3_ev": null,
+        "without_best_third_ev": null
+      },
+      "main_net": {
+        "ev": 2885.0,
+        "longest_loss_streak": 0,
+        "max_drawdown": 0,
+        "mean_loss": null,
+        "mean_win": 2885.0,
+        "n": 1,
+        "profit_factor": null,
+        "total": 2885.0,
+        "win_rate": 1.0,
+        "without_best_1_ev": null,
+        "without_best_3_ev": null,
+        "without_best_third_ev": null
+      },
+      "stress_net": {
+        "ev": 2464.0,
+        "longest_loss_streak": 0,
+        "max_drawdown": 0,
+        "mean_loss": null,
+        "mean_win": 2464.0,
+        "n": 1,
+        "profit_factor": null,
+        "total": 2464.0,
+        "win_rate": 1.0,
+        "without_best_1_ev": null,
+        "without_best_3_ev": null,
+        "without_best_third_ev": null
+      }
+    },
+    "upstream_signal_count": null
+  }
+}

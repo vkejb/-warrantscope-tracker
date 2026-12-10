@@ -1,0 +1,1489 @@
+{
+  "inputs": {
+    "trial_ledger_v01/archived_endpoints_v1/discovery/summary.json": "b385114b8294ba7d574e4852f815cc809e48d6b4e5c9e69c7b963470c6aa837f",
+    "trial_ledger_v01/archived_endpoints_v1/link_ledger.py": "8f85bf203cff8879f026e80a3105351c1d412583f539c3da68398c2c88804780",
+    "trial_ledger_v01/discovery/results.json": "d98dd86685d0c400ac7e1a10a8593dc4d6dbb5a89c4d05f2a9a4ef91917a9749"
+  },
+  "rows": [
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1799.4642857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "869e08a590ab515e56cf2274adacea3ba50a2a904f1272d72ac19b7c48b3837c",
+      "variant": "CURRENT_BASELINE"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1070.7142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "e453578034b4801cbe25f2cdfa6058fb47011954f705c3b99a626e22c1e08eed",
+      "variant": "EARLY_FAILURE_120S_REFERENCE"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1592.75,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "f7c94377f3c7f498823b249c2bed29d8e5af55d9358ad4805644f5a9ad7ea841",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1222.1785714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "ea3faa7f391697ff968cedfdb4b16619f25a9292f8dae1db56fe6bbbe89ba178",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1574.857142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "f9f337bda535c42b40019d8e1ce90129e937c4abd3d409fbac2ca19aadea2afa",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1455.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "18331524119c6c632a3502c174aafda59d305b417b4229b9cdceaaf610ecd345",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1225.7142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "626432fe99f3cea9dc1a151d87964e7a1d98bcb208f49e6c792cfba4173e78bb",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1428.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "c02734a1fc93c9e8ca053bc0024d68856d666155e1f9611c707a1adaccf85aa7",
+      "variant": "PATH_LOSS_20PCT_R_MFE_10PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1592.75,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "f8e5eb98633df8ecd7d2c56ace8b5bbfeba44cc1d7b9e4bcb4ae3cb4ccacdd2e",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1222.1785714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "fef41487a12e802555996ed86d0ca3b410b0865c341a12deb80e8abd37ff6aaf",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1482.2142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "037666b86711033b76d49a5126a4947ae626a9e562258f1dc3936942390e6d66",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1455.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "65523550cefd8cf4a55403c5dd5c81eb49f1ade5889bb171d580221fa84baad2",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1140.2142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "cdf124275b9b935e49f368bcc84e8c4336775854af844097430ed133a3d1b379",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1386.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "7b5cfa3c7a065b9d2b27eee7f7d8247a435d25b4bcb1104522c455ff6da527f2",
+      "variant": "PATH_LOSS_20PCT_R_MFE_20PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1485.857142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "2ef2501dc216f486e9cf2e88a8f1e4c8bf1c94248a699fdf34db4efb8d8db78b",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1557.142857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "731d2fe73ea0bb70f703980da88698175eebc0652b591a2eabd25b8ccee213b3",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1375.3214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "49ed54f62cccd4767ef42d15040c19e56c05dba176d3b19bbce30d24d4617063",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1455.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "918d24c2bed9819f2bc1146518cc46939a4167a6887c4c5a336ab4fd5fc3fb42",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1475.1785714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "6b5221deb7502b0090e49887a7c601a1d053a506da86ecb520b0806af713ca04",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1778.0,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "fd12e1d90bf2121065eee4181fbb2f082a5eb66f2f8f6c05dd091f5b787c56e2",
+      "variant": "PATH_LOSS_20PCT_R_MFE_30PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1215.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "fd6044d045f857143e66a4ee0c65948c58d440edfbc1a3af2615b1686bdd7a79",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1229.2857142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "a7552bb7865f8fa42c40341894ea6f45020b92505f8dcc96b6620df9b1917a44",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1218.5714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "7cbd29e547dbc080fc91f452d482a50d5a91d85e4c48ca4303ed48a89cc262cd",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1471.5714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "69e766abd8b657f09fc64c385c500c50e90a05450b084bc40dc2789855420d51",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1232.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "84fe98fceb4d1e9e073e45b362b75f3d3e35354843c6a58d451fea7d39a62837",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1428.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "5595c08667ae94da2cc28c879da7470b36bdc55accb890d837e2c6540e13c713",
+      "variant": "PATH_LOSS_30PCT_R_MFE_10PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1215.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "ff5aa560cf6f5e80ac84bbe0ed7b321cedb4d95a96a6c05c9eacadac2994a3bf",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1229.2857142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "5ef613a4b466e862722b7ef969544ba3af334c5fddc6c3184a85a623bdd319ef",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1133.0714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "f160a1893f00bc4ddacb80d8af5535bb1586b3d3a0bf4eba24b45bb8ab65d5d4",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1471.5714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "a403717625ac1cce3f0c6e13d36e8b9858e8fa85e028ac0292968ce135a9d2fb",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1147.3214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "777e33df5cf95731335c4c41af4916ad9766a751356bf18ecab6b362b4826417",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1386.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "1dd828c0adf9ac21578135ba9cde3503749db9a1377d35669f091686daa8f40f",
+      "variant": "PATH_LOSS_30PCT_R_MFE_20PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1528.607142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "90d09a07abd635dae59284dd9cd7f48d53a1c781084a626c4f1d43bfb46a05ce",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1564.25,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "eb3c83b2ea12b96a35e0c674b6ce23edce927c003eaa8511322ebe12c2c36e07",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1446.642857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "061f5ccf2715717350635f706c0792e5dfe388190c6622cae18ba8b6f250ce21",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1471.5714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "39af9f9378ed40c689340ce5ee7f234cbc46baa175550bcceeb6e08236d930eb",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1482.2857142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "cee4df56e9cb2aef43c468ce442f8b962a4b2c468a3da407df48e93bd9f1fa2b",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1778.0,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "f404d80d7b2209fe8d8ffd32a75be4b7a695b865a730ce68e32b8add0f3ba8e9",
+      "variant": "PATH_LOSS_30PCT_R_MFE_30PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1211.392857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "4d60e5fea1a2a91698d320f34024c5e9b9b24c801889df771511c43801510d89",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1211.392857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "1214cfefeef31f3b2e7de6ef6efd0e35f8b18dfcabbd95a9017994db95131b79",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1257.6785714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "45fe3bc4929c43783a41159c6e9c22dad9bca8e4c0ef4b67f88e463b22101ae9",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1232.75,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "0d46647ab0a6dc824a6494f088b343a6e60959781cbfd46b31c58a9b11a21934",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1264.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "990cbc47907b37b39d42c89df67223944ba1526606b2749db097fd87906be2ea",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1428.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "beaed2433b2622af400509ea852c45db91054e9024bc09d043dd0fe2c2a55f12",
+      "variant": "PATH_LOSS_40PCT_R_MFE_10PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1140.142857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "7b55ea05cbce48ae2267f31afb1a307b15c527ff9e318accf9d3a1d7c010af80",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1140.142857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "7439bdfe316d508ccd29f42daa712277167938bc513174d0f032b6b00af726e4",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1186.4285714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "5e41c42355c2838d95972d9f97d9e68b7bb15c3b62bd86fe67f0a15d944ff1a3",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1161.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "934eb073236509f7c1c6da80091109cac81058a8abdb27e2b57590dca176e74d",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1193.5714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "c74b8dc9e508b62ffd71d462a5a2c45ec92d6a58460301bb38a24a771278c346",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1386.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "5a8527fd6d1d625e67ed5cf104450df8f697a102ee35a6c3cd20d7969f1144cf",
+      "variant": "PATH_LOSS_40PCT_R_MFE_20PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1467.9642857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "af003390f9778e3d7cfee12e0f5fea03f76a1cadb710c3fb1f2f2f7ac9ac9920",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1475.107142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "dcf23296e4abc5a4265e1297b44162fe1f92681fca55f50e8901eaf56c8510d2",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1514.25,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "17cd408a1692d9e1c6a8195c852b36a94a49103043242ced578ae9e0cd967520",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1489.3214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "9a9453139acabe72f9f28fa19e65efaff18390d6fd641b2b3f8bf55e57367dac",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1528.5357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "1d877edab9d7a261e5a6597c47d8f3e32632c308440df318560faa17fd348628",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1792.25,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "fd04a5589344e853e078ecf6877c18018f6a371e436b37e2d0376520f9acc7bf",
+      "variant": "PATH_LOSS_40PCT_R_MFE_30PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1350.357142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "1dd2efb8eadff11086c00880b433a68c03a7357606285d5457c6e709b7ff75b5",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1350.357142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "ce40a7ea83e54402704dc3c8239fa713b9e2a151187cf3a91c66fd09564680d0",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1339.642857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "b9d705a0641932790aebba113845ba93babb5e2192da2203fb957e302e90f154",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1386.0,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "872134f067da36371a1a23fbf210f8c231b870577edf131350df98cbc56c071a",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1339.642857142857,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "317927c97ca46a92f3a68e31a7d0fe7ec05357f2718a58b512e9e187c508d3cf",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1428.8214285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "ca5e0c4c919df20f0dcfc79ca3304c7d1567981a29417c6dced6235cdfc28c65",
+      "variant": "PATH_LOSS_50PCT_R_MFE_10PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1286.2142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "b18e86851d6a716afb7ecdc7e08d489be25d16072045fcae042e2807f0af425a",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1286.2142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "2a99ff294dd6c1ca77894c8d725c96757cbe0b2fba0b6e7b63f489f54521725f",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1275.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "e1d2687d7b3ea5417421f022275abb70dc7ff4d4d15168fd68c9af9c97d4f7c9",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1321.857142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "12200f8f2790752b3fca1836667f87da548b9208908b58b2e7f3789e25dbd10f",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1275.5,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "d6b79f2a9a236e5ef468b7f1859d3da97529264e96bf360e10de463475fea89d",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1386.0357142857142,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "80c6b26795297b7c52e063fa8127e0cc0985a7bf3c2b978e1f5f70fb33f4c137",
+      "variant": "PATH_LOSS_50PCT_R_MFE_20PCT_R_VWAP_RS"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1635.4285714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "d236de316de457c9ab89fb97c0057d46496dccafa5df709268bcf1ac71a6b66b",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_ANY_1OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1635.4285714285713,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "a6da0709fb884f8961ce1b045f552ba7f72754a5ceefad8e10dc799543bdc254",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_BREAKOUT"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1624.7142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "0f863487cf4c7ed78e1453dc94808240f455cb3a519a35094b350a9511b6180e",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_FLOW_2OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1671.0714285714287,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "33190c6d4accb0da50aff1bd870b9fe3ffda554ffeb0c59f93915ef450f19b4a",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_PATH_ONLY"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1624.7142857142858,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "e122935f87173633d848a9969cd74e89c88f8996ad31855e41eda9cea7aa9399",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_TWO_OF3"
+    },
+    {
+      "cost_model": "FORMAL_INTERIM_CEIL",
+      "decision": "ARCHIVED_REJECTED_DO_NOT_RETEST",
+      "ev_net_twd": -1799.357142857143,
+      "execution_proxy": "ARCHIVED_PATH_FAILURE_REPLAY",
+      "muse_decision_code": null,
+      "muse_family": null,
+      "n": 28,
+      "seen_dates": [
+        "20260923",
+        "20260924",
+        "20260929",
+        "20260930",
+        "20261001"
+      ],
+      "source": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+      "source_sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+      "trial_id": "c6b9fca9a3b0d32f27af90a165f0978ec757d8c0dad869f43722307d28ae62a4",
+      "variant": "PATH_LOSS_50PCT_R_MFE_30PCT_R_VWAP_RS"
+    }
+  ]
+}

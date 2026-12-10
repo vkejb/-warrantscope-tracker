@@ -1,0 +1,23 @@
+{
+  "command": "python3 -m trial_ledger_v01.archived_endpoints_v1.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "stitched_session_backtest_v01/path_failure_stop_validation.py": "52e9d34b83b8a390b8f80ee7028b960a1937f7c0092029d6e5c32de5379f0642",
+    "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+    "stitched_session_backtest_v01/results/report_path_failure_stop_validation.md": "d9ed1962cddb3aa1aef90ee3b11a2e8f6dba8390ceb76465f241ee339db06981",
+    "trial_ledger_v01/archived_endpoints_v1/README.md": "3288dd2c798e86c53489c7a5db13ca18c842def354602288d14f465668894705",
+    "trial_ledger_v01/archived_endpoints_v1/link_ledger.py": "8f85bf203cff8879f026e80a3105351c1d412583f539c3da68398c2c88804780",
+    "trial_ledger_v01/archived_endpoints_v1/run.py": "d78e6bb7263b98b3e31945a4d46517cf267d5ee9e6637d0f466fada0aefd2032",
+    "trial_ledger_v01/archived_endpoints_v1/stats.py": "1fc367ee7f9c40f1bfbe12a990f4660513c0a8bc5f8c49f108c76a4fb6c05cd3",
+    "trial_ledger_v01/archived_endpoints_v1/test_stats.py": "d9eb3f07d8045174686c096460c6b5bd5807d5e81742222971dc06a61231aebf",
+    "yuanta_intraday_shadow_v01/direction_follow_backtest.py": "7f7bb27be296f0b3a04cef83451f2d05749bc0eed6847993b3fa800946e1b294",
+    "yuanta_intraday_shadow_v01/exploratory_backtest.py": "47e868a639fccd9039c1216e9ece375e09cc8a57137e184fb6ffa060218a66b9"
+  },
+  "outputs": {
+    "report.md": "1b849489c413adfa805516187d1a1d11d0c87768e6cc045d1bab4e6555e0b110",
+    "summary.json": "b385114b8294ba7d574e4852f815cc809e48d6b4e5c9e69c7b963470c6aa837f",
+    "trades.csv": "1179d81ed8822f55382528fc0de67a86e88f5347841146276234779447f9846d"
+  }
+}
