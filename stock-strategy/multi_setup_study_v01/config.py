@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from cost_model_v01.model import ORDINARY_TAX, POSTED
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 import hashlib
@@ -126,9 +127,9 @@ class Config:
         "03bf257904806c572f13498b16044eb21f6133e0b5579fb939492c692136aad6"
     )
 
-    commission_rate: float = 0.001425 * 0.28
+    commission_rate: float = float(POSTED) * 0.28
     minimum_commission: int = 1
-    sell_tax_rate: float = 0.003
+    sell_tax_rate: float = float(ORDINARY_TAX)
     slippage_one_way: float = 0.001
     per_trade_notional: float = 30_000.0
 

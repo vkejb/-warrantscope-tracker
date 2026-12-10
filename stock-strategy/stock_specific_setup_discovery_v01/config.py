@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from cost_model_v01.model import ORDINARY_TAX, POSTED
 from dataclasses import asdict, dataclass
 import hashlib
 import json
@@ -46,9 +47,9 @@ class Config:
     maximum_positive_quarter_share: float = 0.75
     bootstrap_iterations: int = 5_000
     bootstrap_seed: int = 20_260_914
-    commission_rate: float = 0.001425 * 0.28
+    commission_rate: float = float(POSTED) * 0.28
     minimum_commission: int = 1
-    sell_tax_rate: float = 0.003
+    sell_tax_rate: float = float(ORDINARY_TAX)
     slippage_one_way: float = 0.001
     per_trade_notional: float = 30_000.0
     actual_orders: int = 0

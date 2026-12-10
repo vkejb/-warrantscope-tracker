@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from cost_model_v01.model import ORDINARY_TAX, POSTED
 from dataclasses import asdict, dataclass
 from functools import lru_cache
 import hashlib
@@ -97,12 +98,12 @@ class Config:
     maximum_odd_lot_shares: int = 999
     entry_limit_above_signal: float = 0.03
     maximum_holding_sessions: int = 10
-    commission_rate: float = 0.001425 * 0.28
+    commission_rate: float = float(POSTED) * 0.28
     minimum_commission: int = 1
-    sell_tax_rate: float = 0.003
+    sell_tax_rate: float = float(ORDINARY_TAX)
     baseline_slippage_one_way: float = 0.001
     stress_slippage_one_way: float = 0.002
-    stress_commission_rate: float = 0.001425
+    stress_commission_rate: float = float(POSTED)
 
     result_status: str = "PROVISIONAL_CORPORATE_ACTION_UNRESOLVED"
     oos_disclosure: str = (

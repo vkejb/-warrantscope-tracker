@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EXP-101 discovery inventory",
+  "type": "object",
+  "required": ["revision","family_counts","trial_records","alpha_global","rows"],
+  "properties": {
+    "revision": {"type":"string","pattern":"^[a-f0-9]{40}$"},
+    "rows": {"type":"array","items":{"type":"object","required":["trial_id","family","source","variant","period","parameters","execution_proxy","cost_version"],"properties":{
+      "trial_id":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+      "source":{"type":["string","null"]},"period":{"const":"DISCOVERY"}
+    }}}
+  }
+}

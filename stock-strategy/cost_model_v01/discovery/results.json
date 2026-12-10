@@ -1,0 +1,2088 @@
+{
+  "absolute_depth_unit": "EMPIRICALLY_SUPPORTS_LOTS_VENDOR_FIELD_UNVERIFIED",
+  "actual_fees": "MISSING_DATA",
+  "eligibility_coverage": {
+    "TPEX": {
+      "PIT_confirmed": 0,
+      "candidate_dates": 165,
+      "retrospective_negative": 34
+    },
+    "TWSE": {
+      "PIT_confirmed": 0,
+      "candidate_dates": 225,
+      "retrospective_negative": 29
+    }
+  },
+  "historical": {
+    "expanded_shadow_universe_v01": {
+      "actual_net": null,
+      "delta": -5377.0,
+      "n": 12,
+      "old_net": -21101.0,
+      "stress_net": -26478.0
+    },
+    "external_comparator_trades": {
+      "actual_net": null,
+      "delta": -511.71,
+      "n": 3,
+      "old_net": -5908.19,
+      "stress_net": -6419.9
+    },
+    "external_simulated_trades": {
+      "actual_net": null,
+      "delta": null,
+      "n": 0,
+      "old_net": null,
+      "stress_net": null
+    },
+    "external_wait_selected_LONG_one_lot": {
+      "actual_net": null,
+      "delta": -303.8,
+      "n": 2,
+      "old_net": -897.3,
+      "stress_net": -1201.1
+    },
+    "paper_shadow_v01": {
+      "actual_net": null,
+      "delta": -421.0,
+      "n": 1,
+      "old_net": 2885.0,
+      "stress_net": 2464.0
+    }
+  },
+  "model_sha256": "6463d9ffd6d3e9e55e92dedc8fda7e12f2671c4fd98a0e24c80edbd36d630aec",
+  "official_share_comparison": [
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 76438000,
+      "ratio": 1000.0,
+      "raw_tick_total": 76438,
+      "symbol": "1815"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 3237000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3237,
+      "symbol": "2221"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 1711000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1711,
+      "symbol": "3354"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 871000,
+      "ratio": 1000.0,
+      "raw_tick_total": 871,
+      "symbol": "3441"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 637000,
+      "ratio": 1000.0,
+      "raw_tick_total": 637,
+      "symbol": "4556"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 1236000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1236,
+      "symbol": "5013"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 3382000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3382,
+      "symbol": "5202"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 1983000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1983,
+      "symbol": "5230"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 8452000,
+      "ratio": 1000.0,
+      "raw_tick_total": 8452,
+      "symbol": "5475"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 23035000,
+      "ratio": 1000.0,
+      "raw_tick_total": 23035,
+      "symbol": "6148"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 4151000,
+      "ratio": 1000.0,
+      "raw_tick_total": 4151,
+      "symbol": "6221"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 3138000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3138,
+      "symbol": "6234"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 507000,
+      "ratio": 1000.0,
+      "raw_tick_total": 507,
+      "symbol": "6708"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 8740000,
+      "ratio": 1000.0,
+      "raw_tick_total": 8740,
+      "symbol": "6925"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 513000,
+      "ratio": 1000.0,
+      "raw_tick_total": 513,
+      "symbol": "7717"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 6775000,
+      "ratio": 1000.0,
+      "raw_tick_total": 6775,
+      "symbol": "8042"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 2422000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2422,
+      "symbol": "8089"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 4051000,
+      "ratio": 1000.0,
+      "raw_tick_total": 4051,
+      "symbol": "8099"
+    },
+    {
+      "day": "20261123",
+      "market": "TPEX",
+      "official_shares": 3640000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3640,
+      "symbol": "8227"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 1767063,
+      "ratio": 1008.5976,
+      "raw_tick_total": 1752,
+      "symbol": "2305"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 12174893,
+      "ratio": 1006.85519,
+      "raw_tick_total": 12092,
+      "symbol": "2465"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 361977,
+      "ratio": 1067.77876,
+      "raw_tick_total": 339,
+      "symbol": "2466"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 60028762,
+      "ratio": 1003.07063,
+      "raw_tick_total": 59845,
+      "symbol": "2468"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 8495626,
+      "ratio": 1006.71004,
+      "raw_tick_total": 8439,
+      "symbol": "3701"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 3259338,
+      "ratio": 1010.33416,
+      "raw_tick_total": 3226,
+      "symbol": "6108"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 27929382,
+      "ratio": 1017.68627,
+      "raw_tick_total": 27444,
+      "symbol": "6213"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 17977270,
+      "ratio": 1004.9905,
+      "raw_tick_total": 17888,
+      "symbol": "6456"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 12429229,
+      "ratio": 1010.67076,
+      "raw_tick_total": 12298,
+      "symbol": "6672"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 1027358,
+      "ratio": 1020.21648,
+      "raw_tick_total": 1007,
+      "symbol": "6715"
+    },
+    {
+      "day": "20261123",
+      "market": "TWSE",
+      "official_shares": 1529181,
+      "ratio": 1013.37376,
+      "raw_tick_total": 1509,
+      "symbol": "6933"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 2858000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2858,
+      "symbol": "1815"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 1238000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1238,
+      "symbol": "3105"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 65000,
+      "ratio": 1000.0,
+      "raw_tick_total": 65,
+      "symbol": "3354"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 572000,
+      "ratio": 1000.0,
+      "raw_tick_total": 572,
+      "symbol": "3374"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 341000,
+      "ratio": 1000.0,
+      "raw_tick_total": 341,
+      "symbol": "3624"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 25000,
+      "ratio": 1000.0,
+      "raw_tick_total": 25,
+      "symbol": "4556"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 826000,
+      "ratio": 1000.0,
+      "raw_tick_total": 826,
+      "symbol": "5230"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 180000,
+      "ratio": 1000.0,
+      "raw_tick_total": 180,
+      "symbol": "5475"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 957000,
+      "ratio": 1000.0,
+      "raw_tick_total": 957,
+      "symbol": "6140"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 663000,
+      "ratio": 1000.0,
+      "raw_tick_total": 663,
+      "symbol": "6147"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 20779000,
+      "ratio": 1000.0,
+      "raw_tick_total": 20779,
+      "symbol": "6148"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 123000,
+      "ratio": 1000.0,
+      "raw_tick_total": 123,
+      "symbol": "6207"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 179000,
+      "ratio": 1000.0,
+      "raw_tick_total": 179,
+      "symbol": "6217"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 40000,
+      "ratio": 1000.0,
+      "raw_tick_total": 40,
+      "symbol": "6708"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 637000,
+      "ratio": 1000.0,
+      "raw_tick_total": 637,
+      "symbol": "6925"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 206000,
+      "ratio": 1000.0,
+      "raw_tick_total": 206,
+      "symbol": "7717"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 580000,
+      "ratio": 1000.0,
+      "raw_tick_total": 580,
+      "symbol": "8042"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 549000,
+      "ratio": 1000.0,
+      "raw_tick_total": 549,
+      "symbol": "8099"
+    },
+    {
+      "day": "20261124",
+      "market": "TPEX",
+      "official_shares": 189000,
+      "ratio": 1000.0,
+      "raw_tick_total": 189,
+      "symbol": "8227"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 7080443,
+      "ratio": 1018.18277,
+      "raw_tick_total": 6954,
+      "symbol": "1303"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 7508226,
+      "ratio": 1019.17008,
+      "raw_tick_total": 7367,
+      "symbol": "1802"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 188274,
+      "ratio": 1063.69492,
+      "raw_tick_total": 177,
+      "symbol": "2455"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 395417,
+      "ratio": 1032.42037,
+      "raw_tick_total": 383,
+      "symbol": "2465"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 9399674,
+      "ratio": 1015.52226,
+      "raw_tick_total": 9256,
+      "symbol": "2466"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 45806832,
+      "ratio": 1003.78735,
+      "raw_tick_total": 45634,
+      "symbol": "2468"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 104785,
+      "ratio": 1037.47525,
+      "raw_tick_total": 101,
+      "symbol": "3055"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 802826,
+      "ratio": 1037.24289,
+      "raw_tick_total": 774,
+      "symbol": "3715"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 1396402,
+      "ratio": 1057.8803,
+      "raw_tick_total": 1320,
+      "symbol": "6108"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 480868,
+      "ratio": 1034.12473,
+      "raw_tick_total": 465,
+      "symbol": "6213"
+    },
+    {
+      "day": "20261124",
+      "market": "TWSE",
+      "official_shares": 510276,
+      "ratio": 1030.86061,
+      "raw_tick_total": 495,
+      "symbol": "6672"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 69392000,
+      "ratio": 1021.04117,
+      "raw_tick_total": 67962,
+      "symbol": "1815"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 28907000,
+      "ratio": 1006.51114,
+      "raw_tick_total": 28720,
+      "symbol": "3105"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 217000,
+      "ratio": 1048.30918,
+      "raw_tick_total": 207,
+      "symbol": "3287"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 83000,
+      "ratio": 1360.65574,
+      "raw_tick_total": 61,
+      "symbol": "3354"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 7819000,
+      "ratio": 1016.51066,
+      "raw_tick_total": 7692,
+      "symbol": "3374"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 802000,
+      "ratio": 1091.15646,
+      "raw_tick_total": 735,
+      "symbol": "3441"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 6054000,
+      "ratio": 1122.35818,
+      "raw_tick_total": 5394,
+      "symbol": "3624"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 4474000,
+      "ratio": 1092.01855,
+      "raw_tick_total": 4097,
+      "symbol": "5230"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 6180000,
+      "ratio": 1096.13338,
+      "raw_tick_total": 5638,
+      "symbol": "5475"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 7998000,
+      "ratio": 1037.21956,
+      "raw_tick_total": 7711,
+      "symbol": "6140"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 16964000,
+      "ratio": 1099.55924,
+      "raw_tick_total": 15428,
+      "symbol": "6147"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 32191000,
+      "ratio": 1184.23279,
+      "raw_tick_total": 27183,
+      "symbol": "6148"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 1838000,
+      "ratio": 1122.10012,
+      "raw_tick_total": 1638,
+      "symbol": "6207"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 6310000,
+      "ratio": 1091.6955,
+      "raw_tick_total": 5780,
+      "symbol": "6217"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 11375000,
+      "ratio": 1122.56982,
+      "raw_tick_total": 10133,
+      "symbol": "6925"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 923000,
+      "ratio": 1187.90219,
+      "raw_tick_total": 777,
+      "symbol": "8042"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 2759000,
+      "ratio": 1161.19529,
+      "raw_tick_total": 2376,
+      "symbol": "8089"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 3767000,
+      "ratio": 1116.80996,
+      "raw_tick_total": 3373,
+      "symbol": "8099"
+    },
+    {
+      "day": "20261125",
+      "market": "TPEX",
+      "official_shares": 2050000,
+      "ratio": 1021.42501,
+      "raw_tick_total": 2007,
+      "symbol": "8227"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 127287826,
+      "ratio": 1097.92406,
+      "raw_tick_total": 115935,
+      "symbol": "1303"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 357749089,
+      "ratio": 1106.45531,
+      "raw_tick_total": 323329,
+      "symbol": "1802"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 14765190,
+      "ratio": 1057.14828,
+      "raw_tick_total": 13967,
+      "symbol": "2465"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 2531336,
+      "ratio": 1042.56013,
+      "raw_tick_total": 2428,
+      "symbol": "2466"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 61587009,
+      "ratio": 1198.65724,
+      "raw_tick_total": 51380,
+      "symbol": "2468"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 9395808,
+      "ratio": 1112.45655,
+      "raw_tick_total": 8446,
+      "symbol": "3701"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 34954248,
+      "ratio": 1122.12674,
+      "raw_tick_total": 31150,
+      "symbol": "3715"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 3949629,
+      "ratio": 1167.14805,
+      "raw_tick_total": 3384,
+      "symbol": "4919"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 31901504,
+      "ratio": 1094.84192,
+      "raw_tick_total": 29138,
+      "symbol": "6213"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 20661616,
+      "ratio": 1123.2802,
+      "raw_tick_total": 18394,
+      "symbol": "6269"
+    },
+    {
+      "day": "20261125",
+      "market": "TWSE",
+      "official_shares": 8464366,
+      "ratio": 1124.98219,
+      "raw_tick_total": 7524,
+      "symbol": "6672"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 53772000,
+      "ratio": 1100.66729,
+      "raw_tick_total": 48854,
+      "symbol": "1815"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 14250000,
+      "ratio": 1008.77814,
+      "raw_tick_total": 14126,
+      "symbol": "3105"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 30020000,
+      "ratio": 1200.22389,
+      "raw_tick_total": 25012,
+      "symbol": "3374"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 6095000,
+      "ratio": 1142.02736,
+      "raw_tick_total": 5337,
+      "symbol": "3624"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 4125000,
+      "ratio": 1246.22356,
+      "raw_tick_total": 3310,
+      "symbol": "5230"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 4524000,
+      "ratio": 1068.74557,
+      "raw_tick_total": 4233,
+      "symbol": "5475"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 12812000,
+      "ratio": 1115.2507,
+      "raw_tick_total": 11488,
+      "symbol": "6140"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 16433000,
+      "ratio": 1181.80511,
+      "raw_tick_total": 13905,
+      "symbol": "6148"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 1584000,
+      "ratio": 1149.49202,
+      "raw_tick_total": 1378,
+      "symbol": "6207"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 3113000,
+      "ratio": 1236.78983,
+      "raw_tick_total": 2517,
+      "symbol": "6221"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 1974000,
+      "ratio": 1161.85992,
+      "raw_tick_total": 1699,
+      "symbol": "6708"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 6961000,
+      "ratio": 1196.25365,
+      "raw_tick_total": 5819,
+      "symbol": "6925"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 198000,
+      "ratio": 1005.07614,
+      "raw_tick_total": 197,
+      "symbol": "7717"
+    },
+    {
+      "day": "20261126",
+      "market": "TPEX",
+      "official_shares": 3045000,
+      "ratio": 1066.17647,
+      "raw_tick_total": 2856,
+      "symbol": "8099"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 81233602,
+      "ratio": 1092.15776,
+      "raw_tick_total": 74379,
+      "symbol": "1303"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 401163795,
+      "ratio": 1145.55385,
+      "raw_tick_total": 350192,
+      "symbol": "1802"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 7105536,
+      "ratio": 1133.4401,
+      "raw_tick_total": 6269,
+      "symbol": "2455"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 9781747,
+      "ratio": 1150.38775,
+      "raw_tick_total": 8503,
+      "symbol": "2465"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 7691747,
+      "ratio": 1129.14665,
+      "raw_tick_total": 6812,
+      "symbol": "2466"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 35722787,
+      "ratio": 1197.46537,
+      "raw_tick_total": 29832,
+      "symbol": "2468"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 1936340,
+      "ratio": 1151.89768,
+      "raw_tick_total": 1681,
+      "symbol": "3055"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 39813055,
+      "ratio": 1086.74915,
+      "raw_tick_total": 36635,
+      "symbol": "3189"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 5965787,
+      "ratio": 1011.83633,
+      "raw_tick_total": 5896,
+      "symbol": "3701"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 27529734,
+      "ratio": 1175.73069,
+      "raw_tick_total": 23415,
+      "symbol": "3715"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 4352460,
+      "ratio": 1277.88021,
+      "raw_tick_total": 3406,
+      "symbol": "6108"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 19833263,
+      "ratio": 1023.81081,
+      "raw_tick_total": 19372,
+      "symbol": "6213"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 920808,
+      "ratio": 1035.77953,
+      "raw_tick_total": 889,
+      "symbol": "6426"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 6705855,
+      "ratio": 1022.07819,
+      "raw_tick_total": 6561,
+      "symbol": "6672"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 3719343,
+      "ratio": 1107.60661,
+      "raw_tick_total": 3358,
+      "symbol": "6834"
+    },
+    {
+      "day": "20261126",
+      "market": "TWSE",
+      "official_shares": 6729491,
+      "ratio": 1207.08359,
+      "raw_tick_total": 5575,
+      "symbol": "7788"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 48434000,
+      "ratio": 1000.0,
+      "raw_tick_total": 48434,
+      "symbol": "1815"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 53485000,
+      "ratio": 1000.0,
+      "raw_tick_total": 53485,
+      "symbol": "3105"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 12776000,
+      "ratio": 1000.0,
+      "raw_tick_total": 12776,
+      "symbol": "3374"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 1253000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1253,
+      "symbol": "3441"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 2500000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2500,
+      "symbol": "3498"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 6456000,
+      "ratio": 1000.0,
+      "raw_tick_total": 6456,
+      "symbol": "3624"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 3327000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3327,
+      "symbol": "5202"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 2210000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2210,
+      "symbol": "5230"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 2839000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2839,
+      "symbol": "5475"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 5893000,
+      "ratio": 1000.0,
+      "raw_tick_total": 5893,
+      "symbol": "6140"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 8920000,
+      "ratio": 1000.0,
+      "raw_tick_total": 8920,
+      "symbol": "6148"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 3082000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3082,
+      "symbol": "6217"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 2849000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2849,
+      "symbol": "6221"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 1215000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1215,
+      "symbol": "6708"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 8443000,
+      "ratio": 1000.0,
+      "raw_tick_total": 8443,
+      "symbol": "6925"
+    },
+    {
+      "day": "20261127",
+      "market": "TPEX",
+      "official_shares": 4162000,
+      "ratio": 1000.0,
+      "raw_tick_total": 4162,
+      "symbol": "8099"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 63975000,
+      "ratio": 1000.0,
+      "raw_tick_total": 63975,
+      "symbol": "1303"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 141222000,
+      "ratio": 1000.0,
+      "raw_tick_total": 141222,
+      "symbol": "1802"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 7634000,
+      "ratio": 1000.0,
+      "raw_tick_total": 7634,
+      "symbol": "2465"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 4507000,
+      "ratio": 1000.0,
+      "raw_tick_total": 4507,
+      "symbol": "2466"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 20643000,
+      "ratio": 1000.0,
+      "raw_tick_total": 20643,
+      "symbol": "2468"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 20595000,
+      "ratio": 1000.0,
+      "raw_tick_total": 20595,
+      "symbol": "2492"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 2826000,
+      "ratio": 1000.0,
+      "raw_tick_total": 2826,
+      "symbol": "3605"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 16763000,
+      "ratio": 1000.0,
+      "raw_tick_total": 16763,
+      "symbol": "3701"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 23310000,
+      "ratio": 1000.0,
+      "raw_tick_total": 23310,
+      "symbol": "3715"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 1421000,
+      "ratio": 1000.0,
+      "raw_tick_total": 1421,
+      "symbol": "4927"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 3645000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3645,
+      "symbol": "6108"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 14916000,
+      "ratio": 1000.0,
+      "raw_tick_total": 14916,
+      "symbol": "6213"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 9001000,
+      "ratio": 1000.0,
+      "raw_tick_total": 9001,
+      "symbol": "6672"
+    },
+    {
+      "day": "20261127",
+      "market": "TWSE",
+      "official_shares": 3939000,
+      "ratio": 1000.0,
+      "raw_tick_total": 3939,
+      "symbol": "7788"
+    }
+  ],
+  "relative_units": {
+    "counts": {
+      "depth_1000x_tick": 0,
+      "matched_intervals": 64610,
+      "same_raw_unit": 50250,
+      "tick_1000x_depth": 0
+    },
+    "one_sided_sign_p": 0.03125,
+    "session_wins": 5,
+    "symbols": {
+      "TPEX": 27,
+      "TWSE": 25
+    }
+  },
+  "risk": {
+    "actual_price_R": null,
+    "entry": 100,
+    "formal_price_R": 3.184995,
+    "shares": 1000,
+    "stress_price_R": 2.929
+  },
+  "sell_first": "UNKNOWN",
+  "sessions": [
+    {
+      "exchange_to_receive_ms": [
+        636.0,
+        7093.0,
+        10412.0
+      ],
+      "invalid_exchange_clock_n": 105,
+      "matched": {
+        "TPEX/1815": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 573,
+          "same_raw_unit": 482,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/2221": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 86,
+          "same_raw_unit": 70,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3354": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 23,
+          "same_raw_unit": 21,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3441": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 3,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/4556": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2,
+          "same_raw_unit": 2,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5013": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 23,
+          "same_raw_unit": 22,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5202": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 57,
+          "same_raw_unit": 46,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5230": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 39,
+          "same_raw_unit": 37,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5475": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 158,
+          "same_raw_unit": 122,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6148": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 667,
+          "same_raw_unit": 518,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6221": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 64,
+          "same_raw_unit": 52,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6234": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 33,
+          "same_raw_unit": 30,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6925": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 182,
+          "same_raw_unit": 140,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/7717": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8042": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 103,
+          "same_raw_unit": 91,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8089": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 44,
+          "same_raw_unit": 40,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8099": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 124,
+          "same_raw_unit": 99,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8227": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 50,
+          "same_raw_unit": 41,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2305": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2465": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 305,
+          "same_raw_unit": 217,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2468": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1804,
+          "same_raw_unit": 1542,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3701": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 89,
+          "same_raw_unit": 76,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6108": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6213": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 520,
+          "same_raw_unit": 398,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6456": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 300,
+          "same_raw_unit": 234,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6672": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 225,
+          "same_raw_unit": 188,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6715": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 16,
+          "same_raw_unit": 14,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6933": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 42,
+          "same_raw_unit": 40,
+          "tick_1000x_depth": 0
+        }
+      },
+      "negative_latency_n": 9274,
+      "nonnegative_latency_n": 10192,
+      "receive_to_decision_ms": null,
+      "run": "20261123T005010.737857Z_cb9ada46"
+    },
+    {
+      "exchange_to_receive_ms": [
+        14.0,
+        127.0,
+        2328.0
+      ],
+      "invalid_exchange_clock_n": 3,
+      "matched": {
+        "TPEX/3354": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 5,
+          "same_raw_unit": 2,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6140": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6148": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 540,
+          "same_raw_unit": 494,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6925": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 4,
+          "same_raw_unit": 4,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/7717": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 4,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8042": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8099": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 6,
+          "same_raw_unit": 5,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2466": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 208,
+          "same_raw_unit": 191,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2468": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 787,
+          "same_raw_unit": 647,
+          "tick_1000x_depth": 0
+        }
+      },
+      "negative_latency_n": 2444,
+      "nonnegative_latency_n": 3529,
+      "receive_to_decision_ms": null,
+      "run": "20261124T005012.795067Z_de7627cb"
+    },
+    {
+      "exchange_to_receive_ms": [
+        12448.0,
+        30303.0,
+        32524.0
+      ],
+      "invalid_exchange_clock_n": 76,
+      "matched": {
+        "TPEX/1815": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2405,
+          "same_raw_unit": 1802,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3105": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 534,
+          "same_raw_unit": 402,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3354": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 4,
+          "same_raw_unit": 1,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3374": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 193,
+          "same_raw_unit": 159,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3624": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 103,
+          "same_raw_unit": 91,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5230": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 112,
+          "same_raw_unit": 99,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5475": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 247,
+          "same_raw_unit": 203,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6140": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 68,
+          "same_raw_unit": 63,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6147": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 365,
+          "same_raw_unit": 236,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6148": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1085,
+          "same_raw_unit": 871,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6207": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 50,
+          "same_raw_unit": 45,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6217": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 253,
+          "same_raw_unit": 234,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6925": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 470,
+          "same_raw_unit": 355,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8042": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 4,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8089": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 51,
+          "same_raw_unit": 47,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8099": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 256,
+          "same_raw_unit": 213,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8227": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 56,
+          "same_raw_unit": 48,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1303": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 3277,
+          "same_raw_unit": 2466,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1802": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 4958,
+          "same_raw_unit": 3883,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2465": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 454,
+          "same_raw_unit": 349,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2466": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 72,
+          "same_raw_unit": 63,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2468": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1439,
+          "same_raw_unit": 1152,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3701": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 164,
+          "same_raw_unit": 135,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3715": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 960,
+          "same_raw_unit": 660,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/4919": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 106,
+          "same_raw_unit": 93,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6213": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 877,
+          "same_raw_unit": 716,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6269": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 554,
+          "same_raw_unit": 440,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6672": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 269,
+          "same_raw_unit": 228,
+          "tick_1000x_depth": 0
+        }
+      },
+      "negative_latency_n": 40421,
+      "nonnegative_latency_n": 5702,
+      "receive_to_decision_ms": null,
+      "run": "20261125T005013.345405Z_dea93e63"
+    },
+    {
+      "exchange_to_receive_ms": [
+        3217.0,
+        40350.0,
+        46583.0
+      ],
+      "invalid_exchange_clock_n": 18,
+      "matched": {
+        "TPEX/1815": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1859,
+          "same_raw_unit": 1343,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3374": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1128,
+          "same_raw_unit": 885,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3624": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 209,
+          "same_raw_unit": 186,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5230": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 62,
+          "same_raw_unit": 52,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5475": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 181,
+          "same_raw_unit": 133,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6140": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2,
+          "same_raw_unit": 2,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6148": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 397,
+          "same_raw_unit": 318,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6207": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 46,
+          "same_raw_unit": 43,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6221": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 84,
+          "same_raw_unit": 63,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6708": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 51,
+          "same_raw_unit": 46,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6925": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 332,
+          "same_raw_unit": 236,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8099": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 74,
+          "same_raw_unit": 62,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1303": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 3371,
+          "same_raw_unit": 2487,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1802": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 7463,
+          "same_raw_unit": 5937,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2455": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 261,
+          "same_raw_unit": 201,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2465": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 331,
+          "same_raw_unit": 247,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2466": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 129,
+          "same_raw_unit": 112,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2468": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1182,
+          "same_raw_unit": 954,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3055": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 75,
+          "same_raw_unit": 61,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3189": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1009,
+          "same_raw_unit": 743,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3701": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 141,
+          "same_raw_unit": 120,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3715": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 902,
+          "same_raw_unit": 625,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6108": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 56,
+          "same_raw_unit": 49,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6213": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 536,
+          "same_raw_unit": 436,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6426": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 21,
+          "same_raw_unit": 19,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6672": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 111,
+          "same_raw_unit": 92,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6834": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 131,
+          "same_raw_unit": 117,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/7788": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 418,
+          "same_raw_unit": 347,
+          "tick_1000x_depth": 0
+        }
+      },
+      "negative_latency_n": 37253,
+      "nonnegative_latency_n": 9598,
+      "receive_to_decision_ms": null,
+      "run": "20261126T005010.629631Z_27d8177c"
+    },
+    {
+      "exchange_to_receive_ms": [
+        78.0,
+        327.0,
+        1016.0
+      ],
+      "invalid_exchange_clock_n": 51,
+      "matched": {
+        "TPEX/1815": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1875,
+          "same_raw_unit": 1341,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3105": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2162,
+          "same_raw_unit": 1691,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3374": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 538,
+          "same_raw_unit": 428,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3441": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 1,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3498": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 138,
+          "same_raw_unit": 111,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/3624": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 216,
+          "same_raw_unit": 192,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5202": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 109,
+          "same_raw_unit": 93,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5230": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 61,
+          "same_raw_unit": 56,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/5475": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 195,
+          "same_raw_unit": 161,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6140": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 144,
+          "same_raw_unit": 122,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6148": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 206,
+          "same_raw_unit": 181,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6217": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 87,
+          "same_raw_unit": 81,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6221": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 109,
+          "same_raw_unit": 92,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6708": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 39,
+          "same_raw_unit": 39,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/6925": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 254,
+          "same_raw_unit": 206,
+          "tick_1000x_depth": 0
+        },
+        "TPEX/8099": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 105,
+          "same_raw_unit": 93,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1303": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 2804,
+          "same_raw_unit": 2033,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/1802": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 3636,
+          "same_raw_unit": 2747,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2465": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 267,
+          "same_raw_unit": 197,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2466": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 69,
+          "same_raw_unit": 62,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2468": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 498,
+          "same_raw_unit": 382,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/2492": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1071,
+          "same_raw_unit": 765,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3605": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 94,
+          "same_raw_unit": 83,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3701": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 499,
+          "same_raw_unit": 412,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/3715": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1126,
+          "same_raw_unit": 830,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/4927": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 1,
+          "same_raw_unit": 0,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6108": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 80,
+          "same_raw_unit": 72,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6213": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 645,
+          "same_raw_unit": 484,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/6672": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 404,
+          "same_raw_unit": 340,
+          "tick_1000x_depth": 0
+        },
+        "TWSE/7788": {
+          "depth_1000x_tick": 0,
+          "matched_intervals": 137,
+          "same_raw_unit": 120,
+          "tick_1000x_depth": 0
+        }
+      },
+      "negative_latency_n": 0,
+      "nonnegative_latency_n": 37376,
+      "receive_to_decision_ms": null,
+      "run": "20261127T005010.422677Z_10750a3c"
+    }
+  ]
+}

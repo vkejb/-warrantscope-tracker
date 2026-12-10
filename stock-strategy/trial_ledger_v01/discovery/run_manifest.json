@@ -1,0 +1,40 @@
+{
+  "command": "python3 -m trial_ledger_v01.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "broad_market_0050_active_swing_study_v01/README.md": "9143a4f589aa72b5975d1cb43f18ce57b7a8231027ed9bcd1c9a2ff8df8cb64f",
+    "broad_market_0050_core_ladder_study_v01/README.md": "79dc6887560735bedffac33708a825e10e2afbd848fc0e8f538087e48f3339de",
+    "broad_market_leveraged_etf_swing_study_v01/README.md": "4c41a4ac3ec4f6757be46c2433f81a8e0c7e34e7e98ef9bbbfc492abd667186d",
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/model.py": "6463d9ffd6d3e9e55e92dedc8fda7e12f2671c4fd98a0e24c80edbd36d630aec",
+    "daily_dynamic_swing_study_v01/README.md": "03b83b95a97162a57edd5146df2904028a8b1635a9edaf61b5b6a3fb544eee8f",
+    "daily_dynamic_swing_study_v01/report_zh-TW.md": "ff234427eb3696cbaecabfc11145d716f3a341c0285be8d861518767cae594f7",
+    "entry_quality_edge_study_v01/README.md": "9ec4879ea7999675a588677920db0d25be381ebf98d578b254c40c1c61ac3356",
+    "prospective_entry_execution_observation_v01/README.md": "efdf66127ba1853c89152e804bb1bd3e1c41ef75241832967cc95e8a669a52e7",
+    "stock_momentum_swing_study_v01/README.md": "b2e3f1c98a75362e84d923f2a09ae5854284c5d0d02c6bdf7012e5c909110c15",
+    "stock_momentum_swing_study_v01/p2_attribution_report_zh-TW.md": "1c03b7f745df95f60d1c2cb7f5e18d973bba434c2099f28ce38ef070b0afab2e",
+    "stock_momentum_swing_study_v01/report_zh-TW.md": "018b14812200d2bb68de49769fcaf304af495e6d11dbfc2180e0978b3f9a5dd0",
+    "stock_momentum_swing_study_v01/t2_settlement_audit_report_zh-TW.md": "343a3a227300e93a105ec994dcf1b30981ff1cce8a2c316fac3f6907760cc1bc",
+    "taiwan_sector_etf_rotation_study_v01/README.md": "592cdee348971cce832a13ade087b222f5a29ce3f802b2ac80e8e33a8718ea64",
+    "three_barrier_price_study_v01/README.md": "e61ea0d0393cd5d99c91ab05310293a41e9b86557e6da25ae2e2026d6e24fff6",
+    "trial_ledger_v01/PROSPECTIVE_PROTOCOL.md": "66dd2bf735d1ebb775a92fe93fe4ffa91bfed2f2caf5d830cb1b55f6abf9800a",
+    "trial_ledger_v01/README.md": "a74563b38922957abe8308aa27731365477b051f32327da3e94776dbee88d8bc",
+    "trial_ledger_v01/SEALS.md": "7bffcf7a4d49d16922d2650a96120766b41c8dde1d9e65e997bb138c8a07621c",
+    "trial_ledger_v01/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "trial_ledger_v01/ledger.schema.json": "b3dbadc3a59b69ce5bf7efb579d8a10b876053acdbf7d52960f8d1877f591a13",
+    "trial_ledger_v01/local_modules.json": "f2d0c3f22df56657d7d6a7778fb90e5e6fa65eeb96e82c9646c48f102002345e",
+    "trial_ledger_v01/local_sources.json": "216e69f59a0e95b271e9a5eab0a2b7a06c3bffd065f0cb7d5b6297c10997402e",
+    "trial_ledger_v01/protocol.py": "976ead759ba1e697b172fcf9c5762f1adda2028c7053dd4ee64debbd04337161",
+    "trial_ledger_v01/run.py": "19e993263a04ae931d6f057aac74cc0c84dd6ebdad084028dceb8cdd974f6275",
+    "trial_ledger_v01/test_protocol.py": "163a044b2ca2921f0d0dd8c286199b201c9da69bdf892db2ae8f10931178b9bd",
+    "tw_daily_prospective_observer_v01/README_zh-TW.md": "9966f1772bd65e9706a89a0001705b2bdca1f900028ce5b9e910b826581fe88b",
+    "tw_daily_prospective_observer_v01/activation_report_zh-TW.md": "40331a1a1e2afe7559653122660144e67c1ba4f8be77d4c7d370a26d6f798431",
+    "tw_daily_prospective_observer_v01/architecture_inventory_zh-TW.md": "2a09ea5a99394c3e60106435d016f44b58aa131f6b7af34e8f5716f05f9c5a3b",
+    "tw_daily_prospective_observer_v01/test_report_zh-TW.md": "c025ad5ebc5d2f7a05801ef4fa1a675b95376d81170c34bc46bc6fbb93b81a39",
+    "tw_information_event_study_v01/README.md": "5dba912ecc26a01067710be744540bad428736dfac31a518d85f8d3ad9ad19af"
+  },
+  "module": "trial_ledger_v01",
+  "outputs": {
+    "results.json": "d98dd86685d0c400ac7e1a10a8593dc4d6dbb5a89c4d05f2a9a4ef91917a9749"
+  }
+}

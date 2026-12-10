@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "EXP-102 sealed daily paired shadow observation",
+  "type":"object",
+  "required":["session","evidence","spec_sha256","source_sha256","coverage","expected_signal_ids","rows","actual_orders","actual_fills","broker_order_calls"],
+  "properties":{
+    "session":{"type":"string","format":"date"},"evidence":{"const":"PROSPECTIVE_SHADOW"},
+    "spec_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},"source_sha256":{"type":"string","pattern":"^[a-f0-9]{64}$"},
+    "coverage":{"enum":["FULL_SESSION","PARTIAL_SESSION","MISSING_DATA"]},
+    "actual_orders":{"const":0},"actual_fills":{"const":0},"broker_order_calls":{"const":0},
+    "expected_signal_ids":{"type":"array","uniqueItems":true,"items":{"type":"string"}},
+    "rows":{"type":"array","items":{"type":"object","required":["session","signal","scenario","entry_status","requested","filled","net","old_proxy_net","slippage_bps","counterfactual_return"],
+      "properties":{"scenario":{"type":"array","prefixItems":[{"enum":[0,0.5,1]},{"enum":[0,250,1000]},{"enum":[5,15,30]}],"minItems":3,"maxItems":3},
+        "requested":{"type":"integer","minimum":1},"filled":{"type":"integer","minimum":0}}}}
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "stock-strategy/cash_short_intraday_research_v01/evidence_followup_v01/evidence_audit.py": [
+    "423",
+    "425",
+    "556"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/evidence_followup_v01/tests/test_account_audit.py": [
+    "13",
+    "14"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/execution.py": [
+    "128",
+    "130"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/replay.py": [
+    "281"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/report.py": [
+    "65"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/round2/tests/test_diagnostics.py": [
+    "17",
+    "18"
+  ],
+  "stock-strategy/cash_short_intraday_research_v01/tests/test_portfolio.py": [
+    "133",
+    "134"
+  ],
+  "stock-strategy/dynamic_market_scanner_shadow_v01/policy.py": [
+    "12"
+  ],
+  "stock-strategy/external_watchlist_decision_v02/backtest.py": [
+    "13",
+    "14"
+  ],
+  "stock-strategy/external_watchlist_decision_v02/tests/test_backtest.py": [
+    "17"
+  ],
+  "stock-strategy/scripts/run_backtest.py": [
+    "153",
+    "154"
+  ],
+  "stock-strategy/signal_lab/lab.py": [
+    "27",
+    "29"
+  ],
+  "stock-strategy/v21/config.py": [
+    "22",
+    "25"
+  ],
+  "stock-strategy/yuanta_intraday_shadow_v01/direction_follow_backtest.py": [
+    "52",
+    "54"
+  ],
+  "stock-strategy/yuanta_intraday_shadow_v01/exploratory_backtest.py": [
+    "34",
+    "36"
+  ],
+  "stock-strategy/yuanta_live_runtime_v01/accounting.py": [
+    "23"
+  ],
+  "stock-strategy/yuanta_live_runtime_v01/tests/test_carryover_accounting_safety.py": [
+    "18"
+  ]
+}
