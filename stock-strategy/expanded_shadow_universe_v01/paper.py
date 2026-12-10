@@ -7,6 +7,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 import shutil
 from typing import Iterable
@@ -35,12 +36,15 @@ PAPER_CONTRACT = {
 PAPER_CONTRACT_HASH = hashlib.sha256(canonical_bytes(PAPER_CONTRACT)).hexdigest()
 
 
-def _read_jsonl(path: Path) -> Iterable[dict]:
+def _read_jsonl(path: Path, symbols: set[str] | None = None) -> Iterable[dict]:
     opener = gzip.open if path.suffix == ".gz" else open
+    marker = re.compile(r'"stock_id"\s*:\s*"([0-9]+)"')
     with opener(path, "rt", encoding="utf-8") as handle:
         for line in handle:
             if line.strip():
-                yield json.loads(line)
+                match = marker.search(line) if symbols is not None else None
+                if match is None or match[1] in symbols:
+                    yield json.loads(line)
 
 
 def _numbers(values) -> list[float]:
@@ -55,7 +59,7 @@ def _numbers(values) -> list[float]:
     return output
 
 
-def load_expanded_candidates(run_dir: Path) -> tuple[dict[str, dict], dict]:
+def load_expanded_candidates(run_dir: Path, *, symbols: set[str] | None = None) -> tuple[dict[str, dict], dict]:
     manifest = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))
     unsigned = {key: value for key, value in manifest.items() if key != "manifest_hash"}
     if hashlib.sha256(canonical_bytes(unsigned)).hexdigest() != manifest.get("manifest_hash"):
@@ -81,10 +85,12 @@ def load_expanded_candidates(run_dir: Path) -> tuple[dict[str, dict], dict]:
     if len(metadata) != int(manifest.get("expanded_universe_count", -1)):
         raise RuntimeError("expanded universe count mismatch")
     stocks: dict[str, dict] = {}
-    for row in _read_jsonl(run_dir / tick_name):
+    for row in _read_jsonl(run_dir / tick_name, symbols):
         symbol = str(row.get("stock_id", ""))
         if symbol not in metadata:
             raise RuntimeError(f"expanded tick outside sealed universe: {symbol}")
+        if symbols is not None and symbol not in symbols:
+            continue
         try:
             received_at = _parse_stamp(row["received_at"])
             item = {
@@ -103,10 +109,12 @@ def load_expanded_candidates(run_dir: Path) -> tuple[dict[str, dict], dict]:
         if min(item["price"], item["bid"], item["ask"]) <= 0 or item["volume"] < 0:
             continue
         stocks.setdefault(symbol, {"ticks": [], "books": []})["ticks"].append(item)
-    for row in _read_jsonl(run_dir / book_name):
+    for row in _read_jsonl(run_dir / book_name, symbols):
         symbol = str(row.get("stock_id", ""))
         if symbol not in metadata:
             raise RuntimeError(f"expanded book outside sealed universe: {symbol}")
+        if symbols is not None and symbol not in symbols:
+            continue
         buys, sells = _numbers(row.get("buy_volumes")), _numbers(row.get("sell_volumes"))
         buy_prices, sell_prices = _numbers(row.get("buy_prices")), _numbers(row.get("sell_prices"))
         if not buys or not sells or not buy_prices or not sell_prices:
