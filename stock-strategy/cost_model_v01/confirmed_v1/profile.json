@@ -1,0 +1,10 @@
+{
+  "version": "EXP103_MAIN_20261211",
+  "buy_commission": "0.000855",
+  "sell_commission": "0.000855",
+  "day_trade_sell_tax": "0.0015",
+  "minimum_commission_twd": "20",
+  "minimum_evidence": "ASSUMED",
+  "rounding": "FLOOR_PER_ORDER",
+  "evidence": "USER_CONFIRMED_RATES_VIA_MUSE_HANDOFF"
+}

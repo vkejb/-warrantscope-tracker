@@ -1,0 +1,10 @@
+{
+  "inputs": {
+    "claude_handoff/2026-12-11_status.md": "69f3183ed30ef36664164a1ada9ea7ecdcc4d7b43a75bcbcb0d3ca33645527fc",
+    "cost_model_v01/confirmed_v1/profile.json": "69727850039fffa8f1a017df404532dffea39e375801089573ad1610d6725a9a",
+    "cost_model_v01/confirmed_v1/profile.py": "7b7df68a876dde4db3b311d8fb04d9b63ad34ca83512e8705c3b25540e7a34af",
+    "cost_model_v01/model.py": "6463d9ffd6d3e9e55e92dedc8fda7e12f2671c4fd98a0e24c80edbd36d630aec"
+  },
+  "minimum_verified": false,
+  "scope": "RESEARCH_INTRADAY_EQUITY"
+}
