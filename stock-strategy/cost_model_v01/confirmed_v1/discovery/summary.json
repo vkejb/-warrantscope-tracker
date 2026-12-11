@@ -1,0 +1,20 @@
+{
+  "expanded_shadow_universe_v01": {
+    "archived_net": -1758.4166666666667,
+    "main_net": -1755.5833333333333,
+    "n": 12,
+    "stress_net": -2206.5
+  },
+  "external_wait_LONG": {
+    "archived_net": -448.64793749999177,
+    "main_net": -330.049999999985,
+    "n": 2,
+    "stress_net": -600.549999999985
+  },
+  "paper_shadow_v01": {
+    "archived_net": 2885.0,
+    "main_net": 2888.0,
+    "n": 1,
+    "stress_net": 2464.0
+  }
+}

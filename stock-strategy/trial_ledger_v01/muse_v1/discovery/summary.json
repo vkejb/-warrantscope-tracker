@@ -1,0 +1,51 @@
+{
+  "P0": "NOT_READY",
+  "all_family_bh": null,
+  "all_family_dsr": null,
+  "all_family_pbo": null,
+  "all_family_rw": null,
+  "bc_modules_with_rows": 14,
+  "bc_modules_without_rows": [
+    "expanded_shadow_universe_v01",
+    "external_watchlist_forward_shadow_v01",
+    "intraday_orb_v01",
+    "signal_lab",
+    "yuanta_live_runtime_v01"
+  ],
+  "bonferroni_alpha": 6.41025641025641e-05,
+  "endpoint_groups": 521,
+  "family_subtotals": {
+    "A": [
+      11,
+      105
+    ],
+    "B": [
+      13,
+      174
+    ],
+    "C": [
+      6,
+      249
+    ],
+    "D": [
+      3,
+      119
+    ],
+    "E": [
+      12,
+      11
+    ],
+    "F": [
+      13,
+      97
+    ],
+    "G": [
+      3,
+      25
+    ]
+  },
+  "linked_74": 74,
+  "modules": 61,
+  "reported_floor": 780,
+  "two_sided_normal_z": 3.997176284289884
+}

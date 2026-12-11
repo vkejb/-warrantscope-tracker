@@ -1,0 +1,428 @@
+[
+  {
+    "path": "initial_r_stop_study_v01/results/per_trade.csv",
+    "sha256": "900fb400b08fe5237953d0e1c29b3af008f7a773ca188ee0b8203658bec08210",
+    "value": "net_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:900fb400b08fe5237953d0e1c29b3af008f7a773ca188ee0b8203658bec08210"
+  },
+  {
+    "path": "current_indicator_stop_study_v01/results/per_trade.csv",
+    "sha256": "b4ad4e1c957fe3aad33f13c44d91bd8ff6e4d8b1b7954b3e33c1fb5bcd096108",
+    "value": "net_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:b4ad4e1c957fe3aad33f13c44d91bd8ff6e4d8b1b7954b3e33c1fb5bcd096108"
+  },
+  {
+    "path": "pullback_entry_study_v01/results/per_trade.csv",
+    "sha256": "be5e0ed1a2dc3ceec6d5aafcf3e20f2928fb8305b9f84f888dd02a0f84aea816",
+    "value": "net_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:be5e0ed1a2dc3ceec6d5aafcf3e20f2928fb8305b9f84f888dd02a0f84aea816"
+  },
+  {
+    "path": "anti_chase_diagnostics_v01/results/anti_chase_trade_impacts.csv",
+    "sha256": "dff7d23a0b7c1e6d8642a4710feed6bc0574da95b9e201989acae70a09e53867",
+    "value": "realized_net_pnl",
+    "keys": [
+      "gate"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:dff7d23a0b7c1e6d8642a4710feed6bc0574da95b9e201989acae70a09e53867"
+  },
+  {
+    "path": "mfe_profit_protection_study_v01/results/per_trade_comparison.csv",
+    "sha256": "745a104c5e4e68bad40c8d2ccb1af50de84d2a4d104299b017b0faacea6065c4",
+    "value": "new_realized_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:745a104c5e4e68bad40c8d2ccb1af50de84d2a4d104299b017b0faacea6065c4"
+  },
+  {
+    "path": "mfe_profit_protection_study_v01/results_independent_signals/per_trade_comparison.csv",
+    "sha256": "7161ef6920b3ddd034acb6395fa23583af11056a52b443d652859834064ed34f",
+    "value": "new_realized_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:7161ef6920b3ddd034acb6395fa23583af11056a52b443d652859834064ed34f"
+  },
+  {
+    "path": "intraday_loss_reduction_study_v01/indicator_stop_results/per_trade.csv",
+    "sha256": "7e623ea04efa9d6094e9fc201c8bee14ea13554c44f21ca361900375e023ce8e",
+    "value": "net_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:7e623ea04efa9d6094e9fc201c8bee14ea13554c44f21ca361900375e023ce8e"
+  },
+  {
+    "path": "intraday_loss_reduction_study_v01/stop_loss_results/per_trade.csv",
+    "sha256": "1b40667d53a9f9ea0823be3482a6ee9ac4d9fef0764ae9bee5c1dd0a9ab14de9",
+    "value": "net_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:1b40667d53a9f9ea0823be3482a6ee9ac4d9fef0764ae9bee5c1dd0a9ab14de9"
+  },
+  {
+    "path": "intraday_loss_reduction_study_v01/results/trade_membership.csv",
+    "sha256": "c21b798e962ae3e0ab4e95bfba4a8fd8938cccb298eb17f04243ccbb1d116902",
+    "value": "pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:c21b798e962ae3e0ab4e95bfba4a8fd8938cccb298eb17f04243ccbb1d116902"
+  },
+  {
+    "path": "joint_strategy_diagnostics_v01/results/per_trade_impacts.csv",
+    "sha256": "5c52655fdcb58a6f329242490dd2c88b42629d25d280e2f264fc91c984b5c1e8",
+    "value": "new_pnl",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:5c52655fdcb58a6f329242490dd2c88b42629d25d280e2f264fc91c984b5c1e8"
+  },
+  {
+    "path": "volume_flow_entry_study_v01/results/trades.csv",
+    "sha256": "9627480eea42b015807ef7647c3093037b417070863ff216c44046a83503663e",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:9627480eea42b015807ef7647c3093037b417070863ff216c44046a83503663e"
+  },
+  {
+    "path": "fixed_take_profit_study_v01/results/20cecde7ce2e3cd8/trades.csv",
+    "sha256": "2923a8349309f8e5efc15aa4da0315c8853a1dbd2625402675223ed5c854fa80",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:2923a8349309f8e5efc15aa4da0315c8853a1dbd2625402675223ed5c854fa80"
+  },
+  {
+    "path": "fixed_take_profit_study_v01/results/8c2d192ac9b07c6d/trades.csv",
+    "sha256": "68053b34f330d7c6d9d5a6291801d2a247f877aa70e3ea7ffbcdcb71331d602a",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:68053b34f330d7c6d9d5a6291801d2a247f877aa70e3ea7ffbcdcb71331d602a"
+  },
+  {
+    "path": "fixed_take_profit_study_v01/results/d07b03d246403b84/trades.csv",
+    "sha256": "68053b34f330d7c6d9d5a6291801d2a247f877aa70e3ea7ffbcdcb71331d602a",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:68053b34f330d7c6d9d5a6291801d2a247f877aa70e3ea7ffbcdcb71331d602a"
+  },
+  {
+    "path": "exit_profit_research_v01/results/controlled_a_r_u_ru_v01/controlled_profit_exit_per_trade.csv",
+    "sha256": "d6af5dfd36f106f99199584a322967fe35d2efd370b08ea581f769a04083326d",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant",
+      "latency_ms",
+      "post_hoc_case"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:d6af5dfd36f106f99199584a322967fe35d2efd370b08ea581f769a04083326d"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/early_stop_grace_validation_per_trade.csv",
+    "sha256": "c477b24d461b0aaf28917977230cd08dfd1215a45a30c41da893eb7aac00b91c",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:c477b24d461b0aaf28917977230cd08dfd1215a45a30c41da893eb7aac00b91c"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/exit_first_historical_validation_per_trade.csv",
+    "sha256": "e85ee9ff193ff90972eb27618e3a50361194d60171c2a016d693dd35a5c6725d",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant",
+      "cohort"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:e85ee9ff193ff90972eb27618e3a50361194d60171c2a016d693dd35a5c6725d"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/initial_stop_width_validation_per_trade.csv",
+    "sha256": "0851d72432c470bfa7e74944c5424c764243c12fe700dffbae68da9c817cd7bc",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:0851d72432c470bfa7e74944c5424c764243c12fe700dffbae68da9c817cd7bc"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/joint_loss_profit_overlay_validation_per_trade.csv",
+    "sha256": "c5bca4bed4238196f370afdcfbd696aeb9a812cd80ee940e2ddfc8480db04b0e",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:c5bca4bed4238196f370afdcfbd696aeb9a812cd80ee940e2ddfc8480db04b0e"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/liquidity_qualified_early_stop_per_trade.csv",
+    "sha256": "ba59938646b15b6cabfccb6ffec33fa0e53d32daa12e7f1403bcec7efc2ffeff",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:ba59938646b15b6cabfccb6ffec33fa0e53d32daa12e7f1403bcec7efc2ffeff"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/near_miss_exit_validation_per_trade.csv",
+    "sha256": "c513663660d9eb9638f08d710b30739053999d750b373274b3665f85cffb9c20",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:c513663660d9eb9638f08d710b30739053999d750b373274b3665f85cffb9c20"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/net_mfe_gap_buffer_validation_per_trade.csv",
+    "sha256": "02849366f660b7bc7540f38e2910882e1531596f2361b7245ba50d9ddecbd54c",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:02849366f660b7bc7540f38e2910882e1531596f2361b7245ba50d9ddecbd54c"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/path_failure_stop_validation_per_trade.csv",
+    "sha256": "1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:1dc29c8e6759eb48002a34388ae686b4511dfb8e8b769986973b6ce125024048"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/recovery_aware_exit_validation_per_trade.csv",
+    "sha256": "15abe9b59516ea10bade8cfd2f673a6a1c2e2597a3d9f9f235bc2b296fc29b02",
+    "value": "net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:15abe9b59516ea10bade8cfd2f673a6a1c2e2597a3d9f9f235bc2b296fc29b02"
+  },
+  {
+    "path": "stitched_session_backtest_v01/results/recovery_reentry_validation_per_trade.csv",
+    "sha256": "12b8eee180de1c119f0fe613533625d158c8478f5c16c118619a06afcbc84341",
+    "value": "combined_net_pnl_twd",
+    "keys": [
+      "variant"
+    ],
+    "unit": "TWD",
+    "side": "LONG",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:12b8eee180de1c119f0fe613533625d158c8478f5c16c118619a06afcbc84341"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/causal_auction_results/trades.csv",
+    "sha256": "d62c6fa045b456f36a008f204a3b4a395326bbcbb10219d32d3899cd732656da",
+    "value": "net_pnl",
+    "keys": [
+      "strategy_variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:d62c6fa045b456f36a008f204a3b4a395326bbcbb10219d32d3899cd732656da"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/chart_chip_selection_results/trades.csv",
+    "sha256": "690aec990f98a880d027f4140e0b5853b4897729d3e26ee31d4e24f021e24d72",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "strategy_variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:690aec990f98a880d027f4140e0b5853b4897729d3e26ee31d4e24f021e24d72"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/early_entry_backtest_results/trades.csv",
+    "sha256": "07a4dbac02af6058b3f4f3292e4b6fd1ac5c054fd0637f745b85077855ac6ff9",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "strategy_variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:07a4dbac02af6058b3f4f3292e4b6fd1ac5c054fd0637f745b85077855ac6ff9"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/expanded_volume_gate_results/trades.csv",
+    "sha256": "b345bc657a00f32b6d777d9fb6b7f209aed6da6d6debd60f390f73465cb382bc",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "strategy_variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:b345bc657a00f32b6d777d9fb6b7f209aed6da6d6debd60f390f73465cb382bc"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/signal_selection_rule_impact_results/trades.csv",
+    "sha256": "c4c801e7f6c7c1f85f959d5ddadb604b5038031e32d14490971d051fd33958ac",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "strategy_variant",
+      "scenario",
+      "scope"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:c4c801e7f6c7c1f85f959d5ddadb604b5038031e32d14490971d051fd33958ac"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/strict_ablation_results/trades.csv",
+    "sha256": "c071b5a6515570badd879584ac06135342f577d1cfba5b79681b38a925bcbe38",
+    "value": "net_pnl",
+    "keys": [
+      "strategy_variant"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:c071b5a6515570badd879584ac06135342f577d1cfba5b79681b38a925bcbe38"
+  },
+  {
+    "path": "dynamic_market_scanner_shadow_v01/volume_persistence_followup_results/trades.csv",
+    "sha256": "5db67d9017f1d8b22a56d18e33b9ba79b276e5232ecb2a59e6e882b07668b312",
+    "value": "net_pnl",
+    "keys": [
+      "variant",
+      "strategy_variant",
+      "scenario"
+    ],
+    "unit": "TWD",
+    "side": "UNKNOWN",
+    "allow_reprice": true,
+    "version": "ARCHIVED_RESULT_SHA256:5db67d9017f1d8b22a56d18e33b9ba79b276e5232ecb2a59e6e882b07668b312"
+  },
+  {
+    "path": "external_watchlist_decision_v02/runtime/full_80_20261118/comparator_trades.csv",
+    "sha256": "bf4ab1b403da849c5b7fe2d2f6dfb2fbc8c9fbbf449c86149ffa9534288f52ef",
+    "value": "net_return",
+    "keys": [
+      "pool"
+    ],
+    "unit": "RETURN",
+    "side": "UNKNOWN",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:bf4ab1b403da849c5b7fe2d2f6dfb2fbc8c9fbbf449c86149ffa9534288f52ef"
+  },
+  {
+    "path": "external_watchlist_wait_for_entry_v01/runtime/replay_20261109_20261118/candidate_results.csv",
+    "sha256": "5408c8158e744183baf60794a1361a46413119e6b2e3180ac8e2a85e772f2bc4",
+    "value": "net_return",
+    "keys": [
+      "chosen_checkpoint"
+    ],
+    "unit": "RETURN",
+    "side": "UNKNOWN",
+    "allow_reprice": false,
+    "version": "ARCHIVED_RESULT_SHA256:5408c8158e744183baf60794a1361a46413119e6b2e3180ac8e2a85e772f2bc4"
+  }
+]

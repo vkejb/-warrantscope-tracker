@@ -1,0 +1,13 @@
+module,scope,closed_n,net_twd,closed_ev_twd,observed_period,source
+signal_lab,原出場；188訊號含理論空方,168,-98108.0,-583.9761904761905,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+signal_lab,0.25%；188訊號含理論空方,178,-61242.0,-344.0561797752809,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+signal_lab,0.50%；188訊號含理論空方,178,-60971.0,-342.53370786516854,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+signal_lab,1.00%；188訊號含理論空方,176,-60087.0,-341.40340909090907,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+signal_lab,1.50%；188訊號含理論空方,172,-67806.0,-394.22093023255815,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+signal_lab,2.00%；188訊號含理論空方,170,-72579.0,-426.93529411764706,20260924–20261203 / 33 sessions,signal_lab/每日30檔_190元上限與固定停利_20261206.md
+expanded_shadow_universe_v01,11月可配對 LONG；收集池 RETAIN-BASELINE，非51訊號母體,12,-21067.0,-1755.5833333333333,20261102 20261103 20261109 20261110 20261111 20261112 20261113 20261116 20261118 20261120 20261123 20261127,cost_model_v01/confirmed_v1/discovery/trades.csv
+external_watchlist_forward_shadow_v01,BASELINE_V0_2 / replay,0,,,20261123,external_watchlist_forward_shadow_v01/replay_runtime/20261123/20261123T164439+0800_a8c0e9b3/model_comparison.csv
+external_watchlist_forward_shadow_v01,WAIT_FOR_ENTRY_V0_1 / replay,0,,,20261123,external_watchlist_forward_shadow_v01/replay_runtime/20261123/20261123T164439+0800_a8c0e9b3/model_comparison.csv
+external_watchlist_forward_shadow_v01,DIRECTION_OBSERVATION / replay,0,,,20261123,external_watchlist_forward_shadow_v01/replay_runtime/20261123/20261123T164439+0800_a8c0e9b3/model_comparison.csv
+yuanta_live_runtime_v01,Muse 報告的正式 LONG paper；未獨立匹配交易身分,5,-6204,-1240.8,6 sessions / 日期 UNKNOWN,USER_SUPPLIED_MUSE_V1
+intraday_orb_v01,分鐘資料不足；未重跑,,,,UNKNOWN,USER_SUPPLIED_MUSE_V1
