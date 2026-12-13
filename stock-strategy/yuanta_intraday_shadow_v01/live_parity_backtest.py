@@ -25,7 +25,7 @@ from .direction_follow_backtest import (
     SPEC_HASH,
     TAIPEI,
     _decision_times,
-    _projected_net_pnl,
+    paper_cost_breakdown as _projected_net_pnl,
     load_session,
 )
 

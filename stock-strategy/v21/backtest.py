@@ -3,20 +3,21 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+from cost_model_v01.orders import configured
 from .config import CFG
 from .data_loader import Bar
 from .signals import Signal
 
 
-def net_return(entry: float, exit: float, slippage: float) -> float:
+def net_return(entry: float, exit: float, slippage: float, *, model=None) -> float:
     buy_price=entry*(1+slippage); sell_price=exit*(1-slippage)
     shares=math.floor(CFG.per_trade_notional/buy_price)
     if shares<=0: return math.nan
-    buy=shares*buy_price; sell=shares*sell_price
-    buy_fee=max(CFG.minimum_commission,round(buy*CFG.commission_rate*CFG.commission_discount))
-    sell_fee=max(CFG.minimum_commission,round(sell*CFG.commission_rate*CFG.commission_discount))
-    tax=round(sell*CFG.stock_transaction_tax)
-    return (sell-sell_fee-tax-buy-buy_fee)/(buy+buy_fee)
+    if model is None:
+        model = configured(CFG.commission_rate * CFG.commission_discount,
+                           CFG.minimum_commission, CFG.stock_transaction_tax)
+    buy_fee = model.fee('BUY', buy_price, shares)['total']
+    return float(model.long_net(buy_price, sell_price, shares)) / (buy_price * shares + float(buy_fee))
 
 
 def simulate(

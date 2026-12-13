@@ -6,6 +6,9 @@ never imports the order SDK, and never exposes a live-trading mode.
 
 from __future__ import annotations
 
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import order_fee, round_trip
+
 import argparse
 import csv
 from dataclasses import asdict, dataclass
@@ -13,7 +16,6 @@ from datetime import datetime, timedelta
 import gzip
 import hashlib
 import json
-import math
 from pathlib import Path
 from typing import Iterable
 from zoneinfo import ZoneInfo
@@ -31,9 +33,9 @@ SPEC = {
     "portfolio_notional_cap_twd": 190000,
     "maximum_positions": 3,
     "fill_proxy": "displayed_bid_or_ask_plus_one_adverse_tick",
-    "commission_rate_each_side": 0.000855,
-    "minimum_commission_twd": 20,
-    "day_trade_sell_tax_rate": 0.0015,
+    "commission_rate_each_side": float(MAIN.buy_rate),
+    "minimum_commission_twd": int(MAIN.minimum),
+    "day_trade_sell_tax_rate": float(MAIN.sell_tax),
     "strategies": ["stage_a_rank_long", "momentum_long", "reversal_long", "momentum_short"],
     "interpretation": "IN_SAMPLE_EXPLORATORY_ONLY_NOT_EXPECTED_RETURN_OR_TRADING_SIGNAL",
     "short_limitation": "THEORETICAL_SHORT_REPLAY_ELIGIBILITY_NOT_CHECKED",
@@ -101,7 +103,7 @@ def _tick_size(price: float) -> float:
 
 
 def _commission(notional: float) -> int:
-    return max(SPEC["minimum_commission_twd"], math.ceil(notional * SPEC["commission_rate_each_side"]))
+    return int(order_fee(MAIN, 'BUY', notional)['commission'])
 
 
 def _verify_run(run_dir: Path) -> tuple[dict, dict, Path]:
@@ -229,17 +231,13 @@ def replay_strategy(strategy: str, candidates: list[Candidate], capital: int = 1
         if exposure > remaining:
             continue
         remaining -= exposure
-        buy_notional = entry * quantity if side == "LONG" else exit_price * quantity
-        sell_notional = exit_price * quantity if side == "LONG" else entry * quantity
-        buy_fee, sell_fee = _commission(buy_notional), _commission(sell_notional)
-        sell_tax = math.ceil(sell_notional * SPEC["day_trade_sell_tax_rate"])
-        gross = round(sell_notional - buy_notional, 2)
+        gross, commission, sell_tax, net = round_trip(side, entry, exit_price, quantity)
         trades.append(Trade(
             session_date=item.session_date, strategy=strategy, side=side, stock_id=item.stock_id,
             stock_name=item.stock_name, stage_a_rank=item.stage_a_rank, signal_momentum=item.momentum,
             entry_price=entry, exit_price=exit_price, quantity=quantity, notional_used=exposure,
-            gross_pnl=gross, commission=buy_fee + sell_fee, sell_tax=sell_tax,
-            net_pnl=round(gross - buy_fee - sell_fee - sell_tax, 2),
+            gross_pnl=gross, commission=commission, sell_tax=sell_tax,
+            net_pnl=net,
         ))
         if len(trades) >= SPEC["maximum_positions"]:
             break

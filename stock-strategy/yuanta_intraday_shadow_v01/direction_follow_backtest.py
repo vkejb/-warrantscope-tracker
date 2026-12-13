@@ -6,6 +6,9 @@ decision timestamp, and has no broker or order-SDK integration.
 
 from __future__ import annotations
 
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import round_trip
+
 import argparse
 from bisect import bisect_left, bisect_right
 from dataclasses import asdict, dataclass
@@ -17,7 +20,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from .collector import canonical_bytes, sha256_file
-from .exploratory_backtest import _commission, _read_jsonl, _stamp, _tick_size
+from .exploratory_backtest import _read_jsonl, _stamp, _tick_size
 
 
 SPEC = {
@@ -49,9 +52,9 @@ SPEC = {
     "position_size": "maximum_whole_1000_share_board_lots_within_cap",
     "maximum_trades_per_session": 1,
     "fill_proxy": "displayed_bid_or_ask_plus_one_adverse_tick",
-    "commission_rate_each_side": 0.000855,
-    "minimum_commission_twd": 20,
-    "day_trade_sell_tax_rate": 0.0015,
+    "commission_rate_each_side": float(MAIN.buy_rate),
+    "minimum_commission_twd": int(MAIN.minimum),
+    "day_trade_sell_tax_rate": float(MAIN.sell_tax),
     "short_limitation": "THEORETICAL_SHORT_REPLAY_ELIGIBILITY_NOT_CHECKED",
     "interpretation": "IN_SAMPLE_EXPLORATORY_ONLY_NOT_EXPECTED_RETURN_OR_TRADING_SIGNAL",
 }
@@ -335,13 +338,20 @@ def _exit_quote(side: str, row: dict) -> float:
     return row["ask"] + _tick_size(row["ask"])
 
 
-def _projected_net_pnl(side: str, entry_price: float, exit_price: float, quantity: int) -> tuple[float, int, int, float]:
-    buy_notional = entry_price * quantity if side == "LONG" else exit_price * quantity
-    sell_notional = exit_price * quantity if side == "LONG" else entry_price * quantity
-    buy_fee, sell_fee = _commission(buy_notional), _commission(sell_notional)
-    sell_tax = math.ceil(sell_notional * SPEC["day_trade_sell_tax_rate"])
-    gross = round(sell_notional - buy_notional, 2)
-    return gross, buy_fee + sell_fee, sell_tax, round(gross - buy_fee - sell_fee - sell_tax, 2)
+def paper_cost_breakdown(side: str, entry_price: float, exit_price: float, quantity: int):
+    """Keep formal paper and live-parity accounting on the engine's ceiling convention."""
+    buy = (entry_price if side == "LONG" else exit_price) * quantity
+    sell = (exit_price if side == "LONG" else entry_price) * quantity
+    commission = sum(max(SPEC["minimum_commission_twd"],
+                         math.ceil(value * SPEC["commission_rate_each_side"]))
+                     for value in (buy, sell))
+    tax = math.ceil(sell * SPEC["day_trade_sell_tax_rate"])
+    gross = round(sell - buy, 2)
+    return gross, commission, tax, round(gross - commission - tax, 2)
+
+
+def _projected_net_pnl(side: str, entry_price: float, exit_price: float, quantity: int, *, model=MAIN) -> tuple[float, int, int, float]:
+    return round_trip(side, entry_price, exit_price, quantity, model)
 
 
 def _loss_recovery_exit(worst_return: float, current_return: float) -> bool:

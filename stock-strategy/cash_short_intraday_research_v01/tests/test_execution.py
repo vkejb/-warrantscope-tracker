@@ -36,7 +36,7 @@ class ExecutionTests(unittest.TestCase):
     def test_roundtrip_short_tax_on_entry_and_per_order_fees(self):
         values = cost("SHORT", 100, 90, 1000, {})
         self.assertEqual((values["gross"], values["commission"], values["tax"], values["net"]),
-                         (10000, 163, 150, 9687))
+                         (10000, 161, 150, 9689))
         self.assertEqual(cost("LONG", 90, 100, 1000, {})["tax"], 150)
         self.assertEqual(cost("SHORT", 1, .9, 1000, {})["commission"], 40)
         self.assertEqual(cost("SHORT", 100, 90, 0, {})["net"], 0)

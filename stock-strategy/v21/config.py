@@ -1,3 +1,5 @@
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 from dataclasses import dataclass
 
 
@@ -19,10 +21,10 @@ class Config:
     max_breakout_ratio: float = 1.05
     min_combined_ratio: float = 0.025
     max_entry_gap: float = 0.05
-    commission_rate: float = 0.001425
-    commission_discount: float = 0.28
-    minimum_commission: float = 1.0
-    stock_transaction_tax: float = 0.003
+    commission_rate: float = float(MAIN.buy_rate)
+    commission_discount: float = 1.0
+    minimum_commission: float = float(MAIN.minimum)
+    stock_transaction_tax: float = float(MAIN.sell_tax)
     per_trade_notional: float = 30_000.0
     slippage_scenarios: tuple[float, ...] = (0.0, 0.001)
 

@@ -1,4 +1,6 @@
 """Synthetic-only fixed-cohort exits and point-in-time diagnostic contracts."""
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 from copy import deepcopy
 from datetime import datetime, timedelta
 import unittest
@@ -14,8 +16,8 @@ class DiagnosticsTests(unittest.TestCase):
         self.at = datetime(2026, 10, 2, 10, tzinfo=ZoneInfo('Asia/Taipei'))
         self.cfg = {
             'capital_twd': 190000, 'risk_per_trade_twd': 3500,
-            'book_stale_seconds': 10, 'commission_rate': .000855,
-            'minimum_commission': 20, 'sell_tax_rate': .0015,
+            'book_stale_seconds': 10, 'commission_rate': float(MAIN.buy_rate),
+            'minimum_commission': int(MAIN.minimum), 'sell_tax_rate': float(MAIN.sell_tax),
             'execution_cutoff': '13:25', 'cover_start': '13:20',
             'latency_seconds': 1, 'quote_wait_seconds': 3,
             'extra_slippage_ticks': 1, 'depth_unit_multiplier': 1000,

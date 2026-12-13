@@ -4,6 +4,8 @@ These tests never load quote archives, invoke a main program, or construct a
 broker.  The mocked portfolio cases test desired safety invariants, including
 regressions discovered during independent review.
 """
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 import ast
 from datetime import datetime, timedelta
 import hashlib
@@ -19,6 +21,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 MODULE = ROOT / "cash_short_intraday_research_v01"
 SAFE_LOCAL_CLOSURE = {
+    "cost_model_v01", "cost_model_v01.model", "cost_model_v01.orders",
+    "cost_model_v01.evidence", "cost_model_v01.confirmed_v1.profile",
     "cash_short_intraday_research_v01", "cash_short_intraday_research_v01.replay",
     "cash_short_intraday_research_v01.execution", "cash_short_intraday_research_v01.signals",
     "yuanta_live_runtime_v01", "yuanta_live_runtime_v01.strategy", "yuanta_live_runtime_v01.risk_manager",
@@ -130,8 +134,8 @@ class PortfolioTests(unittest.TestCase):
         self.at = datetime(2026, 10, 2, 10, 0, tzinfo=ZoneInfo("Asia/Taipei"))
         self.config = {"capital_twd": 190000, "risk_per_trade_twd": 3500,
                        "daily_risk_budget_twd": 3500, "book_stale_seconds": 10,
-                       "commission_rate": .000855, "minimum_commission": 20,
-                       "sell_tax_rate": .0015, "execution_cutoff": "13:25", "cover_start": "13:20",
+                       "commission_rate": float(MAIN.buy_rate), "minimum_commission": int(MAIN.minimum),
+                       "sell_tax_rate": float(MAIN.sell_tax), "execution_cutoff": "13:25", "cover_start": "13:20",
                        "latency_seconds": 1, "quote_wait_seconds": 3, "extra_slippage_ticks": 1,
                        "depth_unit_multiplier": 1000, "strict_evidence": False}
         self.before = _protocol_hashes()
@@ -174,7 +178,7 @@ class PortfolioTests(unittest.TestCase):
         result = self.replay._mark("SHORT", 200000 / 3000, 3000, 0,
                                   [{"price": 60, "quantity": 3000, "time": self.at, "order_id": 1}], None, self.config)
         self.assertEqual(result["tax"], 300)
-        self.assertEqual(result["commission"], 171 + 154)
+        self.assertEqual(result["commission"], 171 + 153)
 
     def test_unknown_residual_mark_is_not_zero_or_completed_pnl(self):
         result = self.replay._mark("SHORT", 100, 2000, 1000,

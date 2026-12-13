@@ -1,0 +1,45 @@
+{
+  "fixture_after": {
+    "cash_short_net": 9689.0,
+    "direction_net": 678.0,
+    "exploratory_fee": 85,
+    "external_net_bps": 57.721139,
+    "scanner_entry_fee": 85,
+    "scripts_sell_cost": 235.0,
+    "signal_lab_net": 678.0,
+    "v21_net_bps": 68.276436
+  },
+  "fixture_before": {
+    "cash_short_net": 9687.0,
+    "direction_net": 675,
+    "exploratory_fee": 86,
+    "external_net_bps": 46.405047,
+    "scanner_entry_fee": 86,
+    "scripts_sell_cost": 340,
+    "signal_lab_net": 677,
+    "v21_net_bps": 61.64201
+  },
+  "pools": {
+    "expanded_shadow_universe_v01": {
+      "delta": 2.833333333333485,
+      "main": -1755.5833333333333,
+      "n": 12,
+      "old": -1758.4166666666667,
+      "stress": -2206.5
+    },
+    "external_wait_LONG": {
+      "delta": 118.59793749999176,
+      "main": -330.05,
+      "n": 2,
+      "old": -448.64793749999177,
+      "stress": -600.549999999985
+    },
+    "paper_shadow_v01": {
+      "delta": 3.0,
+      "main": 2888.0,
+      "n": 1,
+      "old": 2885.0,
+      "stress": 2464.0
+    }
+  }
+}

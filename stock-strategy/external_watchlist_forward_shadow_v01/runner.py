@@ -509,14 +509,11 @@ def _baseline_path_metrics(side: str, trade: dict, books: list[dict], costs: Cos
     start, end = _parse_stamp(trade["entry_time"]), _parse_stamp(trade["exit_time"])
     entry_price = float(trade["entry_price"])
     slip = costs.slippage_bps_each_side / 10000.0
-    fixed = costs.commission_rate_each_side * 2 + costs.day_trade_sell_tax_rate
     path = []
     for _stamp_value, _row, (bid, ask) in EventSeries(books, books=True).between(start, end):
-        if side == "LONG":
-            net = bid * (1 - slip) / entry_price - 1 - fixed
-        else:
-            net = entry_price / (ask * (1 + slip)) - 1 - fixed
-        path.append(net)
+        exit_price = bid * (1 - slip) if side == "LONG" else ask * (1 + slip)
+        gross = exit_price / entry_price - 1 if side == "LONG" else entry_price / exit_price - 1
+        path.append(gross - costs.cost_return(side, entry_price, exit_price))
     return {
         "mfe_net_return": max(path) if path else None,
         "mae_net_return": min(path) if path else None,

@@ -233,7 +233,6 @@ def _net_path(
     entry_time, entry_bid, entry_ask = entry_candidates[0]
     slip = costs.slippage_bps_each_side / 10000.0
     entry_price = entry_ask * (1 + slip) if direction == "LONG" else entry_bid * (1 - slip)
-    fee_rate = costs.commission_rate_each_side * 2 + costs.day_trade_sell_tax_rate
     path = []
     for received, bid, ask in valid:
         if received < entry_time:
@@ -246,6 +245,7 @@ def _net_path(
             exit_price = ask * (1 + slip)
             gross = entry_price / exit_price - 1
             mid_move = 1 - ((bid + ask) / 2) / ((entry_bid + entry_ask) / 2)
+        fee_rate = costs.cost_return(direction, entry_price, exit_price)
         path.append((received, gross - fee_rate, gross, mid_move, bid, ask, exit_price))
     cutoff = checkpoint.replace(hour=10, minute=30, second=0, microsecond=0)
     final_rows = [row for row in path if cutoff - timedelta(seconds=EXIT_FRESHNESS_SECONDS) <= row[0] <= cutoff]

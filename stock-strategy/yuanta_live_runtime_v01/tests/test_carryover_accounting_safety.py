@@ -1,4 +1,6 @@
 """Carryover rescue accounting only; synthetic fills and a temporary DB."""
+from cost_model_v01.model import STRESS
+
 from datetime import datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -15,7 +17,7 @@ class CarryoverAccountingSafetyTests(TestCase):
         self.temp = TemporaryDirectory()
         self.store = LiveOrderStore(Path(self.temp.name) / "mock.sqlite")
         self.today = datetime.now(TAIPEI)
-        self.spec = dict(SPEC, commission_rate_each_side=0.001425)
+        self.spec = dict(SPEC, commission_rate_each_side=float(STRESS.buy_rate))
 
     def tearDown(self):
         self.store.close()

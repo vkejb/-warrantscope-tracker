@@ -32,7 +32,7 @@ from yuanta_intraday_shadow_v01.direction_follow_backtest import (
     _archived_exchange_time,
     _decision_times,
     _exit_quote,
-    _projected_net_pnl,
+    paper_cost_breakdown as _projected_net_pnl,
     _tick_size,
     load_session,
 )

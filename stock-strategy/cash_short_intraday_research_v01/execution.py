@@ -7,8 +7,10 @@ labelled assumptions, not verified executable performance.  No SDK, I/O or netwo
 """
 from __future__ import annotations
 
+from cost_model_v01.orders import cash_model, order_fee
+
 from datetime import datetime, timedelta
-from decimal import Decimal, InvalidOperation, ROUND_CEILING, ROUND_FLOOR
+from decimal import Decimal, InvalidOperation, ROUND_FLOOR
 from typing import Any, Mapping, MutableMapping, Sequence
 from zoneinfo import ZoneInfo
 
@@ -108,10 +110,6 @@ def _quantity(value: object, *, allow_zero: bool = False) -> int:
     return quantity
 
 
-def _ceil(number: Decimal) -> int:
-    return int(number.to_integral_value(rounding=ROUND_CEILING))
-
-
 def cost(side: str, entry_price: object, exit_price: object, qty: int,
          config: Mapping[str, Any]) -> dict[str, Any]:
     """Estimate one completed round trip for the explicitly filled quantity.
@@ -125,21 +123,16 @@ def cost(side: str, entry_price: object, exit_price: object, qty: int,
         raise ValueError("UNKNOWN_POSITION_SIDE")
     quantity = _quantity(qty, allow_zero=True)
     entry, exit_ = _positive(entry_price), _positive(exit_price)
-    rate = _number(config.get("commission_rate", Decimal("0.000855")))
-    minimum = _number(config.get("minimum_commission", 20))
-    tax_rate = _number(config.get("sell_tax_rate", Decimal("0.0015")))
-    if min(rate, minimum, tax_rate) < 0:
-        raise ValueError("NEGATIVE_COST_SETTING")
-    # A float VWAP may carry <1e-6 notional noise after averaging legal fills;
-    # do not let that turn an exact integer fee/tax into an extra dollar.
+    model = cash_model(config)
     entry_value = (entry * quantity).quantize(Decimal("0.000001"))
     exit_value = (exit_ * quantity).quantize(Decimal("0.000001"))
     short = direction in {"SHORT", "SELL"}
     gross = (entry_value - exit_value) if short else (exit_value - entry_value)
-    entry_fee = max(_ceil(minimum), _ceil(entry_value * rate)) if quantity else 0
-    exit_fee = max(_ceil(minimum), _ceil(exit_value * rate)) if quantity else 0
+    first = order_fee(model, 'SELL' if short else 'BUY', entry_value)
+    last = order_fee(model, 'BUY' if short else 'SELL', exit_value)
+    entry_fee, exit_fee = int(first['commission']), int(last['commission'])
     sell_value = entry_value if short else exit_value
-    tax = _ceil(sell_value * tax_rate)
+    tax = int(first['tax'] + last['tax'])
     commission = entry_fee + exit_fee
     return {"gross": float(gross), "commission": commission, "tax": tax,
             "net": float(gross - commission - tax), "entry_commission": entry_fee,

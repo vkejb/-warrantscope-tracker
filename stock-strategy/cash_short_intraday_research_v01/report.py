@@ -1,5 +1,7 @@
 """Create a Traditional Chinese report from completed research artifacts only."""
 from __future__ import annotations
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 import argparse
 from collections import Counter
 import json
@@ -62,7 +64,7 @@ def write_report(output:Path):
       'event_cases.json保留最大/最差完成交易與首個異常附近行情和狀態；若沒有正收益，maximum_profit只是相對最大損益，不表示賺錢。fills.csv提供逐次部分成交及cover守恆。',
       'execution_issues.csv保留無報價、IOC未成交/剩量、深度不足、時鐘/序號/上下限未知、未回補及券差費用不可估部分。研究IOC自動取消餘量是模型假設，不是券商撤單證據。','',
       '## 成本、基準差異與後續','',
-      '手續費沿用目前程式各邊0.000855、最低20元向上取整；現股當沖股票賣出稅0.0015，SHORT稅基在進場。沒有讀取帳號/憑證或券商帳戶費率；實際折扣/最低費及券差成本仍未確認。',
+      f'研究主軌各邊{MAIN.buy_rate}、最低{MAIN.minimum}元假設，逐單捨去；現股當沖股票賣出稅{MAIN.sell_tax}，SHORT稅基在進場。沒有讀取帳號/憑證或券商帳戶費率；實際折扣/最低費及券差成本仍未確認。',
       '與舊對話的差異：已有short_side_study_v01、S4/account replay與後續UNIT_UNVERIFIED稽核，不能只依9/24TODO聲稱尚無研究。當前正式SHORT仍未啟用，現行LONG出場不是舊SPEC的5000停損。既有日線短波段研究完全未併入。',
       '值得繼續的是資料與執行證據收集，不是據此啟用SHORT。下一輪應先取得：歷史SDK/collector版本綁定、DealVol及五檔Vol單位/逐筆語義、逐日先賣後買及暫停/處置生效時間、callback原始市場/通道/序號、五檔交易所時間、連線斷復紀錄、實際帳戶費率、模擬委託受理/取消與成交延遲。不得為取得這些而自行登入/訂閱/送單。','',
       '## 重現與安全','',

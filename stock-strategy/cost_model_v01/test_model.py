@@ -1,5 +1,5 @@
 import unittest
-from .model import STRESS, calibrate
+from .model import DAY_TAX, STRESS, calibrate
 
 
 class ModelTests(unittest.TestCase):
@@ -9,7 +9,7 @@ class ModelTests(unittest.TestCase):
         self.assertEqual(STRESS.long_net(100,100,1000),-584)
 
     def test_settlement_minimum_identification(self):
-        rows=[dict(side=s,turnover=v,commission=max(20,int(v*.001)),tax=int(v*.0015) if s=='SELL' else 0)
+        rows=[dict(side=s,turnover=v,commission=max(20,int(v*.001)),tax=int(v*DAY_TAX) if s=='SELL' else 0)
               for s in ('BUY','SELL') for v in (1000,2000,3000,4000,5000,30000,40000,50000,60000,70000)]
         model=calibrate(rows)
         self.assertEqual(model.minimum,20)

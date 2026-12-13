@@ -1,4 +1,6 @@
 """Frozen first-pass policy for the dynamic expanded-universe scanner."""
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 
 POLICY = {
     "policy_id": "DYNAMIC_EXPANDED_LONG_SHADOW_V1",
@@ -9,8 +11,8 @@ POLICY = {
     "maximum_entry_price_twd": 190.0,
     "capital_twd": 190_000,
     "board_lot_shares": 1_000,
-    "commission_rate_each_side": 0.000855,
-    "minimum_commission_twd": 20,
+    "commission_rate_each_side": float(MAIN.buy_rate),
+    "minimum_commission_twd": int(MAIN.minimum),
     "approved_gate_reasons": ["BASE_SIGNAL_CONFIRMED", "MARKET_GATE_PASSED"],
     "observing_gate_reasons": ["CONFIRMATIONS_INCOMPLETE"],
     "source_engine": "PRODUCTION_LIVE_DIRECTION_ENGINE_DIAGNOSTICS",

@@ -17,10 +17,18 @@ import re
 import statistics
 import zipfile
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
 
+
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import order_fee
+from cost_model_v01.model import D
 
 ORDINARY_STOCK = re.compile(r"^[1-9][0-9]{3}$")
 START_DATE = "20200101"
@@ -149,10 +157,10 @@ def bar_on_or_after(bars: list[Bar], date: str) -> Bar | None:
     return bars[index] if index < len(bars) and bars[index].date == date else None
 
 
-def cost(gross: float, side: str, minimum_fee: int = 1) -> float:
-    commission = max(minimum_fee, round(gross * 0.001425 * 0.28))
-    tax = round(gross * 0.003) if side == "SELL" else 0
-    return commission + tax
+def cost(gross: float, side: str, minimum_fee: int | None = None, *, model=MAIN) -> float:
+    if minimum_fee is not None:
+        model = replace(model, minimum=D(str(minimum_fee)))
+    return float(order_fee(model, side, gross)['total'])
 
 
 def benchmark_result(bars: list[Bar]) -> dict:

@@ -11,6 +11,13 @@ from pathlib import Path
 import time
 import zlib
 
+if not __package__:
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import round_trip
+
 HERE = Path(__file__).resolve().parent
 RUNS = HERE.parent / "yuanta_intraday_shadow_v01/runtime/runs"
 TAIPEI = timezone(timedelta(hours=8))
@@ -22,11 +29,8 @@ def rate(rows):
     return sum(r["net"] > 0 for r in rows) / len(rows) if rows else None
 
 
-def net_result(entry, exit_price, side):
-    sign = 1 if side == "多" else -1
-    fees = sum(max(20, round(price * 1000 * .000855)) for price in (entry, exit_price))
-    sell_price = exit_price if sign == 1 else entry
-    return round(sign * (exit_price - entry) * 1000 - fees - int(sell_price * 1000 * .0015), 2)
+def net_result(entry, exit_price, side, *, model=MAIN):
+    return round_trip("LONG" if side == "多" else "SHORT", entry, exit_price, 1000, model)[3]
 
 
 class QuoteIndex:

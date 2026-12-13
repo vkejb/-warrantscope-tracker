@@ -16,6 +16,8 @@ from expanded_shadow_universe_v01.paper import DEFAULT_RUNTIME_DIR as EXPANDED_P
 from expanded_shadow_universe_v01.policy import POLICY as EXPANDED_POLICY
 from yuanta_intraday_shadow_v01.collector import canonical_bytes, sha256_file
 
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import order_fee
 from .policy import POLICY
 
 
@@ -34,14 +36,11 @@ def _read_jsonl(path: Path) -> Iterable[dict]:
                 yield json.loads(line)
 
 
-def _commission(notional: float) -> int:
-    return max(
-        int(POLICY["minimum_commission_twd"]),
-        math.ceil(notional * float(POLICY["commission_rate_each_side"])),
-    )
+def _commission(notional: float, model=MAIN) -> int:
+    return int(order_fee(model, 'BUY', notional)['commission'])
 
 
-def affordable_quantity(entry_price: float) -> tuple[int, int, float]:
+def affordable_quantity(entry_price: float, *, model=MAIN) -> tuple[int, int, float]:
     """Return fee-aware board-lot quantity, entry fee, and total cash required."""
     if not math.isfinite(entry_price) or entry_price <= 0:
         return 0, 0, 0.0
@@ -52,7 +51,7 @@ def affordable_quantity(entry_price: float) -> tuple[int, int, float]:
     quantity = math.floor(capital / (entry_price * lot)) * lot
     while quantity >= lot:
         notional = entry_price * quantity
-        fee = _commission(notional)
+        fee = _commission(notional, model)
         total = notional + fee
         if total <= capital + 1e-9:
             return quantity, fee, total

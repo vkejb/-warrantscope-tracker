@@ -1,3 +1,5 @@
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 import ast
 from copy import deepcopy
 from datetime import datetime
@@ -10,8 +12,8 @@ from cash_short_intraday_research_v01.evidence_followup_v01 import account_audit
 def config():
     return {"capital_twd": 190000, "risk_per_trade_twd": 3500,
             "maximum_trades_per_day": 1, "maximum_positions": 1,
-            "board_lot_shares": 1000, "commission_rate": .000855,
-            "minimum_commission": 20, "sell_tax_rate": .0015,
+            "board_lot_shares": 1000, "commission_rate": float(MAIN.buy_rate),
+            "minimum_commission": int(MAIN.minimum), "sell_tax_rate": float(MAIN.sell_tax),
             "stress_scenarios": [{"name": "TEST"}]}
 
 

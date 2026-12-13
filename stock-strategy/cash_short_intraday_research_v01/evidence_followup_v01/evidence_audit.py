@@ -7,6 +7,9 @@ retained. This module does not promote any unverified quantity or fee assumption
 """
 from __future__ import annotations
 
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.model import POSTED
+
 import argparse
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
@@ -420,9 +423,9 @@ def build_evidence_rows(source_ids):
         row("A05_BOOK_SEMANTICS", "VOLUME_SEMANTICS", "五檔量為各價格檔當次顯示剩餘委買/賣量，不相加成交易量。", "API明定最佳五檔/各檔價量欄位；本研究每個book以當次levels更新，不把callback相加，也不把同價同量新callback當新容量。", "CONFIRMED_SCHEMA_CURRENT_DOC_HISTORICAL_BINDING_UNKNOWN", "可確認模型如何消耗觀察深度，不能證明排隊成交或隱藏量。", "歷史SDK綁定及交易所時鐘、order queue仍需補強；容量10%本身仍是假設。", ["sdk_fivelevel_local", "sdk_fivelevel", "execution"]),
         row("A06_TRANSFORM_PATH", "TRANSFORM_PROVENANCE", "正規化無量單位轉換；僅執行模擬套用情境乘數。", "collector DealVol/BuyVol/SellVol->str原值->JSONL；data._events float但payload保留原str；execution容量depth×multiplier×0.1後floor整張。", "CONFIRMED_CODE_PATH_NOT_UNIT_CERTIFICATION", "可定位重複換算風險與需修正的唯一容量層；不改第一/二輪。", "新sidecar保留raw_value/raw_unit/semantic/target_unit/multiplier/basis SHA；unknown時converted_value=null；情境值另欄。", ["collector_main", "collector", "normalizer", "execution"]),
         row("A07_SDK_VERSION", "VERSION_BINDING", "本機目前SDK可能與封存當時相同，不能憑路徑確認。", sdk_evidence_description(source_ids), "CURRENT_PACKAGE_IDENTIFIED_HISTORICAL_UNKNOWN", "全部歷史欄位語義與serializer實作的版本連結。", "後續由既有封存流程另經授權綁DLL/source/docs SHA；本次不改collector與排程，不能回填歷史版本。", ["sdk_deps", "sdk_dll", "sdk_stocktick_local", "sdk_fivelevel_local", "source_manifests"]),
-        row("B01_COMMISSION_RATE", "FEE", "每邊0.000855，最低20元。", "研究config及舊SPEC相同；元大公開費用頁列0.001425與電子折扣/每筆最低20，公開資料支持代理值的合理來源但不是本帳戶約定。checkout未見正式runtime或實際券商交割對帳檔。", "PROXY_SETTING_CONFIRMED_ACTUAL_ACCOUNT_UNKNOWN", "全部成交淨損益、初始R、部位與後續權益路徑。", "僅接受已封存/使用者提供去識別實際費率約定或含成交金額與費用對帳，不登入券商。", ["round1_config", "legacy_fee_spec", "public_fee", "fee_inventory"]),
-        row("B02_FEE_GRANULARITY_ROUNDING", "FEE", "每ENTRY/EXIT委託累積成交額各收max(20,ceil(value×rate))；不按五檔分層重收。", "execution.cost/replay.fee/mark source明確；現有live accounting也明說估算非券商結算。broker adapter具歷史OCharge/OTax mapping，不表示現存實際回報。", "MODEL_ARITHMETIC_CONFIRMED_ACTUAL_BILLING_UNKNOWN", "最低費、拆單/多次回補費用、逐元取整與稅額。", "實際帳務需同一委託多次成交、跨委託及日結粒度與取整/退佣規則證據；當前維持代理。", ["execution", "replay", "current_accounting", "broker_history_adapter", "fee_inventory"]),
-        row("B03_DAYTRADE_TAX", "TAX", "同日完成之合格現股當沖股票賣出額×0.0015。", "財政部2025/01/02修法說明及稅務入口更新2025/08/11，符合條件之股票當沖1.5‰延至2027/12/31；此確認法定情境稅率，不確認帳戶/每筆交易已合格或實際代徵取整。", "STATUTORY_CONDITIONAL_RATE_CONFIRMED_ACCOUNT_APPLICATION_UNKNOWN", "既有研究有效日期中已完成合格當沖之稅率設定未因這項法律情境確認而改變。未回補不可據此認定完整費用。", "不重跑相同設定；未平倉券差借券/失敗交割/額外費用仍UNKNOWN，需實際可讀帳務證據。", ["tax_mof", "tax_2025_revision", "round1_config", "execution"]),
+        row("B01_COMMISSION_RATE", "FEE", f"每邊{MAIN.buy_rate}，最低{MAIN.minimum}元（假設）。", f"研究config及舊SPEC相同；元大公開費用頁列{POSTED}與電子折扣/每筆最低20，公開資料支持代理值的合理來源但不是本帳戶約定。checkout未見正式runtime或實際券商交割對帳檔。", "PROXY_SETTING_CONFIRMED_ACTUAL_ACCOUNT_UNKNOWN", "全部成交淨損益、初始R、部位與後續權益路徑。", "僅接受已封存/使用者提供去識別實際費率約定或含成交金額與費用對帳，不登入券商。", ["round1_config", "legacy_fee_spec", "public_fee", "fee_inventory"]),
+        row("B02_FEE_GRANULARITY_ROUNDING", "FEE", "舊版每ENTRY/EXIT委託累積成交額各收max(20,ceil(value×rate))；不按五檔分層重收。", "execution.cost/replay.fee/mark source明確；現有live accounting也明說估算非券商結算。broker adapter具歷史OCharge/OTax mapping，不表示現存實際回報。", "MODEL_ARITHMETIC_CONFIRMED_ACTUAL_BILLING_UNKNOWN", "最低費、拆單/多次回補費用、逐元取整與稅額。", "實際帳務需同一委託多次成交、跨委託及日結粒度與取整/退佣規則證據；當前維持代理。", ["execution", "replay", "current_accounting", "broker_history_adapter", "fee_inventory"]),
+        row("B03_DAYTRADE_TAX", "TAX", f"同日完成之合格現股當沖股票賣出額×{MAIN.sell_tax}。", "財政部2025/01/02修法說明及稅務入口更新2025/08/11，符合條件之股票當沖1.5‰延至2027/12/31；此確認法定情境稅率，不確認帳戶/每筆交易已合格或實際代徵取整。", "STATUTORY_CONDITIONAL_RATE_CONFIRMED_ACCOUNT_APPLICATION_UNKNOWN", "既有研究有效日期中已完成合格當沖之稅率設定未因這項法律情境確認而改變。未回補不可據此認定完整費用。", "不重跑相同設定；未平倉券差借券/失敗交割/額外費用仍UNKNOWN，需實際可讀帳務證據。", ["tax_mof", "tax_2025_revision", "round1_config", "execution"]),
         row("B04_EXTRA_SHORT_COSTS", "FEE", "正常完成當沖僅proxy雙邊佣金＋賣出稅；額外券差成本未驗證。", "研究沒有券商出借/券差/未完成回補帳務證據；不得默認借券費為0或把未回補移除。", "UNKNOWN", "未完成回補、broker entitlement與最壞風險；STRICT可執行性。", "保留已知模型成本與無法估算成本分列；不據行情補造實際費用。", ["round1_config", "fee_inventory"]),
         row("C01_EXCHANGE_TICK_CLOCK", "TIMESTAMP", "quote_time為SDK Time，日期取receipt的台北日期。", "SDK有TYuantaTime(時分秒毫秒)，collector._quote_time直接保存；原始Time不含完整日期/時區/校時證明。normalizer拼receipt台北日，非獨立交易所完整UTC時間戳。", "FIELD_PATH_CONFIRMED_CLOCK_SYNCHRONIZATION_UNKNOWN", "事件窗口、staleness、quote transport difference。", "保留raw quote_time與date inference_basis；receipt與exchange可為負差時不能直接稱網路負延遲，亦不能推order latency。", ["sdk_stocktick_local", "collector_main", "normalizer", "raw_schema_scan"]),
         row("C02_BOOK_CLOCK", "TIMESTAMP", "五檔exchange_time未知，只按received可得性研究。", "SDK FiveTickAResult schema無Time欄，collector book payload不封存交易所時間；全量raw欄位計數另列。normalizer缺exchange欄回None。", "HISTORICAL_BOOK_EXCHANGE_CLOCK_UNAVAILABLE", "無法確認book在交易所的實際新鮮度與延遲；仍可依本機已收快照做條件研究。", "歷史原資料未封存者不可補回；不得以receipt或檔案mtime冒充。未來需上游提供欄位，非本次新增訂閱。", ["sdk_fivelevel_local", "sdk_fivelevel", "collector_main", "normalizer", "raw_schema_scan"]),
@@ -553,7 +556,7 @@ def run(root, output, *, vendor_dir=None, fetch=False):
         "evidence_daily_coverage": by_day,
         "correction_decision": {
             "model_parameter_changes": [], "data_corrected_version_created": False,
-            "reason": "No new evidence changes a certified model input. Statutory 0.0015 condition matches the old setting; unit, actual account fees, latency and historical clocks remain unknown. Re-running identical performance adds no evidence.",
+            "reason": f"No new evidence changes a certified model input. Statutory {MAIN.sell_tax} condition matches the old setting; unit, actual account fees, latency and historical clocks remain unknown. Re-running identical performance adds no evidence.",
             "strict_executable": "NA", "all_affected_groups_must_rerun_if_future_change": True,
         },
         "provenance_schema_examples": [
@@ -582,7 +585,7 @@ def write_report(result, output):
              "## 結論", "",
              "原始量到collector、normalizer、execution的轉換鏈與SDK版本證據分開處理。" + sdk_description + "DealVol與五檔買/賣量單位不因SDK識別而升級認證。", "",
              "原廠分時明細文件與全量資料不支持整日單調累積量假說，但仍不足證明每callback是一筆獨立撮合；五檔是各價檔顯示深度，不是成交量，也不是保證可成交量。", "",
-             "實際帳戶佣金、最低費粒度、取整/退佣、券差費仍UNKNOWN。0.000855/最低20是原設定；官網支持牌告及最低費，不代表該帳戶實際折扣、退佣或取整方式。財政部來源可確認合格同日股票當沖在該期間1.5‰法定情境，但資格及券商實際代徵未認證，數值與原設定相同。", "",
+             f"實際帳戶佣金、最低費粒度、取整/退佣、券差費仍UNKNOWN。{MAIN.buy_rate}/最低{MAIN.minimum}是原設定；官網支持牌告及最低費，不代表該帳戶實際折扣、退佣或取整方式。財政部來源可確認合格同日股票當沖在該期間1.5‰法定情境，但資格及券商實際代徵未認證，數值與原設定相同。", "",
              "歷史五檔無交易所時鐘，無法從receipt補回。接收時間是本機callback處理時刻，不是寫檔時間；SerialNo只對單一股票tick有意義。合成file-order不是跨通道交易所順序。callback空窗不能單獨斷言斷線；行情傳輸差也不是下單延遲。", "",
              "沒有足以改變模型輸入的新增確證，因此不建立假資料修正版、不重跑相同績效。STRICT_EXECUTABLE仍NA；本輪增加的是可追查證據與明確未知邊界，不是可交易可信度認證。", "",
              "## 原值轉換鏈", "",

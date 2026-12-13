@@ -1,5 +1,8 @@
 """Offline portfolio replay. Quote-model scenarios are NOT verified executions."""
 from __future__ import annotations
+from cost_model_v01.orders import cash_model, order_fee
+from cost_model_v01.model import STRESS
+
 from bisect import bisect_left, bisect_right
 from collections import Counter, defaultdict
 from datetime import datetime, timedelta
@@ -7,7 +10,7 @@ import math
 import statistics
 import hashlib
 import json
-from decimal import Decimal, ROUND_CEILING
+
 
 from yuanta_live_runtime_v01.strategy import LiveDirectionEngine, ManagedPosition
 from .execution import cost, execute_ioc, tick_size, shift_price
@@ -73,11 +76,11 @@ def future_books(index, symbol, now):
 
 
 def fee(notional, config):
-    return max(int(config['minimum_commission']), int((Decimal(str(round(notional, 6)))*Decimal(str(config['commission_rate']))).to_integral_value(rounding=ROUND_CEILING)))
+    return int(order_fee(cash_model(config), 'BUY', notional)['commission'])
 
 
 def tax(notional, config):
-    return int((Decimal(str(round(notional, 6)))*Decimal(str(config['sell_tax_rate']))).to_integral_value(rounding=ROUND_CEILING))
+    return int(order_fee(cash_model(config), 'SELL', notional)['tax'])
 
 
 def target_quantity(signal, quote, equity, config):
@@ -277,8 +280,12 @@ def simulate_trade(signal, data, index, equity, config, exit_model='E0'):
     exit_price=_weighted(cover_fills)
     gross = ((exit_price-entry_price)*(qty-remaining)*(1 if side=='LONG' else -1)) if exit_price else 0.0
     if remaining:
+        additional_tax = None
+        if side == 'SHORT':
+            residual = entry_price * remaining
+            additional_tax = int(order_fee(STRESS, 'SELL', residual)['tax']) - tax(residual, config)
         issues.append({'time':last_mark_time or entry_time,'symbol':symbol,'code':'COVER_INCOMPLETE_EXPOSURE_RETAINED',
-                       'remaining_quantity':remaining,'estimated_additional_general_sell_tax':round(entry_price*remaining*0.0015,2) if side=='SHORT' else None,
+                       'remaining_quantity':remaining,'estimated_additional_general_sell_tax':additional_tax,
                        'unestimable_costs':'BROKER_STOCK_DIFFERENCE_BORROW_BUYIN_FEES_AND_PRICE_GAP'})
     entry_value=round(entry_price*qty,6)
     exit_value=round(sum(x['price']*x['quantity'] for x in cover_fills),6)

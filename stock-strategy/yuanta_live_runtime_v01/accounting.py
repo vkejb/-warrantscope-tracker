@@ -9,6 +9,8 @@ tax conservatively, never the day-trade discount; this is not broker settlement.
 """
 from __future__ import annotations
 
+from cost_model_v01.model import ORDINARY_TAX
+
 from collections import defaultdict, deque
 from dataclasses import dataclass
 from datetime import datetime
@@ -20,7 +22,7 @@ TAIPEI = ZoneInfo("Asia/Taipei")
 ZERO = Decimal("0")
 # Ordinary stock sale rate, checked against Taiwan MOF on 2026-10-03:
 # https://www.etax.nat.gov.tw/etwmain/tax-info/understanding/tax-q-and-a/national/securities-transaction-tax/filing/mM8n39b
-FULL_STOCK_SELL_TAX_RATE = Decimal("0.003")
+FULL_STOCK_SELL_TAX_RATE = ORDINARY_TAX
 BUCKET = {"0": "0", "9": "0", "3": "3", "4": "4", "5": "6", "6": "6"}
 
 

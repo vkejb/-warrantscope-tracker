@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from cost_model_v01.confirmed_v1.profile import MAIN
+from cost_model_v01.orders import configured, round_trip
+
 from dataclasses import dataclass
 from datetime import datetime, timedelta
 from typing import Iterable, Mapping
@@ -10,10 +13,18 @@ TAIPEI = ZoneInfo("Asia/Taipei")
 
 @dataclass(frozen=True)
 class CostModel:
-    commission_rate_each_side: float = 0.001425
-    day_trade_sell_tax_rate: float = 0.0015
+    commission_rate_each_side: float = float(MAIN.buy_rate)
+    day_trade_sell_tax_rate: float = float(MAIN.sell_tax)
     slippage_bps_each_side: float = 5.0
     decision_latency_seconds: float = 2.0
+    shares: int = 1000
+    minimum_commission: float = float(MAIN.minimum)
+
+    def cost_return(self, side, entry, exit_price):
+        model = configured(self.commission_rate_each_side, self.minimum_commission, self.day_trade_sell_tax_rate)
+        _, commission, tax, _ = round_trip(side, entry, exit_price, self.shares, model)
+        basis = entry if side == "LONG" else exit_price
+        return (commission + tax) / (basis * self.shares)
 
 
 def _stamp(value: object) -> datetime:
@@ -38,7 +49,7 @@ def simulate_0915_to_1030(
     books: Iterable[Mapping[str, object]],
     costs: CostModel = CostModel(),
 ) -> dict:
-    """Conservative one-share-equivalent execution using archived received time.
+    """Conservative one-board-lot default execution using archived received time.
 
     Entry uses the first valid book received after the decision latency. Exit uses
     the last valid book received no later than 10:30. Spread and configured
@@ -72,7 +83,7 @@ def simulate_0915_to_1030(
         exit_price = exit_ask * (1 + slip)
         gross_return = entry_price / exit_price - 1
     commission = costs.commission_rate_each_side * 2
-    net_return = gross_return - commission - costs.day_trade_sell_tax_rate
+    net_return = gross_return - costs.cost_return(side, entry_price, exit_price)
     return {
         "status": "SIMULATED",
         "side": side,

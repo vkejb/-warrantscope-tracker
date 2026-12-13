@@ -1,3 +1,5 @@
+from cost_model_v01.confirmed_v1.profile import MAIN
+
 from datetime import datetime, timedelta, timezone
 import unittest
 
@@ -14,7 +16,7 @@ class BacktestTest(unittest.TestCase):
         result = simulate_0915_to_1030(side="LONG", checkpoint=checkpoint, books=books, costs=CostModel())
         self.assertEqual(result["status"], "SIMULATED")
         self.assertLess(result["net_return"], result["gross_return"])
-        self.assertAlmostEqual(result["commission_rate_total"], 0.00285)
+        self.assertAlmostEqual(result["commission_rate_total"], float(MAIN.buy_rate + MAIN.sell_rate))
 
     def test_missing_exit_book_does_not_invent_fill(self):
         checkpoint = datetime(2026, 11, 18, 1, 15, tzinfo=timezone.utc)

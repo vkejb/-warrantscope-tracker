@@ -225,7 +225,7 @@ def _net(side: str, entry_price: float, bid: float, ask: float, costs: CostModel
     else:
         exit_price = ask * (1 + slip)
         gross = entry_price / exit_price - 1
-    return gross - costs.commission_rate_each_side * 2 - costs.day_trade_sell_tax_rate, exit_price
+    return gross - costs.cost_return(side, entry_price, exit_price), exit_price
 
 
 def _simulate_trade(
