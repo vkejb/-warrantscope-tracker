@@ -1,0 +1,313 @@
+{
+  "periods": {
+    "POST": {
+      "board_unknown": 109,
+      "by_market": {
+        "TPEX": {
+          "buy": {
+            "1000x": 0,
+            "equal": 6490,
+            "greater": 243,
+            "less": 128,
+            "paired": 6861,
+            "price": 8022
+          },
+          "sell": {
+            "1000x": 0,
+            "equal": 9805,
+            "greater": 329,
+            "less": 111,
+            "paired": 10245,
+            "price": 11572
+          }
+        },
+        "TWSE": {
+          "buy": {
+            "1000x": 0,
+            "equal": 10936,
+            "greater": 459,
+            "less": 272,
+            "paired": 11667,
+            "price": 13592
+          },
+          "sell": {
+            "1000x": 0,
+            "equal": 14501,
+            "greater": 803,
+            "less": 279,
+            "paired": 15583,
+            "price": 18122
+          }
+        }
+      },
+      "diagnostic": {
+        "buy": {
+          "1000x": 0,
+          "equal": 17426,
+          "greater": 702,
+          "less": 400,
+          "paired": 18528,
+          "price": 21614
+        },
+        "sell": {
+          "1000x": 0,
+          "equal": 24306,
+          "greater": 1132,
+          "less": 390,
+          "paired": 25828,
+          "price": 29694
+        }
+      },
+      "disposition": 11,
+      "eligible": 0,
+      "fields": {
+        "buy_volumes[0]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[1]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[2]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[3]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[4]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "deal_volume": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[0]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[1]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[2]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[3]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[4]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        }
+      },
+      "missing_sessions": 5,
+      "missing_symbols": {
+        "TPEX": 5,
+        "TWSE": 5
+      },
+      "official": {
+        "TPEX_diagnostic": {
+          "comparable": 58,
+          "matches": 58
+        },
+        "TWSE": "NOT_APPLICABLE"
+      },
+      "stock_days": 120
+    },
+    "PRE": {
+      "board_unknown": 136,
+      "by_market": {
+        "TPEX": {
+          "buy": {
+            "1000x": 0,
+            "equal": 6435,
+            "greater": 1371,
+            "less": 544,
+            "paired": 8350,
+            "price": 11112
+          },
+          "sell": {
+            "1000x": 0,
+            "equal": 9006,
+            "greater": 1829,
+            "less": 505,
+            "paired": 11340,
+            "price": 14955
+          }
+        },
+        "TWSE": {
+          "buy": {
+            "1000x": 0,
+            "equal": 13588,
+            "greater": 2928,
+            "less": 1333,
+            "paired": 17849,
+            "price": 24036
+          },
+          "sell": {
+            "1000x": 0,
+            "equal": 21218,
+            "greater": 4350,
+            "less": 1476,
+            "paired": 27044,
+            "price": 35489
+          }
+        }
+      },
+      "diagnostic": {
+        "buy": {
+          "1000x": 0,
+          "equal": 20023,
+          "greater": 4299,
+          "less": 1877,
+          "paired": 26199,
+          "price": 35148
+        },
+        "sell": {
+          "1000x": 0,
+          "equal": 30224,
+          "greater": 6179,
+          "less": 1981,
+          "paired": 38384,
+          "price": 50444
+        }
+      },
+      "disposition": 14,
+      "eligible": 0,
+      "fields": {
+        "buy_volumes[0]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[1]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[2]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[3]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "buy_volumes[4]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "deal_volume": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[0]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[1]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[2]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[3]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        },
+        "sell_volumes[4]": {
+          "independent_lines": 0,
+          "mismatches": null,
+          "stock_day_consistency": null,
+          "unit": "UNKNOWN",
+          "verdict": "UNKNOWN"
+        }
+      },
+      "missing_sessions": 5,
+      "missing_symbols": {
+        "TPEX": 5,
+        "TWSE": 5
+      },
+      "official": {
+        "TPEX_diagnostic": {
+          "comparable": 77,
+          "matches": 48
+        },
+        "TWSE": "NOT_APPLICABLE"
+      },
+      "stock_days": 150
+    }
+  },
+  "required_lines": 2,
+  "status": "NOT_READY",
+  "threshold": 0.99
+}

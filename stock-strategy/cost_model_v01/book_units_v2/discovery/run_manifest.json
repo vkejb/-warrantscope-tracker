@@ -1,0 +1,20 @@
+{
+  "command": "python3.11 -B -m cost_model_v01.book_units_v2.run NEW_DIR",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "claude_handoff/2026-12-13_exp104_review_next.md": "118d8a0020f8047e54597f015fa475a54db28b9660e17f806072a0c40c43f99f",
+    "cost_model_v01/book_units_v1/discovery/run_manifest.json": "eb31fdfd3f346886b4d07cda935b79e414f0471f4a971fed494cab9718d32fe5",
+    "cost_model_v01/book_units_v1/discovery/stock_days.csv": "3e9d354c9d91b0343a92bc4286de2e5fd472853f76eb2cf5d4c27cb5959699a3",
+    "cost_model_v01/book_units_v1/run.py": "04661d024041be8c2082e820faa360569055e88dc10b6c1bddfe64fcdbfefc18",
+    "cost_model_v01/book_units_v2/README.md": "8bda1c3dec867fd7f8c1bf33323354f64e09aa2d9022555a85e9d2467ff7efe3",
+    "cost_model_v01/book_units_v2/run.py": "3477551607168809f5fd609431f126e0eb84a73abff1336ea9e8bc9a57628177",
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "regime_labels_v01/discovery/eligibility.csv": "edf862c2784cdc06e96d44c92cd316d0a25802bc0e7efd92c04af8709a77a63d",
+    "regime_labels_v01/discovery/run_manifest.json": "a23c567160c7ad914f4af3e56e214a0f41318cfc7658e51ae79e3bfe5b975d4b"
+  },
+  "outputs": {
+    "exclusions.csv": "5e9d466a7e2da56c241a252865c8f6ee460fcbd45b6434ffdb438884969b5375",
+    "report.md": "0e04f322d89630263ca5ed428fbc59b8ef18ad3ff4e485e1b27fcc60ecc89a84",
+    "summary.json": "defe38c58d71f0b49100c713804caf9ba7d842423d1be894b0988de7c5edda90"
+  }
+}
