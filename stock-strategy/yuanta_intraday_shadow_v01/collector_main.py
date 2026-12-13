@@ -117,6 +117,7 @@ def _connect_and_login(
     login_state: dict[str, object],
     progress_callback=None,
     sleep=time.sleep,
+    quote_clock=None,
 ):
     """Open a fresh API connection for every bounded login attempt."""
     attempts = len(LOGIN_RETRY_DELAYS) + 1
@@ -136,6 +137,7 @@ def _connect_and_login(
 
             def callback(*args, expected=token):
                 nonlocal connection_code
+                entry = quote_clock() if quote_clock is not None else None
                 with attempt_lock:
                     if token is expected:
                         if int(args[0]) == 0 and int(args[1]) in (1, 2, 3, 4, 5):
@@ -149,7 +151,10 @@ def _connect_and_login(
                             index = int(args[1])
                             print(f"{utc_now()} 登入嘗試 {attempt}，SDK 查詢回應碼 {index}"
                                   f"（{LOGIN_QUERY_ERRORS[index]}）", flush=True)
-                        on_response(*args)
+                        if entry is None:
+                            on_response(*args)
+                        else:
+                            on_response(*args, entry=entry)
 
             api.OnResponse += callback
             print(f"正在開啟連線……（登入嘗試 {attempt}/{attempts}）")
@@ -256,6 +261,7 @@ def run(
     expanded_universe: tuple[dict, list] | None = None,
     realtime_observer=None,
     recovery_credentials=None,
+    recording=None,
 ) -> int:
     seal, items, provenance = load_stage_a_watchlist()
     print(f"Stage A seal：{seal['signal_date']}｜{seal['seal_hash'][:12]}｜30檔")
@@ -323,7 +329,7 @@ def run(
     health = QuoteHealth(artifact.run_dir) if recovery_credentials else None
     reconnects = 0
 
-    def on_response(int_mark, _index, response_name, _handle, value):
+    def on_response(int_mark, _index, response_name, _handle, value, *, entry=None):
         if not accepting_callbacks:
             return
         name = _safe_text(response_name)
@@ -382,6 +388,8 @@ def run(
                     "deal_volume": _safe_text(value.DealVol), "in_out_flag": _safe_text(value.InOutFlag),
                     "tick_type": _safe_text(value.Type),
                 }
+                if recording is not None:
+                    payload.update(recording.fields(value, payload, stock_id, entry))
                 if health is not None:
                     health.observe_trade(payload, received_at)
                 if item is not None:
@@ -412,6 +420,8 @@ def run(
             elif name == "SubscribeFiveTickA":
                 callback_phase = "FIVE_LEVEL_PAYLOAD"
                 payload = {"event_type": "FIVE_LEVEL", **_book_payload(value)}
+                if recording is not None:
+                    payload.update(recording.fields(value, payload, stock_id, entry))
                 if item is not None:
                     callback_phase = "FIVE_LEVEL_STAGE_A_APPEND"
                     artifact.append("books", {
@@ -449,14 +459,15 @@ def run(
         nonlocal api, opened, logged_in, stock_lists, book_lists
         current = generation
 
-        def dispatch(*args):
+        def dispatch(*args, entry=None):
             with dispatch_lock:
                 if current == generation and accepting_callbacks:
-                    on_response(*args)
+                    on_response(*args, entry=entry)
 
         api = _connect_and_login(
             api_types,
             on_response=dispatch,
+            quote_clock=recording.clock if recording is not None else None,
             pfx=pfx,
             pfx_password=pfx_password,
             account=account,
@@ -600,6 +611,11 @@ def run(
                 latency_path = artifact.run_dir / "trade_latency.json"
                 latency_path.write_text(json.dumps(health.latency_summary(), sort_keys=True))
                 artifact.register_artifact(latency_path)
+            if recording is not None:
+                try:
+                    artifact.register_artifact(recording.seal(artifact.run_dir))
+                except Exception as exc:
+                    print("G4 recording NOT_READY", type(exc).__name__)
             manifest = artifact.finalize(status=final_status, started_at=started_at, ended_at=utc_now(), error_type=error_type)
             print(json.dumps(manifest, ensure_ascii=False, indent=2))
             if progress_callback:

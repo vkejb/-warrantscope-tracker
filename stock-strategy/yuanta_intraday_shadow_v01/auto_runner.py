@@ -161,6 +161,13 @@ def main() -> int:
                     "reason": expanded_prepare_error,
                     "actual_orders": 0, "actual_fills": 0, "broker_order_calls": 0,
                 })
+            recording = None
+            try:
+                from .g4_disposition import snapshot
+                from .g4_probe import Recording, InstrumentedShadow
+                recording = Recording(snapshot(now.date()))
+            except Exception as exc:
+                print("G4 setup NOT_READY", type(exc).__name__)
             credentials = load_credentials()
             target = datetime.combine(now.date(), time(13, 35), tzinfo=TAIPEI)
             seconds = int((target - now).total_seconds())
@@ -169,7 +176,8 @@ def main() -> int:
             caffeinate = subprocess.Popen(["/usr/bin/caffeinate", "-dimsu", "-w", str(os.getpid())], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             holder: dict[str, str] = {}
             realtime_observer = (
-                RealtimeExpandedShadow(manual_review_callback=deliver_manual_review)
+                (InstrumentedShadow(recording, manual_review_callback=deliver_manual_review)
+                 if recording is not None else RealtimeExpandedShadow(manual_review_callback=deliver_manual_review))
                 if expanded_universe is not None else None
             )
             def progress(event: dict):
@@ -181,6 +189,7 @@ def main() -> int:
                     progress_callback=progress, compress=True,
                     expanded_universe=expanded_universe,
                     realtime_observer=realtime_observer, recovery_credentials=load_credentials,
+                    recording=recording,
                 )
             finally:
                 credentials.clear()
@@ -200,6 +209,11 @@ def main() -> int:
             session = result["session"]
             if session["coverage_status"] != "FULL_SESSION":
                 raise RuntimeError(f"coverage failed: max_gap={session.get('max_market_event_gap_seconds')}")
+            try:
+                from .g4_audit import publish
+                publish(run_dir, session)
+            except Exception as exc:
+                print("G4 audit NOT_READY", type(exc).__name__)
             paper = publish_paper_day(run_dir, session)
             expanded_paper = None
             expanded_paper_error = ""
