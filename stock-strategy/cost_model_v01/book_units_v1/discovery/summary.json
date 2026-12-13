@@ -1,0 +1,185 @@
+{
+  "blocks": [
+    "BOARD_UNKNOWN",
+    "DISPOSITION_UNKNOWN",
+    "LIMIT_PRICES_MISSING"
+  ],
+  "evidence": "DISCOVERY_ONLY",
+  "fields": {
+    "post": {
+      "buy_volumes[0]": "UNKNOWN",
+      "buy_volumes[1]": "UNKNOWN",
+      "buy_volumes[2]": "UNKNOWN",
+      "buy_volumes[3]": "UNKNOWN",
+      "buy_volumes[4]": "UNKNOWN",
+      "deal_volume": "UNKNOWN",
+      "sell_volumes[0]": "UNKNOWN",
+      "sell_volumes[1]": "UNKNOWN",
+      "sell_volumes[2]": "UNKNOWN",
+      "sell_volumes[3]": "UNKNOWN",
+      "sell_volumes[4]": "UNKNOWN"
+    },
+    "pre": {
+      "buy_volumes[0]": "UNKNOWN",
+      "buy_volumes[1]": "UNKNOWN",
+      "buy_volumes[2]": "UNKNOWN",
+      "buy_volumes[3]": "UNKNOWN",
+      "buy_volumes[4]": "UNKNOWN",
+      "deal_volume": "UNKNOWN",
+      "sell_volumes[0]": "UNKNOWN",
+      "sell_volumes[1]": "UNKNOWN",
+      "sell_volumes[2]": "UNKNOWN",
+      "sell_volumes[3]": "UNKNOWN",
+      "sell_volumes[4]": "UNKNOWN"
+    }
+  },
+  "periods": {
+    "post": {
+      "TPEX": {
+        "comparable": 69,
+        "matches": 69,
+        "n": 69
+      },
+      "TWSE": {
+        "comparable": 51,
+        "matches": 0,
+        "n": 51
+      },
+      "buy": {
+        "equal": 17426,
+        "excess_quantiles": [
+          1.2222222222222223,
+          2.0,
+          9.0
+        ],
+        "greater": 702,
+        "n": 18535,
+        "price": 21635,
+        "quantiles": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "eligible": 0,
+      "excluded": [
+        "20261207"
+      ],
+      "off_grid": "0/4667431，特殊值 3467",
+      "price_grid": {
+        "buy0_bad": 0,
+        "buy0_n": 468390,
+        "buy0_special": 2866,
+        "buy1_bad": 0,
+        "buy1_n": 468764,
+        "buy2_bad": 0,
+        "buy2_n": 466248,
+        "buy3_bad": 0,
+        "buy3_n": 463894,
+        "buy4_bad": 0,
+        "buy4_n": 461037,
+        "sell0_bad": 0,
+        "sell0_n": 468640,
+        "sell0_special": 601,
+        "sell1_bad": 0,
+        "sell1_n": 468844,
+        "sell2_bad": 0,
+        "sell2_n": 468170,
+        "sell3_bad": 0,
+        "sell3_n": 467173,
+        "sell4_bad": 0,
+        "sell4_n": 466271
+      },
+      "sell": {
+        "equal": 24306,
+        "excess_quantiles": [
+          1.3333333333333333,
+          2.0,
+          9.0
+        ],
+        "greater": 1132,
+        "n": 25835,
+        "price": 29711,
+        "quantiles": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "stock_days": 120
+    },
+    "pre": {
+      "TPEX": {
+        "comparable": 87,
+        "matches": 54,
+        "n": 87
+      },
+      "TWSE": {
+        "comparable": 63,
+        "matches": 14,
+        "n": 63
+      },
+      "buy": {
+        "equal": 20025,
+        "excess_quantiles": [
+          1.2857142857142858,
+          3.0,
+          27.0
+        ],
+        "greater": 4301,
+        "n": 26212,
+        "price": 35172,
+        "quantiles": [
+          0.75,
+          1.0,
+          5.0
+        ]
+      },
+      "eligible": 0,
+      "excluded": [],
+      "off_grid": "0/1993259，特殊值 13249",
+      "price_grid": {
+        "buy0_bad": 0,
+        "buy0_n": 195255,
+        "buy0_special": 13190,
+        "buy1_bad": 0,
+        "buy1_n": 208276,
+        "buy2_bad": 0,
+        "buy2_n": 208171,
+        "buy3_bad": 0,
+        "buy3_n": 208083,
+        "buy4_bad": 0,
+        "buy4_n": 207992,
+        "sell0_bad": 0,
+        "sell0_n": 194535,
+        "sell0_special": 59,
+        "sell1_bad": 0,
+        "sell1_n": 193949,
+        "sell2_bad": 0,
+        "sell2_n": 193556,
+        "sell3_bad": 0,
+        "sell3_n": 192600,
+        "sell4_bad": 0,
+        "sell4_n": 190842
+      },
+      "sell": {
+        "equal": 30225,
+        "excess_quantiles": [
+          1.3333333333333333,
+          3.0,
+          26.0
+        ],
+        "greater": 6179,
+        "n": 38398,
+        "price": 50479,
+        "quantiles": [
+          0.9333333333333333,
+          1.0,
+          6.0
+        ]
+      },
+      "stock_days": 150
+    }
+  },
+  "threshold": 0.99
+}
