@@ -1,0 +1,77 @@
+{
+  "borrowed": {
+    "UNKNOWN-VERIFY": 110
+  },
+  "cash": {
+    "UNKNOWN-VERIFY": 110
+  },
+  "conditional": {
+    "NO": 2,
+    "YES": 28
+  },
+  "days": 53,
+  "daytrade_listed": {
+    "NO": 205,
+    "YES": 1385
+  },
+  "disposition": {
+    "NO": 1392,
+    "YES": 198
+  },
+  "excluded": [
+    "20261023"
+  ],
+  "g1_disposition": {
+    "NO": 245,
+    "YES": 25
+  },
+  "margin": {
+    "UNKNOWN-VERIFY": 110
+  },
+  "pit_confirmed": 0,
+  "pnl_share_pct": {
+    "raw_final": {
+      "borrowed": 0.0,
+      "cash": 0.0,
+      "margin": 0.0
+    },
+    "results": {
+      "borrowed": 0.0,
+      "cash": 0.0,
+      "margin": 0.0
+    },
+    "results_expanded": {
+      "borrowed": -0.0,
+      "cash": -0.0,
+      "margin": -0.0
+    },
+    "results_s4": {
+      "borrowed": 0.0,
+      "cash": 0.0,
+      "margin": 0.0
+    }
+  },
+  "sell_first_suspended": {
+    "NO": 1370,
+    "UNKNOWN": 205,
+    "YES": 15
+  },
+  "short_eligible": {
+    "UNKNOWN": 1590
+  },
+  "shorts": 110,
+  "signals": 24,
+  "stock_days": 1590,
+  "strata": {
+    "0/PRE/TPEX": 385,
+    "0/PRE/TWSE": 455,
+    "1/PRE/TPEX": 169,
+    "1/PRE/TWSE": 101,
+    "2/PRE/TPEX": 18,
+    "2/PRE/TWSE": 12,
+    "3/POST/TPEX": 84,
+    "3/POST/TWSE": 66,
+    "3/PRE/TPEX": 183,
+    "3/PRE/TWSE": 117
+  }
+}
