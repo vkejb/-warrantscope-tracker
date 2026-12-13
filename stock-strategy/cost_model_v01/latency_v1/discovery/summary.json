@@ -1,0 +1,444 @@
+{
+  "callback_regressions": 31,
+  "decision_to_send_verdict": "NA",
+  "evidence": "DISCOVERY_ONLY",
+  "excluded_negative": 1576991,
+  "g4": "BLOCKED",
+  "grid_to_selected_minus_250_ms": [
+    134.0,
+    2560.0,
+    2560.0
+  ],
+  "legacy_files": 0,
+  "paper_days": 15,
+  "segments": {
+    "book_exchange_to_receive": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "candidate_to_selected": {
+      "n": 8,
+      "over_250": 0,
+      "p50": 1.0,
+      "p90": 3.0,
+      "p99": 3.0
+    },
+    "decision_to_api_send": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "decision_to_planned_send": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "grid_to_candidate": {
+      "n": 79,
+      "over_250": 56,
+      "p50": 383.0,
+      "p90": 1904.0,
+      "p99": 2810.0
+    },
+    "grid_to_selected": {
+      "n": 8,
+      "over_250": 6,
+      "p50": 384.0,
+      "p90": 2810.0,
+      "p99": 2810.0
+    },
+    "paper_signal_to_entry": {
+      "n": 4,
+      "over_250": 0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p99": 0.0
+    },
+    "paper_trigger_to_exit": {
+      "n": 4,
+      "over_250": 0,
+      "p50": 0.0,
+      "p90": 0.0,
+      "p99": 0.0
+    },
+    "receive_to_signal": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "send_to_ack": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "send_to_cancel_ack": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "send_to_first_fill": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "signal_to_decision_complete": {
+      "n": 0,
+      "over_250": 0,
+      "p50": null,
+      "p90": null,
+      "p99": null
+    },
+    "signed_tick_clock_difference": {
+      "n": 2486939,
+      "over_250": 229268,
+      "p50": -42.0,
+      "p90": 225.0,
+      "p99": 19934.0
+    },
+    "tick_exchange_to_receive": {
+      "n": 909948,
+      "over_250": 229268,
+      "p50": 86.0,
+      "p90": 2480.0,
+      "p99": 36798.0
+    }
+  },
+  "sessions": [
+    {
+      "negative": 149181,
+      "paper": true,
+      "regressions": 2,
+      "run": "20261111T005011.762860Z_d43f8694",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 21523,
+        "over_250": 7931,
+        "p50": 142.0,
+        "p90": 1789.0,
+        "p99": 3899.0
+      }
+    },
+    {
+      "negative": 49934,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261112T005011.064631Z_fcdaa5e4",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 161259,
+        "over_250": 30112,
+        "p50": 57.0,
+        "p90": 1390.0,
+        "p99": 20411.0
+      }
+    },
+    {
+      "run": "20261112T005330.302663Z_ec27927c",
+      "status": "STOPPED_CLEAN"
+    },
+    {
+      "negative": 97630,
+      "paper": true,
+      "regressions": 9,
+      "run": "20261113T005010.446883Z_c876f743",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 88619,
+        "over_250": 12879,
+        "p50": 93.0,
+        "p90": 397.0,
+        "p99": 5956.0
+      }
+    },
+    {
+      "run": "20261113T005136.175446Z_811f9e3a",
+      "status": "STOPPED_CLEAN"
+    },
+    {
+      "negative": 99212,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261116T005009.509076Z_661f70bf",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 67664,
+        "over_250": 13970,
+        "p50": 47.0,
+        "p90": 805.0,
+        "p99": 6097.0
+      }
+    },
+    {
+      "negative": 37379,
+      "paper": false,
+      "regressions": 0,
+      "run": "20261117T005011.284846Z_c3a1b1f2",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 43099,
+        "over_250": 26755,
+        "p50": 573.0,
+        "p90": 12976.0,
+        "p99": 32943.0
+      }
+    },
+    {
+      "run": "20261117T005552.699702Z_da55b407",
+      "status": "STOPPED_CLEAN"
+    },
+    {
+      "negative": 90440,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261118T005013.075437Z_7640abb2",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 33855,
+        "over_250": 10815,
+        "p50": 116.0,
+        "p90": 838.0,
+        "p99": 3362.0
+      }
+    },
+    {
+      "negative": 59562,
+      "paper": true,
+      "regressions": 6,
+      "run": "20261119T005014.665152Z_bfdfa6f3",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 53399,
+        "over_250": 12737,
+        "p50": 111.0,
+        "p90": 580.0,
+        "p99": 35634.0
+      }
+    },
+    {
+      "negative": 66639,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261120T005013.951594Z_40f30ea3",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 20508,
+        "over_250": 6551,
+        "p50": 66.0,
+        "p90": 2796.0,
+        "p99": 6576.0
+      }
+    },
+    {
+      "negative": 72635,
+      "paper": true,
+      "regressions": 2,
+      "run": "20261123T005010.737857Z_cb9ada46",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 29811,
+        "over_250": 17032,
+        "p50": 383.0,
+        "p90": 5575.0,
+        "p99": 37236.0
+      }
+    },
+    {
+      "negative": 20106,
+      "paper": false,
+      "regressions": 3,
+      "run": "20261124T005012.795067Z_de7627cb",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 10420,
+        "over_250": 402,
+        "p50": 34.0,
+        "p90": 83.0,
+        "p99": 2301.0
+      }
+    },
+    {
+      "negative": 183975,
+      "paper": false,
+      "regressions": 0,
+      "run": "20261125T005013.345405Z_dea93e63",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 25309,
+        "over_250": 11268,
+        "p50": 122.0,
+        "p90": 15536.0,
+        "p99": 30425.0
+      }
+    },
+    {
+      "negative": 173774,
+      "paper": false,
+      "regressions": 0,
+      "run": "20261126T005010.629631Z_27d8177c",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 22211,
+        "over_250": 21830,
+        "p50": 12959.0,
+        "p90": 70570.0,
+        "p99": 116457.0
+      }
+    },
+    {
+      "negative": 0,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261127T005010.422677Z_10750a3c",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 145659,
+        "over_250": 5572,
+        "p50": 94.0,
+        "p90": 224.0,
+        "p99": 483.0
+      }
+    },
+    {
+      "negative": 22504,
+      "paper": false,
+      "regressions": 0,
+      "run": "20261130T005016.151144Z_20c8a3a1",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 5882,
+        "over_250": 2010,
+        "p50": 120.0,
+        "p90": 2914.0,
+        "p99": 6744.0
+      }
+    },
+    {
+      "negative": 96152,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261201T005029.144847Z_6a3c51cc",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 65774,
+        "over_250": 3009,
+        "p50": 21.0,
+        "p90": 130.0,
+        "p99": 940.0
+      }
+    },
+    {
+      "negative": 29,
+      "paper": false,
+      "regressions": 0,
+      "run": "20261202T005010.984641Z_ebf9ab25",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 8643,
+        "over_250": 8619,
+        "p50": 29160.0,
+        "p90": 38802.0,
+        "p99": 42926.0
+      }
+    },
+    {
+      "negative": 63374,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261203T005011.249784Z_5762e087",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 33830,
+        "over_250": 22210,
+        "p50": 632.0,
+        "p90": 4958.0,
+        "p99": 14346.0
+      }
+    },
+    {
+      "run": "20261204T005010.810585Z_7417144e",
+      "status": "FAILED"
+    },
+    {
+      "run": "20261207T005012.075179Z_72d8e27d",
+      "status": "PARTIAL_SESSION"
+    },
+    {
+      "negative": 60980,
+      "paper": true,
+      "regressions": 6,
+      "run": "20261208T005013.194386Z_70b9d4cf",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 19589,
+        "over_250": 811,
+        "p50": 31.0,
+        "p90": 117.0,
+        "p99": 1019.0
+      }
+    },
+    {
+      "negative": 95744,
+      "paper": true,
+      "regressions": 1,
+      "run": "20261209T005014.066885Z_0a4c39f8",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 29893,
+        "over_250": 9170,
+        "p50": 74.0,
+        "p90": 2097.0,
+        "p99": 7717.0
+      }
+    },
+    {
+      "negative": 69548,
+      "paper": true,
+      "regressions": 2,
+      "run": "20261210T005012.936978Z_1d8cf30e",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 5116,
+        "over_250": 359,
+        "p50": 43.0,
+        "p90": 188.0,
+        "p99": 5993.0
+      }
+    },
+    {
+      "negative": 68193,
+      "paper": true,
+      "regressions": 0,
+      "run": "20261211T005012.840925Z_0656b76d",
+      "status": "COMPLETE",
+      "ticks": {
+        "n": 17885,
+        "over_250": 5226,
+        "p50": 36.0,
+        "p90": 1198.0,
+        "p99": 5068.0
+      }
+    }
+  ],
+  "statuses": {
+    "COMPLETE": 21,
+    "FAILED": 1,
+    "PARTIAL_SESSION": 1,
+    "STOPPED_CLEAN": 3
+  },
+  "units": "ms"
+}
