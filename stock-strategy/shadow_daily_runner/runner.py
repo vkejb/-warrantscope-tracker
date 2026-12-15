@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 import csv
+from dataclasses import asdict, replace
 from datetime import datetime, time
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -424,6 +426,11 @@ def attempt(
             if target >= "20260916" and (scheduled_window or recovery_mode):
                 try:
                     retry_inputs = prepare(now=now, cfg=cfg)
+                    retry_inputs, input_pin = _pin_sealed_scan_inputs(
+                        target, retry_inputs, cfg
+                    )
+                    if input_pin is not None:
+                        result["sealed_input_pin"] = input_pin
                     result["postseal"] = _postseal_notifications(
                         target,
                         retry_inputs,
@@ -491,6 +498,36 @@ def attempt(
             }
             return _finish_attempt(result, local, cfg)
 
+        prepared, input_pin = _pin_sealed_scan_inputs(target, prepared, cfg)
+        sealed_scans = [row for row in _read_csv(cfg.shadow_store_dir / "prospective_scan_log.csv")
+                        if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"]
+        if sealed_scans:
+            # The N scan is immutable.  In particular, a later fee-model or
+            # official-archive update must not rerun it merely to finish Stage A.
+            status_result = _run_json(_status_command(cfg), cfg)
+            ledger_status = status_result.get("status")
+            if not isinstance(ledger_status, dict) or any(
+                ledger_status.get(name) != 0
+                for name in ("actual_orders", "actual_fills", "broker_connections")
+            ):
+                raise RuntimeError("sealed N ledger safety validation failed")
+            result = {
+                "status": "N_SEALED_STAGE_A_RECOVERY",
+                "target_date": target,
+                "sealed_scan_record_hash": sealed_scans[0]["record_hash"],
+                "outcome_update_mode": "NOT_RERUN_IN_POSTSEAL_RECOVERY",
+                "ledger_status": ledger_status,
+                "actual_orders": 0, "actual_fills": 0, "broker_connections": 0,
+            }
+            if input_pin is not None:
+                result["sealed_input_pin"] = input_pin
+            result["postseal"] = _postseal_notifications(
+                target, prepared, cfg, local,
+                allow_same_day_recovery=recovery_mode,
+            )
+            if result["postseal"].get("status") != "SEALED":
+                result["status"] = "STAGE_A_PENDING_N_SEALED"
+            return _finish_attempt(result, local, cfg)
         daily_result = _run_json(_run_daily_command(prepared, cfg), cfg)
         # run-daily already calls update_outcomes_from_snapshot before it
         # validates the ledgers.  A second CLI call would be a redundant reload.
@@ -535,6 +572,8 @@ def attempt(
             "actual_fills": 0,
             "broker_connections": 0,
         }
+        if input_pin is not None:
+            result["sealed_input_pin"] = input_pin
         if recovery_mode:
             result["same_day_recovery"] = completed["same_day_recovery"]
         if target >= "20260916":
@@ -555,6 +594,61 @@ def _read_csv(path: Path) -> list[dict[str, str]]:
         return []
     with path.open(encoding="utf-8-sig", newline="") as handle:
         return list(csv.DictReader(handle))
+
+
+def _pin_sealed_scan_inputs(
+    target: str, prepared: PreparedInputs, cfg: RunnerConfig
+) -> tuple[PreparedInputs, dict | None]:
+    """Reuse the exact immutable archive set when an official EOD ZIP was refreshed.
+
+    A later fetch may improve the current official archive, but it must not
+    change an already sealed N scan or the Stage A seal derived from it.
+    """
+    if not prepared.ready:
+        return prepared, None
+    scans = [row for row in _read_csv(cfg.shadow_store_dir / "prospective_scan_log.csv")
+             if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"]
+    if not scans:
+        return prepared, None
+    if len(scans) != 1:
+        raise RuntimeError("ambiguous sealed N scans for target date")
+    expected = scans[0]["input_manifest_hash"]
+
+    from prospective_shadow_v01.market_data_provider import ExistingDailyDataProvider
+
+    def manifest_hash(archives: tuple[Path, ...]) -> str:
+        manifest = ExistingDailyDataProvider(
+            list(archives), trading_calendar_path=prepared.calendar_path
+        )._manifest()
+        encoded = json.dumps(
+            [asdict(item) for item in manifest], ensure_ascii=False,
+            sort_keys=True, separators=(",", ":"),
+        ).encode("utf-8")
+        return hashlib.sha256(encoded).hexdigest()
+
+    if manifest_hash(prepared.archives) == expected:
+        return prepared, None
+    day = datetime.strptime(target, "%Y%m%d")
+    iso_year, week, _ = day.isocalendar()
+    prefix = f"weekly_{iso_year}_W{week:02d}_official_through_{target}_"
+    positions = [i for i, path in enumerate(prepared.archives)
+                 if path.name.startswith(prefix) and path.suffix == ".zip"]
+    if len(positions) != 1:
+        raise RuntimeError("sealed N input archive position is not unique")
+    matches = []
+    for candidate in sorted(cfg.clean_dir.glob(f"{prefix}*.zip")):
+        archives = list(prepared.archives)
+        archives[positions[0]] = candidate
+        if manifest_hash(tuple(archives)) == expected:
+            matches.append(tuple(archives))
+    if len(matches) != 1:
+        raise RuntimeError("sealed N input archive is unavailable or ambiguous")
+    pinned = matches[0]
+    return replace(prepared, archives=pinned), {
+        "status": "PINNED_TO_SEALED_N_INPUT",
+        "input_manifest_hash": expected,
+        "archive": str(pinned[positions[0]]),
+    }
 
 
 def runner_status(cfg: RunnerConfig = CFG) -> dict:
