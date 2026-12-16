@@ -1,0 +1,4 @@
+day,run,recording_exists,summary_exists,coverage,recording,orders,fills,calls,board,disposition,total_buy_volume,total_sell_volume,cumulative_volume,offered,drop,callback_reverse,stream_reverse,receive_reverse,trace_count,ready_n,p50,p90,p99,qualified,reason,log_sha256
+20261214,20261214T005013.082485Z_a46d3503,True,True,FULL_SESSION,NOT_READY,0,0,0,1.0,1.0,0.0,0.0,0.0,6397055,0.0,0.0,0.0,0.0,0,0,,,,0,"total_buy_volume,total_sell_volume,cumulative_volume",f026ca35b979fa94210dd2b282ce3ea6eb69384204f5765413c5876501c44c58
+20261215,,False,False,,,,,,,,,,,,,,,,,,,,,0,"RuntimeError: Stage A seal not ready: expected 20261214, got 20261211",bca2de8e21b4234f4c64ab666c08c0e8e4b717f3277ee2bcf1363e6cdf1c80b1
+20261216,20261216T005013.649243Z_c13ba4bb,True,False,PARTIAL_SESSION,,0,0,0,1.0,1.0,0.0,0.0,0.0,7377769,0.0,0.0,0.0,0.0,4,0,,,,0,BOTH_STREAMS_SILENT 2026-12-16T12:24:01.754319+08:00,b8985cc81ec9a18632595a5736684cafc79b71d3329e19bca0d21b2b1f6d6d25

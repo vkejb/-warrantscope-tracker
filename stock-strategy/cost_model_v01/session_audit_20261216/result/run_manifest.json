@@ -1,0 +1,31 @@
+{
+  "command": "python3 -m cost_model_v01.session_audit_20261216.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "claude_handoff/2026-12-14_deploy_review_next.md": "b2651527b3877eb5d9c1f1c687b5c5d57eb405caa2dce89636d07a0a16867d4d",
+    "claude_handoff/2026-12-16_audit_two_sessions.md": "dd6bd43080b2b3ad21f09f27186bd84227e2e9082ec0f7a316959d6b11e752c1",
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/session_audit_20261216/README.md": "1120dab093735673f89f3d0df34d33ed844278147529865397993a6e705d2c38",
+    "cost_model_v01/session_audit_20261216/run.py": "0ab6f9949a90c6472700b1806ef766ad787f4249a2453c2cc96580be2888e15c",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "yuanta_intraday_shadow_v01/collector.py": "7e63ecc647367d4305ffecc5b72b684a16deb9632e30c0ccb5ef326900e6acc5",
+    "yuanta_intraday_shadow_v01/g4_audit.py": "359e9cd3f21d19776ac17c54df788e0d00c606d5f529ebbb2e19b08e911a9963",
+    "yuanta_intraday_shadow_v01/runtime/g4/20261214T005013.082485Z_a46d3503/run_manifest.json": "b918e1fe7cc43d6ca1d0b98154e9cfbe502198000e6cb40f05d27b033853807a",
+    "yuanta_intraday_shadow_v01/runtime/g4/20261214T005013.082485Z_a46d3503/summary.json": "a8538592ca5500f8f48e9274933d4f09c1d35854199a2751daf89d46bf837d1b",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261214T005013.082485Z_a46d3503/g4_recording.json": "2494d14bb0033b6f1ae7739d23d646d0e3fc5035599071b35715290ed00bba0f",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261214T005013.082485Z_a46d3503/g4_traces.json": "24a028004d8df2420f79302bf1a5301f4d66df9b0a8a7d2b5398f89e5e2eee33",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261214T005013.082485Z_a46d3503/realtime_expanded_shadow_summary.json": "e933e55f32f71af4032cdd4c79d6874c33f8e195dd30655f48c31864b6b0dd26",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261214T005013.082485Z_a46d3503/run_manifest.json": "49be08e0d93cbb981c5c85853858906a4888a8d69f5013ef9725ff583eecfb16",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261216T005013.649243Z_c13ba4bb/g4_recording.json": "f747aa3407fcc65b31b4f9b90b2306457e607069808c86d54a9f480b90c5460f",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261216T005013.649243Z_c13ba4bb/g4_traces.json": "885d9e475ff47d8d3fd50af3e44078834061471e19d1e0cc04f2f66f45fad4b0",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261216T005013.649243Z_c13ba4bb/quote_health.json": "f1451ce9cfa6f8ca85b916714d4fbdaf1b24fe614d48583ffb6930af62825ec4",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261216T005013.649243Z_c13ba4bb/realtime_expanded_shadow_summary.json": "300ac8dbd77700b29284d2e593de46b20862643901c7f8fbe42a81624875a7cb",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261216T005013.649243Z_c13ba4bb/run_manifest.json": "7f538efaa05851580a4688ecc815672e7599e8c5c3f9c9c2e1620e19ac4ca7ef",
+    "yuanta_intraday_shadow_v01/runtime/session_analyses/20261214T005013.082485Z_a46d3503/session_manifest.json": "092b7c7700773c06019ad35d0ace45aaeac50e7479633cb97eb5c0235d7ffbcb"
+  },
+  "outputs": {
+    "report.md": "c303c1fc14caad154a61e600df552654faf8e48e2cff23d69f05cfccf93783fb",
+    "summary.json": "3368741f85cd9321af937e850fefbb038efd584a69062a28cc103351a1e9ac6c",
+    "trades.csv": "ccfefc0b63788d987ccd92ca36b88a8e77400b955bf2991c5dee7bb28662848b"
+  }
+}
