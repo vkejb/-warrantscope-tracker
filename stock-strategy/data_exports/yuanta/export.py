@@ -98,9 +98,12 @@ def dates(dt, task):
 
 
 def book_update(v):
-    flag = str(v.IndexFlag).split('IndexFlag')[-1]
+    flag = str(int(v.IndexFlag))
     row = ['']*20
-    if flag in ('20','21','50'):
+    if 0 <= int(flag) < 20:
+        side, field = divmod(int(flag), 10)
+        row[side*10 + (field%5)*2 + int(field<5)] = float(v.Value)
+    elif flag in ('20','21','50'):
         side = getattr(v, 'IndexFlag_'+flag)
         for offset, prefix in ((0,'Buy'), (10,'Sell')):
             if flag != '50' and offset != (10 if flag == '21' else 0):
@@ -344,10 +347,10 @@ def record(types, m, folder, start, end):
                             if s not in writers:
                                 raise Stop('UNKNOWN_BOOK')
                             state = states.setdefault(s,['']*22)
-                            for i in (0,1):
-                                if update[10*i] != '':
-                                    state[i] = stamp(ts)
-                                    state[2+i*10:12+i*10] = update[i*10:10+i*10]
+                            for i, value in enumerate(update):
+                                if value != '':
+                                    state[i//10] = stamp(ts)
+                                    state[2+i] = value
                             writers[s].writerow([s,stamp(ts),'',flag,*state])
                             m['rows'][s] += 1
                         if time.monotonic() >= flush:

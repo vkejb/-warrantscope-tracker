@@ -15,7 +15,7 @@ class ExportTests(unittest.TestCase):
 
     def test_depth(self):
         side = NS(**{k+str(i):0 for k in ('Price','Vol') for i in range(1,6)})
-        _,_,levels = e.book_update(NS(IndexFlag='IndexFlag20',StkCode='032137',IndexFlag_20=side))
+        _,_,levels = e.book_update(NS(IndexFlag=20,StkCode='032137',IndexFlag_20=side))
         self.assertEqual(levels,[0]*10+['']*10)
 
     def test_bars(self):
@@ -41,3 +41,32 @@ class ExportTests(unittest.TestCase):
                 e.history(NS(query=query),m,Path(d))
             self.assertEqual(m['missing'],['2330/day'])
             self.assertTrue((Path(d)/'4916.csv').exists())
+
+    def test_gap_resets_depth_and_preserves_zero(self):
+        import csv
+        from datetime import timedelta
+        from unittest.mock import patch
+        t = e.now()
+        end = t+timedelta(minutes=1)
+        bid = ('032137','20',[0]*10+['']*10)
+        ask = ('032137','21',['']*10+[1]*10)
+        with TemporaryDirectory() as d, patch.object(e,'Feed') as factory, patch.object(e.time,'sleep'):
+            f = factory.return_value
+            f.wait.side_effect = [(bid,t),e.Disconnect('DISCONNECT_2',e.stamp(t)),
+                                  (ask,t+timedelta(seconds=12)),(ask,end)]
+            m = dict(rows=dict.fromkeys(e.BOOK,0))
+            e.record({},m,Path(d),t,end)
+            self.assertEqual(f.login.call_count,2)
+            self.assertEqual(m['coverage'],'PARTIAL')
+            self.assertIsNotNone(m['gaps'][0]['end'])
+            with (Path(d)/'032137.csv').open() as fh:
+                first,second = csv.DictReader(fh)
+                self.assertEqual(first['bid1_price'],'0')
+                self.assertEqual(second['bid1_price'],'')
+                self.assertEqual(second['ask1_price'],'1')
+
+    def test_single_field(self):
+        for flag,position in [(0,1),(5,0),(14,19),(19,18)]:
+            _,_,levels = e.book_update(NS(IndexFlag=flag,StkCode='4916',Value=7))
+            self.assertEqual(levels[position],7)
+            self.assertEqual(levels.count(''),19)
