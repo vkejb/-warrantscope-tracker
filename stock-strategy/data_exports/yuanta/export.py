@@ -12,7 +12,7 @@ import signal
 import subprocess
 import time
 from contextlib import ExitStack, closing
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -72,6 +72,15 @@ def symbols():
     return list(dict.fromkeys(FIXED + extra))
 
 
+def otc_codes(day):
+    folder = CALENDAR.parent / ('raw/tpex_eod_'+day.replace('-',''))
+    codes = set()
+    for path in folder.glob('*.csv'):
+        with path.open(encoding='cp950',errors='replace') as f:
+            codes.update(row[0].strip().strip('="') for row in csv.reader(f) if row)
+    return codes
+
+
 def dates(dt, task):
     with CALENDAR.open() as f:
         days = [r['date'] for r in csv.DictReader(f)]
@@ -125,6 +134,15 @@ class Feed:
                 if idx in (0,6) and not re.search('限制|鎖定|停權|頻率|limit|lock', str(v), re.I):
                     return
             elif mark == 1 and idx not in (3,4,5,6,7,9,10,11,12,13,14):
+                if idx == 500017 and not name:
+                    msg = str(v)
+                    if re.search('限制|鎖定|停權|權限|頻率|limit|lock', msg, re.I):
+                        self.fatal = 'RESTRICTED_500017'
+                    elif re.search('查無|無資料|沒有資料|no data|無此商品', msg, re.I):
+                        self.events.put(('GetKLine', None, received))
+                    else:
+                        self.fatal = 'UNKNOWN_RESPONSE_500017'
+                    return
                 if name == 'Login':
                     code = str(v.LoginStatus.MsgCode).strip()
                     if code not in ('0001','00001'):
@@ -183,7 +201,7 @@ class Feed:
         from YuantaOneAPI import KLineType, enumStkTickSelectType
         time.sleep(2)
         self.check()
-        market = self.types['Market'].TWSE
+        market = self.types['Market'].TWOTC if symbol in self.otc else self.types['Market'].TWSE
         if task == 'A':
             date = day.replace('-', '/')
             accepted = self.api.GetKLine(self.account, KLineType(period), market, symbol, date, date)
@@ -193,6 +211,8 @@ class Feed:
         if accepted is False:
             raise Stop('QUERY_REJECTED')
         v, _ = self.wait(METHOD[task], 60)
+        if v is None:
+            return []
         if str(v.StockCode).strip() != symbol:
             raise Stop('SYMBOL_MISMATCH')
         return v.KLineList if task == 'A' else v.StickDetailList
@@ -244,7 +264,12 @@ def history(feed, m, folder):
     task = m['task']
     for s in m['symbols']:
         rows = []
+        if m['rows'].get(s):
+            with (folder/(s+'.csv')).open() as f:
+                rows = list(csv.reader(f))[1:]
         for day in reversed(m['dates']):
+            if day < m.get('query_floor','') or s+'/'+day in m['counts']:
+                continue
             values = feed.query(task,s,day)
             if task == 'A':
                 chunk = bars(values,s,day)
@@ -360,8 +385,32 @@ def run(task):
              volume_unit='張' if task=='C' else 'SDK native (unit unverified)',
              git_commit=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
              source_sha256=digest(Path(__file__)),status='RUNNING')
-    if task!='B' and any((folder/(s+'.csv')).exists() for s in codes):
-        raise Stop('ARCHIVE_PREVIOUS_EXPORT_FIRST')
+    if task=='A':
+        m['query_floor'] = (dt.date()-timedelta(days=19)).isoformat()
+        m['excluded_dates'] = [d for d in days if d < m['query_floor']]
+        m['volume_unit'] = '張 (inferred for equities from TWSE scale, warrants unverified)'
+    previous = manifest.get(task,{})
+    if task!='B':
+        for s in codes:
+            file = folder/(s+'.csv')
+            if not file.exists():
+                continue
+            rel = str(file.relative_to(ROOT))
+            if (task!='A' or previous.get('dates')!=days or
+                    previous.get('sha256',{}).get(rel)!=digest(file) or
+                    not previous.get('check_4916',{}).get('passed')):
+                raise Stop('ARCHIVE_PREVIOUS_EXPORT_FIRST')
+            m['rows'][s] = previous['rows'][s]
+            m['check_4916'] = previous['check_4916']
+            for k,n in previous['counts'].items():
+                if k.startswith(s+'/'):
+                    m['counts'][k] = n
+                    if n:
+                        m['missing'].remove(k)
+        if previous:
+            m['prior_runs'] = previous.get('prior_runs',[]) + [
+                {key:previous.get(key) for key in ('started','exported','git_commit','status','sha256')}]
+            save(ROOT/('manifest_'+tag+'_'+task+'_'+dt.strftime('%H%M%S')+'.json'),previous)
     manifest[task] = m
     save(path,manifest)
     try:
@@ -374,6 +423,8 @@ def run(task):
         else:
             with closing(Feed(types)) as feed:
                 feed.login()
+                feed.otc = otc_codes(days[-1])
+                m['TWOTC'] = sorted(feed.otc.intersection(codes))
                 history(feed,m,folder)
         m['status'] = 'FINISHED'
     except (Exception, KeyboardInterrupt) as exc:
