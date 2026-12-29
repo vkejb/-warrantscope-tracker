@@ -15,7 +15,9 @@ from yuanta_intraday_shadow_v01.quote_health import QuoteHealth, TAIPEI
 
 
 class RecoveryTests(unittest.TestCase):
-    def simulate(self, root, *, close_ok=True, resume=True, seconds=135):
+    def simulate(self, root, *, close_ok=True, resume=True, seconds=135, native=False):
+        from yuanta_intraday_shadow_v01.g4_probe import Recording
+        recording = Recording({}) if native else None
         at = datetime(2026, 12, 2, 9, 0, tzinfo=TAIPEI)
         elapsed = 0
         apis = []
@@ -47,6 +49,15 @@ class RecoveryTests(unittest.TestCase):
                                    bytSec=now.second,ushtMSec=0),SerialNo=int(elapsed),BuyPrice=10,
                                    SellPrice=11,DealPrice=10,DealVol=1,InOutFlag=1,Type=0)
             book = SimpleNamespace(StkCode="2330",IndexFlag="EMPTY",Value=0)
+            if native:
+                tick.MarketType = book.MarketType = "TWSE"
+                from yuanta_intraday_shadow_v01.native_volumes import FLAGS
+                for f in FLAGS:
+                    raw = SimpleNamespace(StkCode="2330", MarketType="TWSE", IndexFlag=f, Value=25.0)
+                    apis[-1].handler(2,0,"SubscribeWatchlistAll",0,raw,entry=recording.clock())
+                apis[-1].handler(2,0,"SubscribeStockTick",0,tick,entry=recording.clock())
+                apis[-1].handler(2,0,"SubscribeFiveTickA",0,book,entry=recording.clock())
+                return
             apis[0].handler(2,0,"SubscribeStockTick",0,tick)
             apis[-1].handler(2,0,"SubscribeStockTick",0,tick)
             apis[-1].handler(2,0,"SubscribeFiveTickA",0,book)
@@ -58,19 +69,35 @@ class RecoveryTests(unittest.TestCase):
                   {"signal_date":"20261201","seal_hash":"a"*64},[stock],{})),
               patch.object(collector,"_connect_and_login",side_effect=login),
               patch.object(collector,"_vendor_subscription_lists",side_effect=lambda _,items,kind:[kind]),
+              patch("yuanta_intraday_shadow_v01.native_volumes.subscription_lists",return_value=["flags"]),
               contextlib.redirect_stdout(io.StringIO())):
             code = collector.run({"Language":SimpleNamespace(UTF8=0)},seconds=seconds,runtime_dir=root,
-                                 credentials=credentials(), recovery_credentials=credentials, compress=True)
+                                 credentials=credentials(), recovery_credentials=credentials, compress=True, recording=recording)
         directory, = (root/"runs").iterdir()
         manifest = json.loads((directory/"run_manifest.json").read_bytes())
         health = json.loads((directory/"quote_health.json").read_bytes())
         self.assertEqual(manifest["status"], "PARTIAL_SESSION")
         self.assertEqual(manifest["artifacts"]["quote_health.json"], sha256_file(directory/"quote_health.json"))
         self.assertEqual(manifest["broker_order_calls"],0)
+        self.assertEqual(manifest["stream_health"], health)
         for api in apis:
             api.SubscribeStockTick.assert_called_once_with("S12341234567","tick",0)
             api.SubscribeFiveTickA.assert_called_once_with("S12341234567","book",0)
         return code, apis, directory, health
+
+    def test_native_stream_resubscribes_and_seals(self):
+        with TemporaryDirectory() as temp:
+            code, apis, folder, health = self.simulate(Path(temp), native=True)
+            self.assertEqual(code, 0)
+            self.assertEqual(health["attempts"][-1]["state"], "BOTH_STREAMS_RESUMED")
+            for api in apis:
+                api.SubscribeWatchlistAll.assert_called_once()
+                api.UnSubscribeWatchlistAll.assert_called_once()
+            with gzip.open(folder/"books.jsonl.gz","rt") as f:
+                row = json.loads(next(f))
+            self.assertEqual(row["watchlist_generation"], 2)
+            self.assertEqual([row[k] for k in ("total_buy_volume","total_sell_volume","cumulative_volume")],
+                             [25,25,25])
 
     def test_reconnect_resumes_and_old_callbacks_are_fenced(self):
         with TemporaryDirectory() as temp:
@@ -92,6 +119,8 @@ class RecoveryTests(unittest.TestCase):
         with TemporaryDirectory() as temp:
             code, apis, _, health = self.simulate(Path(temp),resume=False,seconds=350)
             self.assertEqual((code,len(apis)),(1,3))
+            self.assertEqual(health["failure"], "QUOTE_RECOVERY_EXHAUSTED")
+            self.assertEqual([a["state"] for a in health["attempts"]], ["NO_RECOVERY"]*2)
             self.assertIsNone(health["gaps"][0]["resumed_at"])
 
     def test_latency_counts_out_of_order_ticks_and_survives_reconnect(self):

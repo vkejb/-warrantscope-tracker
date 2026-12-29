@@ -19,6 +19,15 @@ def distribution(values):
                 **{f"p{p}": v[ceil(len(v)*p/100)-1] if v else None for p in (50, 90, 99)})
 
 
+def native_verified(native, coverage):
+    from .native_volumes import FLAGS
+    counts = native.get("counts", {})
+    return bool(counts.get("accepted_batches") and not counts.get("subscription_failures")
+                and not counts.get("invalid") and native.get("flags") == FLAGS
+                and all(native["positive"].get(k, 0) and (coverage.get(k) or 0) > .99
+                        for k in FLAGS.values()))
+
+
 def publish(folder, session):
     manifest = json.loads((folder/"run_manifest.json").read_text())
     digest = manifest.pop("manifest_hash")
@@ -82,7 +91,9 @@ def publish(folder, session):
              and not manifest["event_counts"]["callback_errors"]
              and not any(counts.get(k) for k in ("field_errors", "callback_regressions", "trace_write_errors"))
              and expected == offered == processed > 0 and dropped == 0)
-    summary = dict(run=folder.name, session=session["session_date"], source_manifest_hash=digest,
+    native_ok = native_verified(rec.get("native", {}), coverage)
+    summary = dict(native_status="PASS" if native_ok else "NOT_READY",
+                   stream_health=manifest.get("stream_health"), run=folder.name, session=session["session_date"], source_manifest_hash=digest,
                    field_coverage=coverage, counters=calls, callback_count=counts["callbacks"],
                    drop_rate=ratio(dropped, offered+dropped), processed=processed, expected=expected,
                    callback_reversal_rate=ratio(counts.get("callback_regressions", 0), counts["callbacks"]),
@@ -90,7 +101,7 @@ def publish(folder, session):
                                    for k in ("reversed", "duplicate", "missing", "receive_regressions")},
                    errors=stats, ready=ready, missing_pair_rate=ratio(abs(ready-n), ready),
                    traces=len(ids), latency_ms={k: distribution(v) for k,v in lags.items()},
-                   recording="PASS" if clean and all(v == 1 for v in coverage.values()) else "NOT_READY",
+                   recording="PASS" if clean and native_ok and all(v == 1 for v in coverage.values()) else "NOT_READY",
                    local_timing="OBSERVED" if clean and n else "NOT_READY", actual_send="NA")
     directory = folder.parent.parent / "g4" / folder.name
     directory.mkdir(parents=True, exist_ok=False)

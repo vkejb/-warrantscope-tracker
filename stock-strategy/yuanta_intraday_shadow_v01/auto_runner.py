@@ -58,13 +58,29 @@ def _calendar() -> list[str]:
     return dates
 
 
-def _warning(day: str, reason: str) -> None:
+def _warning(day: str, reason: str) -> dict:
     message = "\n".join([f"【WarrantScope WARNING｜{day}】", "模組：Yuanta intraday shadow", f"原因：{reason}", "沒有下單；未建立假資料。"])
     try:
-        load_into_environment()
-        notify("YUANTA_INTRADAY_SHADOW", day, __import__("hashlib").sha256(reason.encode()).hexdigest(), "WARNING", message)
+        try:
+            load_into_environment()
+            providers = ("TELEGRAM", "MACOS_LOCAL_NOTIFICATION")
+        except Exception:
+            providers = ("MACOS_LOCAL_NOTIFICATION",)
+        return notify("YUANTA_INTRADAY_SHADOW", day, __import__("hashlib").sha256(reason.encode()).hexdigest(),
+                      "WARNING", message, providers=providers)
     except Exception:
-        pass
+        return {"status": "FAILED_LOCAL_LOG_ONLY"}
+
+
+def verify_scan(day):
+    from prospective_shadow_v01.storage import _read_csv, SCAN_FIELDS
+    path = Path(__file__).resolve().parents[1]/"prospective_shadow_v01/data/prospective_scan_log.csv"
+    scans = [r for r in _read_csv(path, SCAN_FIELDS)
+             if r["signal_date"] == day and r["scan_status"] == "COMPLETE"]
+    seal = latest_seal(DEFAULT_STAGE_A_RUNTIME)
+    if (len(scans) != 1 or not seal or seal["signal_date"] != day
+            or seal["input_hash"] != scans[0]["input_manifest_hash"]):
+        raise RuntimeError(f"Stage A / N input mismatch for {day}")
 
 
 def _readiness(now: datetime) -> tuple[str, str]:
@@ -142,7 +158,13 @@ def main() -> int:
             _append({"at": utc_now(), "date": day, "status": "ALREADY_RUNNING"})
             return 0
         try:
-            readiness, signal_date = _readiness(now)
+            try:
+                readiness, signal_date = _readiness(now)
+                if readiness == "READY":
+                    verify_scan(signal_date)
+            except Exception:
+                failure_context["failure_code"] = "STAGE_A_PREFLIGHT_FAILED"
+                raise
             if readiness == "NON_TRADING_DAY":
                 _append({"at": utc_now(), "date": day, "status": readiness})
                 return 0
@@ -181,7 +203,13 @@ def main() -> int:
                 if expanded_universe is not None else None
             )
             def progress(event: dict):
-                if event.get("type") == "FINAL": holder["run_dir"] = event["run_dir"]
+                if event.get("type") == "STREAM_GAP":
+                    failure_context["failure_code"] = event["reason"]
+                    _append({"date": day, "at": utc_now(), "status": "STREAM_GAP", **event})
+                if event.get("type") == "FINAL":
+                    holder["run_dir"] = event["run_dir"]
+                    failure_context.update(run_id=event["manifest"]["run_id"],
+                                           stream_health=event["manifest"].get("stream_health"))
             try:
                 code = run(
                     _load_api(DEFAULT_VENDOR_DIR), seconds=seconds,
@@ -195,12 +223,13 @@ def main() -> int:
                 credentials.clear()
                 caffeinate.terminate()
             if code != 0 or "run_dir" not in holder:
-                raise RuntimeError(f"collector failed with code {code}")
+                health = failure_context.get("stream_health") or {}
+                raise RuntimeError(health.get("failure") or f"collector failed with code {code}")
             run_dir = Path(holder["run_dir"])
             run_manifest = json.loads(
                 (run_dir / "run_manifest.json").read_text(encoding="utf-8")
             )
-            failure_context = _callback_failure_context(run_manifest)
+            failure_context.update(_callback_failure_context(run_manifest))
             if run_manifest.get("status") == "PARTIAL_SESSION":
                 raise RuntimeError(f"PARTIAL_SESSION: collection gap in {run_dir.name}")
             _require_clean_callbacks(run_manifest)
@@ -211,7 +240,9 @@ def main() -> int:
                 raise RuntimeError(f"coverage failed: max_gap={session.get('max_market_event_gap_seconds')}")
             try:
                 from .g4_audit import publish
-                publish(run_dir, session)
+                audit = publish(run_dir, session)
+                _append(dict(at=utc_now(), date=day, status="G4_AUDIT", run_id=run_dir.name,
+                             native=audit["native_status"], coverage=audit["field_coverage"]))
             except Exception as exc:
                 print("G4 audit NOT_READY", type(exc).__name__)
             paper = publish_paper_day(run_dir, session)
@@ -364,7 +395,11 @@ def main() -> int:
             record = {"at": utc_now(), "date": day, "status": "FAILED", "reason": reason, "actual_orders": 0, "actual_fills": 0, "broker_order_calls": 0}
             record.update(failure_context)
             _append(record)
-            _warning(day, reason)
+            if (failure_context.get("stream_health") or {}).get("gaps"):
+                reason = f"{failure_context.get('failure_code', 'STREAM_GAP')} / {reason}"
+            delivery = _warning(day, reason)
+            _append(dict(at=utc_now(), date=day, status="ALERT_RESULT", delivery=delivery,
+                         failure_code=record.get("failure_code", "RUN_FAILED")))
             print(reason, file=sys.stderr)
             return 1
 

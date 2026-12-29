@@ -151,6 +151,7 @@ def main(argv: list[str] | None = None) -> int:
             code = 0 if result["status"] in {
                 "SUCCESS",
                 "ALREADY_SUCCEEDED_NO_OP",
+                "N_SEALED_STAGE_A_RECOVERY",
                 "NON_TRADING_DAY_NO_OP",
             } else 3
         elif args.command == "status":

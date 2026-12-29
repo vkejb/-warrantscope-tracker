@@ -431,6 +431,7 @@ class AppendOnlyRun:
         actual_fills: int = 0,
         broker_order_calls: int = 0,
         terminal_flat_confirmed_at: str | None = None,
+        stream_health: dict | None = None,
     ) -> dict:
         for name, value in {
             "actual_orders": actual_orders,
@@ -508,6 +509,8 @@ class AppendOnlyRun:
             "broker_order_calls": int(broker_order_calls),
             "terminal_flat_confirmed_at": terminal_flat_confirmed_at,
         }
+        if stream_health is not None:
+            manifest["stream_health"] = stream_health
         if self.expanded_enabled:
             manifest.update({
                 "expanded_universe_count": self.snapshot["expanded_shadow_universe"]["count"],

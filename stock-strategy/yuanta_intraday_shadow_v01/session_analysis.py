@@ -165,6 +165,8 @@ def build_session_rows(run_dir: Path) -> tuple[list[dict], list[dict], dict]:
         "mature_outcome_rows": sum(row["outcome_status"] == "MATURE" for row in outcomes),
         "actual_orders": 0, "actual_fills": 0, "broker_order_calls": 0,
     }
+    if "stream_health" in manifest:
+        summary["stream_health"] = manifest["stream_health"]
     return features, outcomes, summary
 
 

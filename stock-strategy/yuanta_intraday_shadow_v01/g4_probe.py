@@ -6,10 +6,12 @@ import json
 from pathlib import Path
 from time import monotonic_ns
 
+from .native_volumes import NativeVolumes
 from dynamic_market_scanner_shadow_v01.realtime_expanded_shadow import RealtimeExpandedShadow
 
 FIELDS = ("board", "disposition", "total_buy_volume", "total_sell_volume", "cumulative_volume")
-FILES = ("g4_probe.py", "g4_audit.py", "collector_main.py", "auto_runner.py", "g4_disposition.py",
+FILES = ("native_volumes.py", "main.py", "quote_health.py", "collector.py", "session_analysis.py",
+         "g4_probe.py", "g4_audit.py", "collector_main.py", "auto_runner.py", "g4_disposition.py",
          "../dynamic_market_scanner_shadow_v01/realtime_expanded_shadow.py")
 
 
@@ -26,6 +28,7 @@ class Recording:
     clock = staticmethod(clock)
 
     def __init__(self, notices):
+        self.native = NativeVolumes()
         self.notices = notices
         self.tags = {}
         self.counts = Counter()
@@ -57,6 +60,7 @@ class Recording:
                        total_buy_volume=volume(value, "TotalBuyVol"),
                        total_sell_volume=volume(value, "TotalSellVol"),
                        cumulative_volume=volume(value, "TotalVol"))
+            self.native.attach(row, market, stock, entry[0])
             # Never promote observed sums to independent exchange totals.
             tick = payload["event_type"] == "STOCK_TICK"
             if tick and payload["tick_type"] == "0" and payload["deal_volume"].isdigit():
@@ -84,7 +88,7 @@ class Recording:
         path = folder / "g4_recording.json"
         with path.open("x") as stream:
             json.dump(dict(run=folder.name, code=self.code, code_sha256=self.identity,
-                           counts=self.counts, notices=self.notices, clock_offset_ms=None),
+                           counts=self.counts, native=self.native.evidence(), notices=self.notices, clock_offset_ms=None),
                       stream, sort_keys=True)
         return path
 

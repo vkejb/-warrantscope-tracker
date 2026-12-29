@@ -39,7 +39,11 @@ def _postseal_notifications(
     if target < activation_date:
         return {"status": "PRE_ACTIVATION_LEGACY_MACOS_ONLY"}
     scan_rows = _read_csv(cfg.shadow_store_dir / "prospective_scan_log.csv")
-    scan = next((row for row in reversed(scan_rows) if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"), None)
+    matches = [row for row in scan_rows
+               if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"]
+    if len(matches) > 1:
+        raise RuntimeError("ambiguous sealed N scans for target date")
+    scan = matches[0] if matches else None
     if scan is None:
         try:
             warning = notify("STAGE_A", target, "NO_N_SCAN", "WARNING", warning_message(target, "Stage A", "N_SCAN_NOT_SEALED"))
@@ -90,6 +94,8 @@ def _postseal_notifications(
                     "--recovery-reason", "SCHEDULED_LAUNCHER_FAILURE_RECOVERY",
                 ])
             stage = _run_json(stage_command, cfg)
+            if stage.get("input_hash") != scan["input_manifest_hash"]:
+                raise RuntimeError("new Stage A seal does not match N input")
             if stage["signal_date"] != target:
                 raise RuntimeError("Stage A seal date differs from N seal")
         except Exception as exc:
@@ -501,6 +507,20 @@ def attempt(
         prepared, input_pin = _pin_sealed_scan_inputs(target, prepared, cfg)
         sealed_scans = [row for row in _read_csv(cfg.shadow_store_dir / "prospective_scan_log.csv")
                         if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"]
+        outcome_error = None
+        if not sealed_scans:
+            try:
+                daily_result = _run_json(_run_daily_command(prepared, cfg), cfg)
+            except RuntimeError as exc:
+                # run-daily can commit N before its independent outcome check fails.
+                if "shared V2.1 cost model drifted" not in str(exc):
+                    raise
+                sealed_scans = [row for row in _read_csv(cfg.shadow_store_dir / "prospective_scan_log.csv")
+                                if row.get("signal_date") == target and row.get("scan_status") == "COMPLETE"]
+                if not sealed_scans:
+                    raise
+                prepared, input_pin = _pin_sealed_scan_inputs(target, prepared, cfg)
+                outcome_error = "COST_CONTRACT_DRIFT_OUTCOMES_BLOCKED"
         if sealed_scans:
             # The N scan is immutable.  In particular, a later fee-model or
             # official-archive update must not rerun it merely to finish Stage A.
@@ -519,6 +539,8 @@ def attempt(
                 "ledger_status": ledger_status,
                 "actual_orders": 0, "actual_fills": 0, "broker_connections": 0,
             }
+            if outcome_error:
+                result["outcome_error"] = outcome_error
             if input_pin is not None:
                 result["sealed_input_pin"] = input_pin
             result["postseal"] = _postseal_notifications(
@@ -528,7 +550,6 @@ def attempt(
             if result["postseal"].get("status") != "SEALED":
                 result["status"] = "STAGE_A_PENDING_N_SEALED"
             return _finish_attempt(result, local, cfg)
-        daily_result = _run_json(_run_daily_command(prepared, cfg), cfg)
         # run-daily already calls update_outcomes_from_snapshot before it
         # validates the ledgers.  A second CLI call would be a redundant reload.
         status_result = _run_json(_status_command(cfg), cfg)
@@ -614,19 +635,23 @@ def _pin_sealed_scan_inputs(
         raise RuntimeError("ambiguous sealed N scans for target date")
     expected = scans[0]["input_manifest_hash"]
 
-    from prospective_shadow_v01.market_data_provider import ExistingDailyDataProvider
+    from prospective_shadow_v01 import market_data_provider as provider
+    # The frozen N provider has no public manifest-only method. Refuse reuse
+    # on source drift, even when a previous serialization still happens to match.
+    if sha256_file(Path(provider.__file__)) != "36a9e3df29a1f4d4225df8093f616f3de7d1061c44301d0d8b0a3b632dea90ee":
+        raise RuntimeError("sealed N manifest contract changed")
 
     def manifest_hash(archives: tuple[Path, ...]) -> str:
-        manifest = ExistingDailyDataProvider(
+        entries = provider.ExistingDailyDataProvider(
             list(archives), trading_calendar_path=prepared.calendar_path
         )._manifest()
-        encoded = json.dumps(
-            [asdict(item) for item in manifest], ensure_ascii=False,
-            sort_keys=True, separators=(",", ":"),
-        ).encode("utf-8")
-        return hashlib.sha256(encoded).hexdigest()
+        data = json.dumps([asdict(item) for item in entries], ensure_ascii=False,
+                          sort_keys=True, separators=(",", ":")).encode()
+        return hashlib.sha256(data).hexdigest()
 
-    if manifest_hash(prepared.archives) == expected:
+    if target != prepared.target_date:
+        raise RuntimeError("sealed N target mismatch")
+    if all(p.is_file() for p in prepared.archives) and manifest_hash(prepared.archives) == expected:
         return prepared, None
     day = datetime.strptime(target, "%Y%m%d")
     iso_year, week, _ = day.isocalendar()
@@ -636,7 +661,15 @@ def _pin_sealed_scan_inputs(
     if len(positions) != 1:
         raise RuntimeError("sealed N input archive position is not unique")
     matches = []
-    for candidate in sorted(cfg.clean_dir.glob(f"{prefix}*.zip")):
+    candidates = {}
+    for directory in (cfg.clean_dir, cfg.runtime_dir / "retained_inputs"):
+        for path in sorted(directory.glob(f"{prefix}*.zip")):
+            if path.is_symlink() or not path.is_file():
+                raise RuntimeError("unsafe sealed archive")
+            if path.name in candidates and sha256_file(path) != sha256_file(candidates[path.name]):
+                raise RuntimeError("retained archive conflict")
+            candidates.setdefault(path.name, path)
+    for candidate in candidates.values():
         archives = list(prepared.archives)
         archives[positions[0]] = candidate
         if manifest_hash(tuple(archives)) == expected:

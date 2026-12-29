@@ -1,0 +1,4 @@
+id,registered,scope,status,spec,alpha_spent,new_trials
+G5,20261216,prospective_protocol,PENDING_FILES_26,trial_ledger_v01/PROSPECTIVE_PROTOCOL.md,0,0
+R-031,20261216,clock_bound_sleep_divergence,PENDING_MEASUREMENT,yuanta_intraday_shadow_v01/G4.md,0,0
+R-032,20261216,extreme_day_strata_only,PENDING_DEFINITION,regime_labels_v01/README.md,0,0

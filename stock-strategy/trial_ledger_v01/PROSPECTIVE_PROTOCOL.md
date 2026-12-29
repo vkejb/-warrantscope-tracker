@@ -21,3 +21,9 @@
 中途效益檢視零次，支出零。進度只看完整率與筆數。在第一次同時達到門檻的完整日，納入該日全部配對，以 session 群集標準誤計算交易平均優勢，雙側常態下界高於零才通過；零標準誤或未過者淘汰。此為漸近檢定，須留意跨日相依及小樣本。規則不變不得延長、改主終點或重新登記同一假設。規則改版須新規格 hash、新流水號、從未看的新日期重新累積；舊紀錄保留。通過僅為指定資料／模型下的前瞻統計結果。
 
 方法背景可參考 [Bailey 與 López de Prado 的 DSR 論文](https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf)、[作者研究論文目錄](https://www.davidhbailey.com/dhbpapers/) 與 [Romano–Wolf family-wise 方法](https://www.econ.uzh.ch/dam/jcr%3Affffffff-935a-b0d6-ffff-ffffa286d4d1/etca.pdf)。
+
+## G5 登記事項（2026-12-16）
+
+沿用 v1 零次中途檢視與零支出，終點只看一次。每次檢視收據記 candidate、規格 hash、時間、累積完整日與配對數、look_index、當次與累計 alpha、停止決定。進度盤點不讀報酬。交易日按 short_ban_regime × oddlot_regime × extreme_day 分層，缺標記保留 UNKNOWN。R-032 僅供描述，所有原合格樣本仍納入主要終點。分層和檢視規格須在首次採樣前封存。files/26 原稿尚待核對，本登記不啟動候選、不宣稱 G5 通過。
+
+錄製修復與前瞻檢定分開計數。修復後次一交易日為最早起點。驗證完成前不計日，不能事後補計。按官方交易日連續 5 個 FULL_SESSION、recording PASS、零下單呼叫才可送交 G1 審查。缺漏或失敗中斷連續計數。G4 樣本數另計。

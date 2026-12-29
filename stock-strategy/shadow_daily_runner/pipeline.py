@@ -106,6 +106,9 @@ def _archive_path(
     clean_hash = sha256_bytes(payload)
     path = cfg.clean_dir / f"{stem}_{source_hash[:12]}_{clean_hash[:12]}.zip"
     write_immutable(path, payload)
+    # Outside clean/ so archive rotation cannot remove the sealed generation.
+    if "_official_through_" in stem:
+        write_immutable(cfg.runtime_dir / "retained_inputs" / path.name, payload)
     metadata = {
         "path": str(path),
         "filename": path.name,

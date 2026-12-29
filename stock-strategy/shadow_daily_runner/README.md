@@ -265,3 +265,7 @@ launchctl print gui/501/com.linyunyan.warrantscope.shadow-preflight
 這是使用者登入後的 LaunchAgent；Mac 必須保持登入、開機並可連線。日誌位於
 `shadow_daily_runner/runtime/logs/`，runtime 不納入 Git。若 16:00 嘗試仍未通過，當日
 維持未封存，runner 不會隔日自動回填。
+
+## 2026-12-16 Stage A 封存恢復
+
+每版官方週 ZIP 另存 runtime/retained_inputs，保留原檔名和內容，不隨 clean 更替刪除。N 完成後若 outcome 成本契約失配，保留 COST_CONTRACT_DRIFT_OUTCOMES_BLOCKED。僅在同日窗口、唯一 COMPLETE、總帳安全檢查及全套輸入雜湊一致後繼續 Stage A，不重跑 N、不變更成本。凍結 provider 的來源雜湊、檔名順序、內容與日曆均須相符。既有及新 Stage A 都核對 input_hash。啟動前核對昨日交易日、Top30、N 鏈及相同輸入，失敗先於登入告警。禁止回填盲測日。

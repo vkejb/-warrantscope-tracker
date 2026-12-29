@@ -15,6 +15,8 @@ class QuoteHealth:
     def __init__(self, run_dir: Path):
         self.path = run_dir / "quote_health.json"
         self.gaps = []
+        self.attempts = []
+        self.failure = None
         self.valid_trades = 0
         self.delayed_trades = 0
         self.max_delay_seconds = 0.0
@@ -80,6 +82,10 @@ class QuoteHealth:
         trade_age = (now - (trade or self.started)).total_seconds()
         if self.last_book and trade and trade >= self.started and max(book_age, trade_age) <= 10:
             self.was_healthy = True
+        if self.gaps and not self.gaps[-1]["resumed_at"] and min(
+                book_age, (now-(self.last_trade_receipt or self.started)).total_seconds()) >= SILENCE_SECONDS:
+            self.gap_start = self.started
+            return "BOTH_STREAMS_SILENT"
         if self.was_healthy and self.last_trade_receipt:
             receipt_age = (now - self.last_trade_receipt).total_seconds()
             if min(book_age, receipt_age) >= SILENCE_SECONDS:
@@ -101,6 +107,8 @@ class QuoteHealth:
         if (self.gaps and self.gaps[-1]["resumed_at"] is None and self.last_book
                 and trade and trade >= self.started and max(book_age,trade_age) <= 10):
             self.gaps[-1]["resumed_at"] = now.isoformat()
+            if self.attempts:
+                self.attempts[-1]["state"] = "BOTH_STREAMS_RESUMED"
             self.write()
         return None
 
@@ -114,7 +122,11 @@ class QuoteHealth:
         self.gaps[-1]["last_attempt_at"] = now.isoformat()
         self.write()
 
+    def summary(self):
+        return dict(status="PARTIAL_SESSION" if self.gaps else "NO_GAP_DETECTED",
+                    gaps=self.gaps, attempts=self.attempts, failure=self.failure)
+
     def write(self):
         tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps({"status":"PARTIAL_SESSION","gaps":self.gaps},sort_keys=True))
+        tmp.write_text(json.dumps(self.summary(),sort_keys=True))
         tmp.replace(self.path)

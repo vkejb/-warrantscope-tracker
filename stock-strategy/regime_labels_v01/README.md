@@ -16,3 +16,5 @@ prev_close 與跌幅按官方日曆、前兩交易日未還原收盤計算，無
 signals 與 short_labels 分列歷史 SHORT 入選訊號與已計分情境，來源間可能重疊，勿加總績效。原損益占比按來源分母，零分母 NA。每日封存前可用 python3.11 -B -m regime_labels_v01.run seal LOCAL.json NEW_LOCAL.json 補制度欄位，再沿用既有 hash 收據。按 regime_id、oddlot_regime、maintenance_pct、disposition_regime 分層，確認門檻分開。制度異動時先更新標籤版本。
 
 錄製缺口建議補總買量、總賣量、累計成交量、整零股板別、試撮旗標、五檔交易所時間、各量單位、漲跌停價與處置公告可得時間。
+
+R-032 登記於 2026-12-16。extreme_day 取 YES／NO／UNKNOWN，附當日資料來源雜湊、可得時間及預註冊規格。門檻未核定或資料不足時為 UNKNOWN。只作 G5 分層，任何旗標都不排除主要終點、不得改進出場。

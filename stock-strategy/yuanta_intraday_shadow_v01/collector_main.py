@@ -53,6 +53,7 @@ def _bounded_broker_cleanup(
     language,
     tick_lists: list,
     book_lists: list,
+    watch_lists=(),
     logged_in: bool,
     opened: bool,
     timeout_seconds: float = BROKER_CLEANUP_TIMEOUT_SECONDS,
@@ -79,6 +80,11 @@ def _bounded_broker_cleanup(
                     api.UnSubscribeFiveTickA(account, book_list, language)
                 except Exception:
                     pass
+            for watch in watch_lists:
+                try:
+                    api.UnSubscribeWatchlistAll(account, watch, language)
+                except Exception:
+                    pass
             if logged_in:
                 try:
                     api.LogOut()
@@ -86,7 +92,8 @@ def _bounded_broker_cleanup(
                     pass
             if opened:
                 try:
-                    api.Close()
+                    if api.Close() is False:
+                        closed_cleanly = False
                 except Exception:
                     closed_cleanly = False
             try:
@@ -319,6 +326,7 @@ def run(
     opened = logged_in = False
     subscribed_tick_lists = []
     subscribed_book_lists = []
+    subscribed_watch_lists = []
     stock_lists = book_lists = []
     started_at = utc_now()
     final_status = "FAILED"
@@ -350,6 +358,9 @@ def run(
             # Yuanta may emit other int_mark=2 subscription/system responses.
             # They are not malformed quote callbacks and must not pollute the
             # data-quality error count.
+            if recording is not None and name.lower() == "subscribewatchlistall":
+                recording.native.receive(value, entry)
+                return
             if not _is_quote_callback(name):
                 return
             callback_phase = "SYMBOL_ROUTING"
@@ -479,14 +490,30 @@ def run(
         opened = True
         logged_in = True
 
+        if recording is not None:
+            recording.native.reset()
         stock_lists = _vendor_subscription_lists(api_types, subscribed_items, "tick")
         book_lists = _vendor_subscription_lists(api_types, subscribed_items, "book")
         for stock_list in stock_lists:
-            api.SubscribeStockTick(account, stock_list, api_types["Language"].UTF8)
+            if api.SubscribeStockTick(account, stock_list, api_types["Language"].UTF8) is False:
+                raise RuntimeError("TICK_SUBSCRIPTION_REJECTED")
             subscribed_tick_lists.append(stock_list)
         for book_list in book_lists:
-            api.SubscribeFiveTickA(account, book_list, api_types["Language"].UTF8)
+            if api.SubscribeFiveTickA(account, book_list, api_types["Language"].UTF8) is False:
+                raise RuntimeError("BOOK_SUBSCRIPTION_REJECTED")
             subscribed_book_lists.append(book_list)
+        if recording is not None:
+            from .native_volumes import subscription_lists
+            try:
+                for watch in subscription_lists(api_types, subscribed_items):
+                    recording.native.counts["requested_batches"] += 1
+                    if not api.SubscribeWatchlistAll(account, watch, api_types["Language"].UTF8):
+                        raise RuntimeError("VOLUME_SUBSCRIPTION_REJECTED")
+                    subscribed_watch_lists.append(watch)
+                    recording.native.counts["accepted_batches"] += 1
+            except Exception as exc:
+                recording.native.counts["subscription_failures"] += 1
+                print("G4 native volumes NOT_READY", type(exc).__name__, flush=True)
 
     def recover(now, reason):
         nonlocal generation, realtime_observer, reconnects, api, opened, logged_in
@@ -494,6 +521,13 @@ def run(
             generation += 1
             health.gap(now, reason)
         artifact.register_artifact(health.path)
+        if progress_callback:
+            progress_callback({"type": "STREAM_GAP", "reason": reason, "reconnects": reconnects})
+        if health.attempts and health.attempts[-1]["state"] == "AWAITING_QUOTES":
+            health.attempts[-1]["state"] = "NO_RECOVERY"
+        if reconnects < MAX_RECONNECTS:
+            health.attempts.append(dict(at=now.isoformat(), reason=reason, state="CLOSING"))
+        health.write()
         if realtime_observer is not None:
             realtime_observer.invalidate("COLLECTION_GAP")
             for observer_path in realtime_observer.close():
@@ -505,20 +539,26 @@ def run(
         cleaned = _bounded_broker_cleanup(
             old_api, account=account, language=api_types["Language"].UTF8,
             tick_lists=subscribed_tick_lists, book_lists=subscribed_book_lists,
+            watch_lists=subscribed_watch_lists,
             logged_in=logged_in, opened=opened)
         if not cleaned:
             raise RuntimeError("PRIOR_QUOTE_CONNECTION_CLOSE_UNCONFIRMED")
         opened = logged_in = False
         subscribed_tick_lists.clear()
         subscribed_book_lists.clear()
+        subscribed_watch_lists.clear()
         fresh = recovery_credentials()
         try:
             if _normalise_account(fresh["account"]) != account or _dragged_path(fresh["pfx"]) != pfx:
                 raise RuntimeError("QUOTE_RECOVERY_IDENTITY_CHANGED")
             reconnects += 1
+            health.attempts[-1]["state"] = "CONNECTING"
+            health.write()
             print(f"行情缺口 {reason}，第 {reconnects} 次重建原行情訂閱。",flush=True)
             health.reset()
             connect(fresh["pfx_password"], fresh["trading_password"])
+            health.attempts[-1]["state"] = "AWAITING_QUOTES"
+            health.write()
         finally:
             fresh.clear()
 
@@ -587,6 +627,11 @@ def run(
     except Exception as exc:
         if health and health.gaps:
             final_status = "PARTIAL_SESSION"
+            health.failure = str(exc) if str(exc) in {
+                "QUOTE_RECOVERY_EXHAUSTED", "PRIOR_QUOTE_CONNECTION_CLOSE_UNCONFIRMED",
+                "QUOTE_RECOVERY_IDENTITY_CHANGED", "TICK_SUBSCRIPTION_REJECTED",
+                "BOOK_SUBSCRIPTION_REJECTED"} else type(exc).__name__
+            health.write()
         error_type = type(exc).__name__
         print(f"收集失敗：{error_type}: {exc}")
         return 1
@@ -616,7 +661,8 @@ def run(
                     artifact.register_artifact(recording.seal(artifact.run_dir))
                 except Exception as exc:
                     print("G4 recording NOT_READY", type(exc).__name__)
-            manifest = artifact.finalize(status=final_status, started_at=started_at, ended_at=utc_now(), error_type=error_type)
+            manifest = artifact.finalize(status=final_status, started_at=started_at, ended_at=utc_now(), error_type=error_type,
+                                         stream_health=health.summary() if health else None)
             print(json.dumps(manifest, ensure_ascii=False, indent=2))
             if progress_callback:
                 progress_callback({"type": "FINAL", "manifest": manifest, "run_dir": str(artifact.run_dir)})
@@ -628,6 +674,7 @@ def run(
                     language=api_types["Language"].UTF8,
                     tick_lists=subscribed_tick_lists,
                     book_lists=subscribed_book_lists,
+                    watch_lists=subscribed_watch_lists,
                     logged_in=logged_in,
                     opened=opened,
                 )
