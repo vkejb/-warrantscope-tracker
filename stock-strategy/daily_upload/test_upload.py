@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
-from .report import build,latency,NA,sha,TZ
+from .report import build,latency,disk_alert,NA,sha,TZ
 from . import run
 from .run import git,publish,UploadError
 
@@ -64,7 +64,9 @@ class UploadTests(unittest.TestCase):
         p.with_suffix(".metadata.json").write_text(json.dumps(dict(calendar_sha256=sha(p),year=2026)))
         self.assertEqual(build(date(2026,12,25),"a",0,self.root)["status"],"NO_SESSION")
         self.assertEqual(build(date(2027,1,1),"a",0,self.root)["status"],"FAILED")
-        stats=dict(p50=1,p90=2,p99=3)
-        self.assertEqual(latency(9,stats)["p90"],NA)
-        self.assertEqual(latency(10,stats)["p90"],2)
-        self.assertEqual(latency(99,stats)["p99"],NA)
+        for key,n in zip(("p50","p90","p95","p99"),(30,100,200,1000)):
+            self.assertEqual(latency(n-1,{key:2})[key],NA)
+            self.assertEqual(latency(n,{key:2})[key],2)
+        self.assertEqual(latency(200,{"p90":2})["p95"],NA)
+        self.assertEqual([disk_alert(n) for n in (9999999999,10000000000,12421320704,20000000000)],
+                         ["CRITICAL","WARNING","WARNING","OK"])

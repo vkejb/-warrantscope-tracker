@@ -1,0 +1,51 @@
+{
+  "batches": [
+    {
+      "TPEX": 75,
+      "TWSE": 125,
+      "absent_all_day": 0,
+      "batch": 1,
+      "before_first": 4,
+      "future": 0,
+      "late": 0,
+      "present": 466499,
+      "stocks": 200,
+      "with_value": 200
+    },
+    {
+      "TPEX": 45,
+      "TWSE": 63,
+      "absent_all_day": 52828,
+      "batch": 2,
+      "before_first": 0,
+      "future": 0,
+      "late": 0,
+      "present": 0,
+      "stocks": 108,
+      "with_value": 0
+    }
+  ],
+  "counts": {
+    "board": 2242755,
+    "board_expected": 2242755,
+    "callbacks": 2242755,
+    "cumulative_volume": 466499,
+    "cumulative_volume_expected": 519331,
+    "disposition": 2242755,
+    "disposition_expected": 2242755,
+    "total_buy_volume_expected": 1723424,
+    "total_sell_volume_expected": 1723424
+  },
+  "coverage_by_row": {
+    "cumulative_volume": 0.8982691193092652,
+    "total_buy_volume": 0.0,
+    "total_sell_volume": 0.0
+  },
+  "index_flag_counts": null,
+  "native_counts": {
+    "cumulative_volume": 756916,
+    "requested_batches": 1,
+    "subscription_failures": 1
+  },
+  "status": "NOT_READY"
+}

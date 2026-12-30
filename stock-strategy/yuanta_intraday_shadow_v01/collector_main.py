@@ -503,17 +503,11 @@ def run(
                 raise RuntimeError("BOOK_SUBSCRIPTION_REJECTED")
             subscribed_book_lists.append(book_list)
         if recording is not None:
-            from .native_volumes import subscription_lists
-            try:
-                for watch in subscription_lists(api_types, subscribed_items):
-                    recording.native.counts["requested_batches"] += 1
-                    if not api.SubscribeWatchlistAll(account, watch, api_types["Language"].UTF8):
-                        raise RuntimeError("VOLUME_SUBSCRIPTION_REJECTED")
-                    subscribed_watch_lists.append(watch)
-                    recording.native.counts["accepted_batches"] += 1
-            except Exception as exc:
-                recording.native.counts["subscription_failures"] += 1
-                print("G4 native volumes NOT_READY", type(exc).__name__, flush=True)
+            recording.native.subscribe(
+                api_types, subscribed_items,
+                lambda watch: api.SubscribeWatchlistAll(account, watch, api_types["Language"].UTF8),
+                subscribed_watch_lists,
+            )
 
     def recover(now, reason):
         nonlocal generation, realtime_observer, reconnects, api, opened, logged_in

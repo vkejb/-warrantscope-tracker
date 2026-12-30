@@ -11,7 +11,13 @@ ROOT = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("Asia/Taipei")
 FIELDS = ("board", "disposition", "total_buy_volume", "total_sell_volume", "cumulative_volume")
 ORDERS = ("actual_orders", "actual_fills", "broker_order_calls")
-MIN_N = {"p50": 10, "p90": 10, "p99": 100}
+MIN_N = {"p50": 30, "p90": 100, "p95": 200, "p99": 1000}
+DISK_LIMITS = {"CRITICAL": 10_000_000_000, "WARNING": 20_000_000_000}
+
+
+def disk_alert(free):
+    return next((level for level, limit in DISK_LIMITS.items() if free < limit), "OK")
+
 NA = "NOT_ESTIMABLE"
 
 
@@ -69,7 +75,7 @@ def seal(root, day):
 
 def latency(n, stats=None):
     count(n)
-    return dict(n=n, **{k: stats[k] if stats and n >= floor and type(stats[k]) in (float,int)
+    return dict(n=n, **{k: stats[k] if stats and n >= floor and type(stats.get(k)) in (float,int)
                         and 0 <= stats[k] < 86400000 else NA for k, floor in MIN_N.items()})
 
 
@@ -87,7 +93,7 @@ def build(date, commit, disk, root=ROOT):
     day = date.strftime("%Y%m%d")
     runtime = root/"yuanta_intraday_shadow_v01/runtime"
     calendar = root/"shadow_daily_runner/runtime/trading_calendar.csv"
-    r = dict(date=date.isoformat(), status="FAILED", git_commit=commit, disk_free_bytes=disk,
+    r = dict(date=date.isoformat(), status="FAILED", git_commit=commit, disk_free_bytes=disk, disk_alert=disk_alert(disk),
              config_sha256=None, previous_session=None, today_seal=None, previous_seal=None,
              streams="UNKNOWN", gaps=[], reconnects=None, coverage=dict.fromkeys(FIELDS),
              order_counters=None, zero_orders=None, recording="NOT_READY",
@@ -213,10 +219,11 @@ def markdown(r):
 |原生總買／總賣／累計|{' / '.join(pct(c[k]) for k in FIELDS[2:])}|
 |原生量訂閱失敗次數|{r["native_subscription_failures"]}|
 |零委託、成交及下單呼叫|{r['zero_orders']}|
-|G4 本機 n / p50 / p90 / p99（ms）|{t['n']} / {t['p50']} / {t['p90']} / {t['p99']}|
+|G4 本機 n / p50 / p90 / p95 / p99（ms）|{t['n']} / {t['p50']} / {t['p90']} / {t['p95']} / {t['p99']}|
 |當日 seal|{show(r['today_seal'])}|
 |前一交易日 {r['previous_session']} seal|{show(r['previous_seal'])}|
 |異常／最後成功步驟|{issue} / {r['last_success']}|
+|磁碟告警|{r['disk_alert']}|
 |可用磁碟 bytes|{r['disk_free_bytes']}|
 |程式版本|{r['git_commit']}|
 |設定 SHA-256|{r['config_sha256']}|

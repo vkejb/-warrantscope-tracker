@@ -79,6 +79,10 @@ class Recording:
                 self.counts[name+"_expected"] += 1
                 if row[name] not in ("UNKNOWN", None):
                     self.counts[name] += 1
+                elif name in ("cumulative_volume","total_buy_volume","total_sell_volume"):
+                    prior = self.native.latest.get((market, stock), {}).get(name)
+                    reason = "FUTURE_ASOF" if prior and prior[0] > entry[0] else "NO_PRIOR_UPDATE"
+                    self.native.missing[name+"_"+reason] += 1
             return row
         except Exception:
             self.counts["field_errors"] += 1

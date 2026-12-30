@@ -8,7 +8,7 @@ import shutil
 import subprocess
 import tempfile
 from datetime import datetime, date
-from .report import ROOT, TZ, build, markdown, MIN_N, sha
+from .report import ROOT, TZ, build, markdown, MIN_N, DISK_LIMITS, sha
 
 REPO = ROOT.parent
 STATE = Path.home()/"Library/Application Support/WarrantScope/daily-upload"
@@ -114,7 +114,9 @@ def run(now, scheduled=False):
                     and all(ch in "0123456789abcdef" for ch in facts["commit"])):
                 raise UploadError("invalid_sample")
             report = build(day, facts["commit"], facts["disk"])
-            cfg = dict(slots=SLOTS, zone=str(TZ), minimum=MIN_N, schema=1,
+            if report["disk_alert"] != "OK":
+                log("disk_alert", day=job.stem, level=report["disk_alert"], free=facts["disk"])
+            cfg = dict(slots=SLOTS, zone=str(TZ), minimum=MIN_N, disk_limits=DISK_LIMITS, schema=2,
                        stage_config=report.get("today_seal",{}).get("config_hash")
                        if report.get("today_seal") else None)
             report["config_sha256"] = hashlib.sha256(json.dumps(cfg,sort_keys=True).encode()).hexdigest()

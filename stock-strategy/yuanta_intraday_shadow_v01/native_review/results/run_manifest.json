@@ -1,0 +1,23 @@
+{
+  "command": "python3 -m yuanta_intraday_shadow_v01.native_review.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/run.py": "7b3e747856469ed15297e9d4e578b26046049db1e45834d6084eb7557e2e43b9",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "expanded_shadow_universe_v01/subscriptions.py": "489b451cb2c0856a5de9e74bcbf916bfb00baff1ab802118ae02b00c2c8167d7",
+    "yuanta_intraday_shadow_v01/native_review/README.md": "c7256deef5f400dca232464a9941a3fd8dbfb316eb1eac22a0c54d3d524c330b",
+    "yuanta_intraday_shadow_v01/native_review/run.py": "b8038f110ee6d5430ab4c80f5caf5f21d30ccf0dde383e347eed64379087cdef",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/expanded_ticks.jsonl.gz": "a3e3c476cf81a5837a5135113354b36c6e3c5fff412e7afe2c2004d342681328",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/g4_recording.json": "df501498c4c889bf80fb103bf5e8dd5d5be1acd6ea9b71887ba9a73da2daa9ce",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/market_context_ticks.jsonl.gz": "76093161eaf7ed6d151cd21ff182d165200a9d7a622b88e58af2acadd88e6a86",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/run_manifest.json": "721c63a74ff0d30992e627562935fc57fdbb5f2edb5a2767ca2dc4e5f48d5ac4",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/ticks.jsonl.gz": "d109b5c07df896745b5ae224792cb6701534afbcb7627af25f58d3086338ac88",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261230T005007.301546Z_81d46186/watchlist.json": "443fd1013acbe49b230f2223e8d2f57d826dcbb7f17d278864858b19f65b1e75"
+  },
+  "outputs": {
+    "report.md": "99170bb7d7c1709e759efc95b9dacf3863a9e495300c9bc2ba5c098ceceecc09",
+    "summary.json": "2c146ec5c228e8be454f2b04ab05ae77cd35679d9a53530306248d859484b8c0",
+    "trades.csv": "5877a3c55d271d5bb02dbf59491a6fdc1ab5303d130a76e05e482c713bff395e"
+  }
+}

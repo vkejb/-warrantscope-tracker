@@ -16,13 +16,16 @@ def ratio(n, d):
 def distribution(values):
     v = sorted(values)
     return dict(n=len(v), over_250_rate=ratio(sum(x > 250 for x in v), len(v)),
-                **{f"p{p}": v[ceil(len(v)*p/100)-1] if v else None for p in (50, 90, 99)})
+                **{f"p{p}": v[ceil(len(v)*p/100)-1] if v else None for p in (50, 90, 95, 99)})
 
 
 def native_verified(native, coverage):
     from .native_volumes import FLAGS
     counts = native.get("counts", {})
-    return bool(counts.get("accepted_batches") and not counts.get("subscription_failures")
+    return bool(counts.get("submitted_batches") and counts["submitted_batches"] == counts.get("requested_batches")
+                and len(native.get("batches", [])) == counts["submitted_batches"]
+                and all(b["symbols_observed"] > 0 for b in native["batches"])
+                and not counts.get("subscription_failures")
                 and not counts.get("invalid") and native.get("flags") == FLAGS
                 and all(native["positive"].get(k, 0) and (coverage.get(k) or 0) > .99
                         for k in FLAGS.values()))
