@@ -1,0 +1,15 @@
+test_account (test_v2.Contract) ... ok
+test_anchors (test_v2.Contract) ... ok
+test_boundary (test_v2.Contract) ... ok
+test_causal_features (test_v2.Contract) ... ok
+test_classify_prior (test_v2.Contract) ... ok
+test_fee (test_v2.Contract) ... ok
+test_fill (test_v2.Contract) ... ok
+test_group (test_v2.Contract) ... ok
+test_marks (test_v2.Contract) ... ok
+test_matching (test_v2.Contract) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.256s
+
+OK

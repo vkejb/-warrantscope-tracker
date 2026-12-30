@@ -1,0 +1,5 @@
+cache/
+*.log
+__pycache__/
+*.zip
+results/all_marks.csv.gz

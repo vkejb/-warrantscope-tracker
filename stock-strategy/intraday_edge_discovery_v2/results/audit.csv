@@ -1,0 +1,13 @@
+key,target,value,difference,ok
+signals,169,169,0,True
+marked,152,152,0,True
+mid_bp,9.018,9.01838254,0.00038254,True
+net_bp,-62.423,-62.4227738,0.0002262,True
+matched,146,146,0,True
+paired_bp,-20.721,-20.72104284,-4.284e-05,True
+sides,135,135,0,True
+early,-54.969,-54.96927514,-0.00027514,True
+late,3.82,3.81962554,-0.00037446,True
+snap,30,30,0,True
+return60_600,17.799,17.79936715,0.00036715,True
+limit_bp,28.11,28.11110648,0.00110648,True
