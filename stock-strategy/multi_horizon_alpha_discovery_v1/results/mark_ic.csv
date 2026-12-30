@@ -1,0 +1,15 @@
+source,clock,h,days,ic,lo,hi
+native,mark,D10,58,0.021008,-0.055845,0.066741
+native,mark,D20,49,-0.024551,-0.101827,0.016995
+native,mark,D3,65,-0.003543,-0.068050,0.026849
+native,mark,D5,63,0.021165,-0.045984,0.073035
+native,mark,close,67,-0.021937,-0.090718,0.015192
+native,mark,nextClose,66,-0.000234,-0.072261,0.025955
+native,mark,nextOpen,66,0.009001,-0.047966,0.047236
+recovered,mark,D10,1,-0.117241,,
+recovered,mark,D20,1,0.064103,,
+recovered,mark,D3,1,0.046305,,
+recovered,mark,D5,1,0.132020,,
+recovered,mark,close,1,0.164532,,
+recovered,mark,nextClose,1,0.218227,,
+recovered,mark,nextOpen,1,0.126601,,

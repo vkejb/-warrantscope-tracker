@@ -1,0 +1,11 @@
+test_actions (__main__.Research) ... ok
+test_book (__main__.Research) ... ok
+test_cash (__main__.Research) ... ok
+test_cost (__main__.Research) ... ok
+test_seals (__main__.Research) ... ok
+test_windows (__main__.Research) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.336s
+
+OK

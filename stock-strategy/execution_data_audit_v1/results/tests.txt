@@ -1,0 +1,10 @@
+test_cases (__main__.Audit) ... ok
+test_cost (__main__.Audit) ... ok
+test_depth (__main__.Audit) ... ok
+test_qty (__main__.Audit) ... ok
+test_units (__main__.Audit) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

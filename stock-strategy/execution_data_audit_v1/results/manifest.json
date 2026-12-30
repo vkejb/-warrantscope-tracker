@@ -1,0 +1,24 @@
+{
+  "version": "V1",
+  "base": "723f66a",
+  "cutoff": "20261230",
+  "P0": "NOT_READY",
+  "EXP_201_207": "FROZEN",
+  "forward_dates": 0,
+  "sha256": {
+    "CHATGPT_REVIEW_ZH.md": "606132a79aa4ee4f898566b8704e248088258083916c0977ce7d810c42c41681",
+    "README.md": "e67ba441a54dcde6eb4a0b0847d07a3d1a1677b3f4d3c4086e90baab880f02dd",
+    "REPORT_ZH.md": "13c765fbd85c4f3542ab81b4a001fda23b428ee5d9e378702610543899c253ff",
+    "audit.py": "e42054035aaf8cc040a3647426b83395e6620802e797f04daa499c2814e501f0",
+    "depth.py": "3b47ea3e2c69b2b82a48f731616139dd4e6cbe0f041417450aca074ff35c77b4",
+    "local.py": "4c7e10ba2fc30dbe08c1bd8dd514f063afd65b6591d39a853c43f04af4353f34",
+    "package_results.py": "ed71899ee9a23688c3cf25533c771e26e5c529db6130b386a9f8ed373eb8a87d",
+    "results/cases.csv": "60a26556030c27b428d9b39e045f568d809b7dd01a42bdb3e267ffcbcb4159d5",
+    "results/depth.csv": "fb2ffe1783ae4ca53405f19a12188e221d322fab1ab9048cdc9077855d347715",
+    "results/native.csv": "101fd89b63b8a9831382cc55942a1c21806cbef2e5da70402ddb3aeedab3830d",
+    "results/replay.csv": "e036a207ecd78068e3cfc16efb964c676cdfdd50d082a98a5039404d798565e0",
+    "results/tests.txt": "95179bef057146054be2a04d8aa808d2e5215d87cc76008ff3c885689008753e",
+    "results/volume.csv": "849bdd530e31ffe0705f50572ce478703f5ba9a6ace147c6b3c988e56e955b18",
+    "test_audit.py": "7b10826116c034d4ce129ff92416625f759d238df226266870e351979119a16d"
+  }
+}

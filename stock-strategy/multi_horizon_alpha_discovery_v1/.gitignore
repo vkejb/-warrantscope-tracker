@@ -1,0 +1,4 @@
+__pycache__/
+results/events.csv
+results/marks.csv
+results/secondary.csv
