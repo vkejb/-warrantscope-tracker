@@ -1,0 +1,13 @@
+test_account (test_edge.TestEdge) ... ok
+test_boot (test_edge.TestEdge) ... ok
+test_causal (test_edge.TestEdge) ... ok
+test_controls (test_edge.TestEdge) ... ok
+test_fee (test_edge.TestEdge) ... ok
+test_historical (test_edge.TestEdge) ... ok
+test_no_padding (test_edge.TestEdge) ... ok
+test_risk_and_slots (test_edge.TestEdge) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.476s
+
+OK

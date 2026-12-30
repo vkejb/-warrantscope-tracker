@@ -1,0 +1,62 @@
+module	family	floor	decision	scope	muse_seen_period
+anti_chase_diagnostics_v01	B	3	UNDECIDED-DISCOVERY	診斷	封存session(UNKNOWN)
+cash_short_intraday_research_v01	D	9	THEORETICAL	空方	2026封存session
+chip_incremental_study_v01	A	20	ELIMINATE	NO_INCREMENTAL_CHIP_EDGE	2020–2022/2023–2024/2025
+conditional_path_quality_ranking_v01	A	15	ELIMINATE	NO_CONDITIONAL_PATH_EDGE	2020–2022/2023–2024/2025
+cross_sectional_alpha_ranking_v01	A	16	DESCRIPTIVE	DESCRIPTIVE_ONLY	2020–2022/2023–2024/2025
+current_indicator_stop_study_v01	C	4	UNDECIDED-DISCOVERY	停損	封存session
+czsc_third_buy_incremental_study_v01	F	7	UNDECIDED-DISCOVERY	REGIME_DEPENDENT	2020–2022/2023–2024/2025
+derivatives_context_gate_study_v01	A	6	ELIMINATE	NO_DERIVATIVES_CONTEXT_EDGE	2020–2022/2023–2025
+dynamic_market_scanner_shadow_v01	B	40	UNDECIDED-DISCOVERY	封存	2026-10封存session
+early_rotation_acceleration_study_v01	A	9	ELIMINATE	NO_EARLY_ROTATION_EDGE	2020–2022/2023–2024/2025
+exit_profit_research_v01	C	11	UNDECIDED-DISCOVERY	出場	封存session
+expanded_shadow_universe_v01	B	1	ELIMINATE	擴池主張；收集池 RETAIN-BASELINE	2026封存session
+extension_entry_study_v01	F	9	DESCRIPTIVE	PROVISIONAL_CORPORATE_ACTION_UNRESOLVED	2020–2022/2023–2024
+external_watchlist_decision_v02	B	23	UNDECIDED-DISCOVERY	外部選股	2026-11
+external_watchlist_dynamic_subscription_uat_v01	E	1	RETAIN-BASELINE	UAT	2026-11 UAT
+external_watchlist_forward_shadow_v01	B	31	PROSPECTIVE-ACCUMULATING	歷史重播仍屬 discovery	2026-11
+external_watchlist_wait_for_entry_v01	B	4	UNDECIDED-DISCOVERY	外部選股	2026-11
+fixed_take_profit_study_v01	C	3	ELIMINATE	固定停利	封存session
+high_upside_swing_specialist_universe_v01	F	16	DESCRIPTIVE	單股可交易性 UNDECIDED-DISCOVERY	2020–2022/2023–2024/2025
+initial_r_stop_study_v01	C	3	UNDECIDED-DISCOVERY	停損	封存session
+intraday_execution_research_v01	E	1	RETAIN-BASELINE	mock 工具	2025起
+intraday_loss_reduction_study_v01	B	28	UNDECIDED-DISCOVERY	18筆cohort	18筆cohort
+intraday_orb_v01	B	1	UNDECIDED-DISCOVERY	分鐘資料不足	歷史分鐘(不足)
+intraday_paper_execution_v01	E	1	RETAIN-BASELINE	paper 狀態機	2026
+joint_strategy_diagnostics_v01	B	8	UNDECIDED-DISCOVERY	診斷	封存session
+measured_move_location_incremental_study_v01	F	13	ELIMINATE	NO_MEASURED_MOVE_LOCATION_EDGE	2020–2022/2023–2024/2025
+mfe_profit_protection_study_v01	C	4	UNDECIDED-DISCOVERY	浮盈保護	2026封存
+multi_setup_study_v01	F	6	DESCRIPTIVE	NO_DIRECTIONAL 子項 ELIMINATE	2020–2022/2023–2024
+observation_deployment_v01	E	1	RETAIN-BASELINE	未啟用	2026
+paper_shadow_v01	E	1	RETAIN-BASELINE	量測	封存session重播
+prospective_notifications_v01	E	1	RETAIN-BASELINE	工具	2026-09-16起
+prospective_shadow_v01	F	1	PROSPECTIVE-ACCUMULATING	凍結規則	2026-09-07起
+pullback_entry_study_v01	B	3	ELIMINATE	回檔進場	3日18訊號
+raw_short_shadow_v01	D	55	THEORETICAL	空方	2026-10
+retrospective_shadow_reconstruction_v01	F	2	RETAIN-BASELINE	重建紀錄	2026-09-07/08
+reversal_event_study_v01	F	1	UNDECIDED-DISCOVERY	無最終判定	2020–2022/2023–2024
+scripts	E	0	RETAIN-BASELINE	工具不計試驗	NA
+sector_rotation_incremental_study_v01	A	8	UNDECIDED-DISCOVERY	產業 PIT 不足	2020–2022/2023–2024/2025
+shadow_daily_runner	E	1	RETAIN-BASELINE	執行層	2026
+short_side_study_v01	D	55	THEORETICAL	空方	2026-09/10封存
+signal_lab	B	28	ELIMINATE	限 Muse 指定現行進出場組合	33日封存session
+signal_quality_diagnostics_v01	G	7	DESCRIPTIVE	RS 辨識	18筆/365候選
+single_stock_specialist_candidate_study_v01	F	4	UNDECIDED-DISCOVERY	無最終判定	2020–2022/2023–2024/2025
+specialist_universe_discovery_v01	F	11	DESCRIPTIVE	池構成	2020–2022/2023–2024/2025
+stage_a_macd_kd_filter_study_v01	A	2	ELIMINATE	僅濾網	StageA期間
+stage_a_prospective_watchlist_v01	A	1	PROSPECTIVE-ACCUMULATING	凍結規則	2026-09-16起
+stage_a_t1_extreme_upside_study_v01	A	11	PROSPECTIVE-ACCUMULATING	SHORT_SAMPLE	2026
+stage_a_t1_outcomes_v01	A	1	UNDECIDED-DISCOVERY	UNKNOWN	UNKNOWN
+stitched_session_backtest_v01	C	224	ELIMINATE	限28筆上的74出口搜尋；其餘逐案判定	2026-09-22至10-01(5 session)
+stock_specific_setup_discovery_v01	F	11	UNDECIDED-DISCOVERY	單檔未校正	2020–2022/2023–2024/2025
+surge_event_study_v01	F	1	UNDECIDED-DISCOVERY	無最終判定	2020–2022/2023–2024
+trade_path_diagnostics_v01	G	9	DESCRIPTIVE	giveback量測	18筆
+trading_safety_audit_v01	E	1	RETAIN-BASELINE	NO-GO	2026-10事故
+upside_opportunity_ranking_v01	A	16	RETAIN-BASELINE	選股池；未證實可交易	2020–2022/2023–2024/2025
+v21	F	15	RETAIN-BASELINE	日線固定基準	2021–2026日線
+volume_flow_entry_study_v01	B	3	UNDECIDED-DISCOVERY	成交量	封存session
+winner_coverage_taxonomy_v01	G	9	DESCRIPTIVE	分類	2020–2022/2023–2025
+yuanta_broker_execution_v01	E	1	RETAIN-BASELINE	NO-GO	2026
+yuanta_intraday_shadow_v01	E	1	RETAIN-BASELINE	收集器	即時收集
+yuanta_live_runtime_v01	B	1	PROSPECTIVE-ACCUMULATING	正式 LONG paper	2026-10事故後
+yuanta_market_context_v01	E	1	RETAIN-BASELINE	工具	2026
