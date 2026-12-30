@@ -1,0 +1,53 @@
+{
+  "collector_code_sha256": "b0eed708f235a55bf6cecaedc4716eac89aee816f1fe251ee886f17ec91eb66a",
+  "config_sha256": "2c6472856ddc4f640d71d17c9ed67adaff38f44b48c940bb569f04ee79ee6f60",
+  "coverage": {
+    "board": 1.0,
+    "cumulative_volume": 0.8982691193092652,
+    "disposition": 1.0,
+    "total_buy_volume": 0.0,
+    "total_sell_volume": 0.0
+  },
+  "date": "2026-12-30",
+  "disk_free_bytes": 12421320704,
+  "failure": {
+    "reason": "COVERAGE_OR_QUALITY_NOT_READY",
+    "step": "RECORDING"
+  },
+  "g4_ms": {
+    "n": 0,
+    "p50": "NOT_ESTIMABLE",
+    "p90": "NOT_ESTIMABLE",
+    "p99": "NOT_ESTIMABLE"
+  },
+  "gaps": [],
+  "git_commit": "74f3bb3a017034c594248e9fb8b012597c481b32",
+  "last_success": "AUDIT",
+  "native_subscription_failures": 1,
+  "order_counters": {
+    "actual_fills": 0,
+    "actual_orders": 0,
+    "broker_order_calls": 0
+  },
+  "previous_seal": {
+    "config_hash": "d3f247e62635c8f8fde6cb7c39dc8de4e9a35c70532d0fdc0488e263787c1479",
+    "exists": true,
+    "identity": "1fdaa32a3a931b17fcc147f0f61b8c7f0ab5c030d0b127c61ff21b2639589a75",
+    "sha256": "82f9571926738dcd6545799ce7754818f538306a15c48271f251d57467925d8d",
+    "valid": true
+  },
+  "previous_session": "20261229",
+  "reconnects": 0,
+  "recording": "NOT_READY",
+  "source_manifest_sha256": "8657df5b65618abb80b906a3b5d7b5f93a8125cfcf8dd23cfc33640478cf4b78",
+  "status": "FULL_SESSION",
+  "streams": "BOTH_PRESENT",
+  "today_seal": {
+    "config_hash": "d3f247e62635c8f8fde6cb7c39dc8de4e9a35c70532d0fdc0488e263787c1479",
+    "exists": true,
+    "identity": "799471d7f55bdad80a93805c4f45aeef3ac954ce4e355d1aee7717a85e1b0628",
+    "sha256": "bb12cac712fac6ab8314e25447315ad80fc8ad1443f528a332e84ceede08f6a1",
+    "valid": true
+  },
+  "zero_orders": true
+}
