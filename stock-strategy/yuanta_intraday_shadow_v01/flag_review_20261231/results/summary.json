@@ -1,0 +1,41 @@
+{
+  "counts": {
+    "board": 2366836,
+    "board_expected": 2366836,
+    "callbacks": 2366836,
+    "cumulative_volume": 563306,
+    "cumulative_volume_expected": 563316,
+    "disposition": 2366836,
+    "disposition_expected": 2366836,
+    "total_buy_volume_expected": 1803520,
+    "total_sell_volume_expected": 1803520
+  },
+  "coverage": {
+    "cumulative_volume": 0.9999822479744939,
+    "total_buy_volume": 0.0,
+    "total_sell_volume": 0.0
+  },
+  "date": "2026-12-31",
+  "diagnosis": "C_NO_TOTAL_FLAGS_THIS_SESSION",
+  "index_flag_counts": {
+    "IndexFlag22": 1446013,
+    "IndexFlag28": 355249,
+    "IndexFlag29": 917165,
+    "交易狀態": 4969,
+    "最低": 32127,
+    "最高": 39893,
+    "瞬間價格趨勢": 107,
+    "試撮價": 46570,
+    "試撮量": 59149,
+    "開盤": 29798,
+    "開盤參考價": 840
+  },
+  "invalid": 0,
+  "sdk_sha256": {
+    "IO_Doc/GetWatchListAll_IO_Spec.doc": "d851e915d6febd8089c2a7d70e6c0adee7c5abcdc37476fcf89286ae234818a0",
+    "IO_Doc/SubscribeWatchlistAll_IO_Spec.doc": "375784e976054c3eefb3621549323e4b89d7335cf242a68f05965c003dd9e2ba",
+    "IO_Doc/SubscribeWatchlist_IO_Spec.doc": "854b834ec9579bd971473dbc594c042b37affb2f453c3ad6935c4f5b68990a08",
+    "YuantaSparkAPI.dll": "f83951a02cf7b223b0ab9c4c1ff51b31f67ec1322fa787ed025dc170e92aafd2"
+  },
+  "status": "NOT_READY"
+}

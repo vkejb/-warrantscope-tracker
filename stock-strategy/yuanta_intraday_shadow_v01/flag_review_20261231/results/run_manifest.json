@@ -1,0 +1,20 @@
+{
+  "command": "python3 -m yuanta_intraday_shadow_v01.flag_review_20261231.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/run.py": "7b3e747856469ed15297e9d4e578b26046049db1e45834d6084eb7557e2e43b9",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "daily_reports/2026-12-31.json": "f135b45e77ad6d228101f2282e87cd1316ea1926029f12172bd067cedd941788",
+    "yuanta_intraday_shadow_v01/flag_review_20261231/README.md": "844f591f92446adc1e6f83dc2b8c2bb2f14505da1ac756684804475358df8888",
+    "yuanta_intraday_shadow_v01/flag_review_20261231/run.py": "d6d1fa6cea4ff9482cebf72342eb05ce5ed55384f9103aeae52d816613bb45b1",
+    "yuanta_intraday_shadow_v01/native_volumes.py": "1a30bda73300858ac7c73dd0b57223c84405433de3c8ccf5b4fb6c4381f8cdbb",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261231T005005.171977Z_b01ccbc3/g4_recording.json": "547c190e056f735d02d7d10dae719bdd4f115d2c113f389c2745eb1b53b28e24",
+    "yuanta_intraday_shadow_v01/runtime/runs/20261231T005005.171977Z_b01ccbc3/run_manifest.json": "9f7c7ba5354086dc309ddec0ee919afe95b3bab4054b1e91e9487decf9c44916"
+  },
+  "outputs": {
+    "report.md": "32d55bc51f061a74e7b6272e4415677ef6662db5ec906e41bfa55c79663d1bba",
+    "summary.json": "40ae68173fef6015a63cc72788703f66455df506da8a39640ea0f4ccb25f833d",
+    "trades.csv": "7c6ae5264884c2131d04e3589592dcec0faea1f74020694ff68e6455a9cbc3ca"
+  }
+}
