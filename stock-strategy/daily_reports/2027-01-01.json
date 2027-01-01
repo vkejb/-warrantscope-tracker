@@ -1,0 +1,37 @@
+{
+  "config_sha256": "d5f73d881dc142a8149448a5dd563853e446c922045c2d1061ed9b112f73ba09",
+  "coverage": {
+    "board": null,
+    "cumulative_volume": null,
+    "disposition": null,
+    "total_buy_volume": null,
+    "total_sell_volume": null
+  },
+  "date": "2027-01-01",
+  "disk_alert": "WARNING",
+  "disk_free_bytes": 17855860736,
+  "failure": {
+    "reason": "MISSING_OR_INVALID_EVIDENCE",
+    "step": "CALENDAR"
+  },
+  "g4_ms": {
+    "n": null,
+    "p50": "NOT_ESTIMABLE",
+    "p90": "NOT_ESTIMABLE",
+    "p95": "NOT_ESTIMABLE",
+    "p99": "NOT_ESTIMABLE"
+  },
+  "gaps": [],
+  "git_commit": "642c4b9ab97418373ac18f77f0145d33c39c51f5",
+  "last_success": "START",
+  "native_subscription_failures": null,
+  "order_counters": null,
+  "previous_seal": null,
+  "previous_session": null,
+  "reconnects": null,
+  "recording": "NOT_READY",
+  "status": "FAILED",
+  "streams": "UNKNOWN",
+  "today_seal": null,
+  "zero_orders": null
+}
