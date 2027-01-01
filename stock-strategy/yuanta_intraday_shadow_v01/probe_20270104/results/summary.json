@@ -1,0 +1,20 @@
+{
+  "account_capacity": "UNKNOWN",
+  "coexistence": "UNKNOWN",
+  "connection_capacity": "UNKNOWN",
+  "live_values": null,
+  "max_summary_bytes": 65536,
+  "offline_quotes": 20,
+  "offline_subscriptions": 60,
+  "sdk_sha256": {
+    "IO_Doc/FunctionList.xlsx": "33a02befd5923d7060b46285e8dd47418af69fb020ddc19fab2011484467ff8c",
+    "IO_Doc/GetWatchListAll_IO_Spec.doc": "d851e915d6febd8089c2a7d70e6c0adee7c5abcdc37476fcf89286ae234818a0",
+    "IO_Doc/SubscribeWatchlistAll_IO_Spec.doc": "375784e976054c3eefb3621549323e4b89d7335cf242a68f05965c003dd9e2ba",
+    "IO_Doc/SubscribeWatchlist_IO_Spec.doc": "854b834ec9579bd971473dbc594c042b37affb2f453c3ad6935c4f5b68990a08",
+    "YuantaSparkAPI.dll": "f83951a02cf7b223b0ab9c4c1ff51b31f67ec1322fa787ed025dc170e92aafd2",
+    "元大證券API操作說明(跨平台版本).pdf": "fe8d1da63b4248c2c6d224d12d5c8868cc03acd613ed84bdc9959fa4698c99df"
+  },
+  "session": "20270104",
+  "status": "BLOCKED_LIVE",
+  "units": "UNKNOWN"
+}

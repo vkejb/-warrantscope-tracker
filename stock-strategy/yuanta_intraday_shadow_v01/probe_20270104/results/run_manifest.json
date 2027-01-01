@@ -1,0 +1,22 @@
+{
+  "command": "python3 -m yuanta_intraday_shadow_v01.probe_20270104.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "expanded_shadow_universe_v01/runtime/seals/20261230.json": "bd8de7a6f17c8d3f6f81acefe9ce5c2f3eb278b9d9ed1f8dbdd3fb2e4eb036f5",
+    "expanded_shadow_universe_v01/universe.py": "5e6d6cfb1c7f7d2162fe8de6deb473737565296b6d63d0e0b855839b0934ae05",
+    "shadow_daily_runner/runtime/audit/official_eod_through_20261231.json": "519e87be97b40e547a0c7e2efbdd02855cab0f93a27b49f0b94e5b73a4a46b69",
+    "shadow_daily_runner/runtime/raw/tpex_eod_20261231/88878967a2fd98587986bdfb4d6f3c9e4ed614163c0c9fd9338f9b3df16ba9d7.csv": "88878967a2fd98587986bdfb4d6f3c9e4ed614163c0c9fd9338f9b3df16ba9d7",
+    "shadow_daily_runner/runtime/raw/twse_eod_20261231/008dba187fb2234d521399bcf302df0113c86ac0ff8b587af4d3ff027fe6c229.json": "008dba187fb2234d521399bcf302df0113c86ac0ff8b587af4d3ff027fe6c229",
+    "yuanta_intraday_shadow_v01/probe_20270104/README.md": "ba2490414b903f30a1a6bcacc68152a28537dcd4767808f36d944c2a7ddb60d2",
+    "yuanta_intraday_shadow_v01/probe_20270104/probe.py": "7dd75e309dd5ddf23b0d5decad2928d2576b61bb87be51a82c58378100bfbd76",
+    "yuanta_intraday_shadow_v01/probe_20270104/run.py": "cbd7dcbcb1c7202dd510ee57c3080051dd492264dd3e042b190fea07f46bfa8a",
+    "yuanta_intraday_shadow_v01/probe_20270104/test_probe.py": "301d48ba03598ab6502f364958022d3a00a542049a8f8692cbe5c19f6859da04"
+  },
+  "outputs": {
+    "report.md": "4ce06aca4182a917fadc6422efcda82efa27c418b959cdd7646092247b926d27",
+    "summary.json": "395f3b378f24f5f19f7af13b5f54973a3b53b98f1aa6f991ac180e7d7708653c",
+    "trades.csv": "f9ef9d39734d66c2ad63279c16d30f9917128cdce3582ed04a2625d400c85d11"
+  }
+}
