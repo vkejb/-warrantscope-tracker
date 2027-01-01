@@ -1,5 +1,5 @@
 """Read sealed local evidence and emit only typed aggregate fields."""
-import csv
+from shadow_daily_runner.session_dates import session_dates
 from datetime import datetime
 import hashlib
 import json
@@ -104,11 +104,7 @@ def build(date, commit, disk, root=ROOT):
         return r
     step = "CALENDAR"
     try:
-        metadata = read(calendar.with_suffix(".metadata.json"))
-        check(sha(calendar) == metadata["calendar_sha256"])
-        with calendar.open() as f:
-            dates = [x["date"].replace("-", "") for x in csv.DictReader(f)]
-        check(dates == sorted(set(dates)) and dates[0] < day and int(metadata["year"]) >= date.year)
+        dates = session_dates(calendar, date)
         previous = max(d for d in dates if d < day)
         check(datetime.strptime(previous,"%Y%m%d").strftime("%Y%m%d") == previous)
         r.update(previous_session=previous, last_success=step)
@@ -198,7 +194,7 @@ def build(date, commit, disk, root=ROOT):
         if not r["today_seal"].get("valid"):
             return fail("EOD_SEAL","SEAL_PENDING_OR_INVALID")
         return r
-    except (OSError, KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
+    except (OSError, RuntimeError, KeyError, TypeError, ValueError, IndexError, AttributeError, OverflowError):
         return fail(step,"MISSING_OR_INVALID_EVIDENCE")
 
 

@@ -1,3 +1,5 @@
+import hashlib
+import json
 from datetime import datetime
 from pathlib import Path
 import tempfile
@@ -66,6 +68,8 @@ class AutomationTests(unittest.TestCase):
             calendar = Path(temp) / "calendar.csv"
             calendar.write_text("date\n2026-09-21\n2026-09-22\n")
             seal = {"signal_date": "20260921", "stocks": [{}] * 30}
+            calendar.with_suffix(".metadata.json").write_text(json.dumps(
+                dict(year=2026,calendar_sha256=hashlib.sha256(calendar.read_bytes()).hexdigest())))
             with patch.object(auto_runner, "CALENDAR", calendar), patch.object(auto_runner, "latest_seal", return_value=seal):
                 self.assertEqual(auto_runner._readiness(datetime(2026, 9, 22, 8, 50, tzinfo=zone)), ("READY", "20260921"))
 
@@ -73,6 +77,8 @@ class AutomationTests(unittest.TestCase):
         zone = ZoneInfo("Asia/Taipei")
         with tempfile.TemporaryDirectory() as temp:
             calendar = Path(temp) / "calendar.csv"; calendar.write_text("date\n2026-09-21\n")
+            calendar.with_suffix(".metadata.json").write_text(json.dumps(
+                dict(year=2026,calendar_sha256=hashlib.sha256(calendar.read_bytes()).hexdigest())))
             with patch.object(auto_runner, "CALENDAR", calendar):
                 self.assertEqual(auto_runner._readiness(datetime(2026, 9, 22, 8, 50, tzinfo=zone)), ("NON_TRADING_DAY", ""))
 

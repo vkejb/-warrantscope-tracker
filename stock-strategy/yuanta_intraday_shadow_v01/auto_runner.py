@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-import csv
+from shadow_daily_runner.session_dates import session_dates
 from datetime import datetime, time
 import fcntl
 import json
@@ -50,12 +50,8 @@ def _append(record: dict) -> None:
         handle.flush(); os.fsync(handle.fileno())
 
 
-def _calendar() -> list[str]:
-    with CALENDAR.open(encoding="utf-8", newline="") as handle:
-        dates = [row["date"].replace("-", "") for row in csv.DictReader(handle)]
-    if dates != sorted(set(dates)):
-        raise RuntimeError("trading calendar is not sorted and unique")
-    return dates
+def _calendar(target) -> list[str]:
+    return session_dates(CALENDAR, target)
 
 
 def _warning(day: str, reason: str) -> dict:
@@ -84,7 +80,7 @@ def verify_scan(day):
 
 
 def _readiness(now: datetime) -> tuple[str, str]:
-    dates = _calendar()
+    dates = _calendar(now.date())
     today = now.strftime("%Y%m%d")
     if today not in dates:
         return "NON_TRADING_DAY", ""

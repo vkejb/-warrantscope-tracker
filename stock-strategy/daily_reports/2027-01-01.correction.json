@@ -1,0 +1,13 @@
+{
+  "actual_session": "NOT_OBSERVED",
+  "calendar_after": "244337019bb973054d5697debab7e40850c1fa5b347973383d25876726dd4551",
+  "calendar_before": "035c4b15d6f8296dd2e7f3629ef9e6ededbc7e99c6b1c829a381911c28de37aa",
+  "date": "2027-01-01",
+  "original_sha256": "ae8bf8bd02007d1c5a8a39dc6a0469488600e9f0d04f4a8be33515279285a81d",
+  "preflight_utc": "2027-01-01T06:15:43Z",
+  "previous_seal": "2ba636145e3eeb895853d383b36e7394041ce97592dc27502da7105dcda29d43",
+  "previous_session": "20261231",
+  "reader_sha256": "a24dd791931bbbdfc1b68be97d69b63af991fe60418f3d16b34127a6a3dc831f",
+  "simulated_20270104_0850": "TRADING_READY",
+  "status": "NO_SESSION"
+}
