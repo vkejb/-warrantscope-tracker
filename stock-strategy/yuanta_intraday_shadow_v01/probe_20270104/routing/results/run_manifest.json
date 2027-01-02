@@ -1,0 +1,20 @@
+{
+  "command": "python3 -m yuanta_intraday_shadow_v01.probe_20270104.routing.run NEW_DIRECTORY",
+  "evidence": "DISCOVERY_ONLY",
+  "inputs": {
+    "cost_model_v01/evidence.py": "fad330a565ef9158121c9129b8d0f25794d036d25c00ba4483f32d9bfe73716a",
+    "cost_model_v01/settlement_pending_v1/artifacts.py": "7f5087cbb4392b05ea40108a1e2dc147a6a7c661bf4f9cd94cdb9a06a6d2ab10",
+    "yuanta_intraday_shadow_v01/main.py": "843063363b5b94c1d6e5c434e90d1caa25dbe38ae9eb954ad270a8fc596ec433",
+    "yuanta_intraday_shadow_v01/probe_20270104/probe.py": "7dd75e309dd5ddf23b0d5decad2928d2576b61bb87be51a82c58378100bfbd76",
+    "yuanta_intraday_shadow_v01/probe_20270104/results/trades.csv": "f9ef9d39734d66c2ad63279c16d30f9917128cdce3582ed04a2625d400c85d11",
+    "yuanta_intraday_shadow_v01/probe_20270104/routing/README.md": "1dedde743c3f34e1de945d80aaedd082007364e0e3e1903b0a798f67ffeb815a",
+    "yuanta_intraday_shadow_v01/probe_20270104/routing/route.py": "ef5735943ccfa46c390554162146a9f9ca1cc343dec8d600c7e57f033850be1f",
+    "yuanta_intraday_shadow_v01/probe_20270104/routing/run.py": "2eb32d6db28cdc78db3a42ca382396cb88edc18562cdfd6bc796683146491ad3",
+    "yuanta_intraday_shadow_v01/probe_20270104/routing/test_route.py": "38908cfb6e58187675003046b0e051c915ca3db4af2ddc501863556789050088"
+  },
+  "outputs": {
+    "report.md": "5433b83dd9d3949d58a9bc5b6373a5455d6f269976388da6fd97ef25926c9208",
+    "summary.json": "472bb27e0b1666d533cc643453ae5bbdf73a118153ac8353ed434ba72c4e0ac0",
+    "trades.csv": "3b5f8bf57292adb9c2c3a20d5e3d8637d3e31b9a500c944fecd01ac25badd5ea"
+  }
+}

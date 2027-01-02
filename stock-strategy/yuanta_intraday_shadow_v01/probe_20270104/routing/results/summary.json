@@ -1,0 +1,22 @@
+{
+  "account_remaining": null,
+  "coexistence": "UNKNOWN",
+  "connection_remaining": null,
+  "delivery": null,
+  "if_missing_at_cutoff": "DEFER_NEXT_SESSION",
+  "live": "BLOCKED_LIVE",
+  "mode": "OFFLINE_SYNTHETIC",
+  "sdk_sent": 0,
+  "sha256": {
+    "IO_Doc/FunctionList.xlsx": "33a02befd5923d7060b46285e8dd47418af69fb020ddc19fab2011484467ff8c",
+    "IO_Doc/OnResponse_IO_Spec.doc": "d4de40bbe7783c3572660bbaeab91f5a98fe5659b20ccecf5b752195f780eb70",
+    "YuantaSparkAPI.dll": "f83951a02cf7b223b0ab9c4c1ff51b31f67ec1322fa787ed025dc170e92aafd2"
+  },
+  "synthetic_flags": {
+    "10": 20,
+    "17": 20,
+    "19": 20
+  },
+  "synthetic_gap": "ABORT_MAIN_HEALTH",
+  "synthetic_matches": 40
+}
