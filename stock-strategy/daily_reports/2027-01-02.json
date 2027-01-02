@@ -1,0 +1,43 @@
+{
+  "config_sha256": "d5f73d881dc142a8149448a5dd563853e446c922045c2d1061ed9b112f73ba09",
+  "coverage": {
+    "board": null,
+    "cumulative_volume": null,
+    "disposition": null,
+    "total_buy_volume": null,
+    "total_sell_volume": null
+  },
+  "date": "2027-01-02",
+  "disk_alert": "WARNING",
+  "disk_free_bytes": 16618409984,
+  "failure": null,
+  "g4_ms": {
+    "n": null,
+    "p50": "NOT_ESTIMABLE",
+    "p90": "NOT_ESTIMABLE",
+    "p95": "NOT_ESTIMABLE",
+    "p99": "NOT_ESTIMABLE"
+  },
+  "gaps": [],
+  "git_commit": "028f924ee0cf0d94e95dcdb520246ebf92707afa",
+  "last_success": "CALENDAR",
+  "native_subscription_failures": null,
+  "order_counters": null,
+  "previous_seal": {
+    "config_hash": "d3f247e62635c8f8fde6cb7c39dc8de4e9a35c70532d0fdc0488e263787c1479",
+    "exists": true,
+    "identity": "4c58fddd88b3c26118d23e8ad80f0683822ca17d3b45706b08b095a6f8458fde",
+    "sha256": "2ba636145e3eeb895853d383b36e7394041ce97592dc27502da7105dcda29d43",
+    "valid": true
+  },
+  "previous_session": "20261231",
+  "reconnects": null,
+  "recording": "NA",
+  "status": "NO_SESSION",
+  "streams": "NO_SESSION",
+  "today_seal": {
+    "exists": false,
+    "sha256": null
+  },
+  "zero_orders": null
+}
